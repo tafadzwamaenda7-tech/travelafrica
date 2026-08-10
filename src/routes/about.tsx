@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about")({
       },
     ],
   }),
-  component: About;
+  component: About,
 });
 
 const values = [
