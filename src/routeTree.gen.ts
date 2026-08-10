@@ -10,11 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookAndPenRouteImport } from './routes/book-and-pen'
 import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as TravelGuideRouteImport } from './routes/travel-guide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAndPenRoute = BookAndPenRouteImport.update({
+  id: '/book-and-pen',
+  path: '/book-and-pen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExplorerRoute = ExplorerRouteImport.update({
@@ -22,31 +30,59 @@ const ExplorerRoute = ExplorerRouteImport.update({
   path: '/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelGuideRoute = TravelGuideRouteImport.update({
+  id: '/travel-guide',
+  path: '/travel-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
+  '/gallery': typeof GalleryRoute
+  '/travel-guide': typeof TravelGuideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
+  '/gallery': typeof GalleryRoute
+  '/travel-guide': typeof TravelGuideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
+  '/gallery': typeof GalleryRoute
+  '/travel-guide': typeof TravelGuideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explorer'
+  fullPaths: '/' | '/book-and-pen' | '/explorer' | '/gallery' | '/travel-guide'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explorer'
-  id: '__root__' | '/' | '/explorer'
+  to: '/' | '/book-and-pen' | '/explorer' | '/gallery' | '/travel-guide'
+  id:
+    | '__root__'
+    | '/'
+    | '/book-and-pen'
+    | '/explorer'
+    | '/gallery'
+    | '/travel-guide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookAndPenRoute: typeof BookAndPenRoute
   ExplorerRoute: typeof ExplorerRoute
+  GalleryRoute: typeof GalleryRoute
+  TravelGuideRoute: typeof TravelGuideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +94,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book-and-pen': {
+      id: '/book-and-pen'
+      path: '/book-and-pen'
+      fullPath: '/book-and-pen'
+      preLoaderRoute: typeof BookAndPenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explorer': {
       id: '/explorer'
       path: '/explorer'
@@ -65,12 +108,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travel-guide': {
+      id: '/travel-guide'
+      path: '/travel-guide'
+      fullPath: '/travel-guide'
+      preLoaderRoute: typeof TravelGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookAndPenRoute: BookAndPenRoute,
   ExplorerRoute: ExplorerRoute,
+  GalleryRoute: GalleryRoute,
+  TravelGuideRoute: TravelGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
