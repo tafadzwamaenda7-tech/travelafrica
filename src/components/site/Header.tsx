@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { MessageCircle, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-import { NAV, waLink } from "@/lib/site";
+import { NAV, LOGO, waLink } from "@/lib/site";
 
-const logo = "/logo.jpg";
+const logo = LOGO;
 
 export function Header() {
   const [open, setOpen] = useState(false);

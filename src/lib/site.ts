@@ -19,3 +19,5 @@ export const NAV = [
   { to: "/book-and-pen", label: "Book & Pen" },
   { to: "/about", label: "About" },
 ] as const;
+
+export const LOGO = "/logo.jpg";

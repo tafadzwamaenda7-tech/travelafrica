@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Compass, Facebook, Globe, Instagram, Mail, MapPin, Phone, PhoneCall } from "lucide-react";
 
-import { CONTACT, NAV, waLink } from "@/lib/site";
+import { CONTACT, NAV, LOGO, waLink } from "@/lib/site";
 
-const logo = "/logo.jpg";
+const logo = LOGO;
 
 const activities = [
   { label: "Game Drives", to: "/explorer" },
