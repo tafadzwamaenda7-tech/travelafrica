@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Compass, Facebook, Globe, Instagram, Mail, MapPin, Phone, PhoneCall } from "lucide-react";
 
 import { CONTACT, NAV, waLink } from "@/lib/site";
-import logo from "@/assets/logo.png";
+
+const logo = "/logo.jpg";
 
 const activities = [
   { label: "Game Drives", to: "/explorer" },
@@ -143,7 +144,7 @@ export function Footer() {
             {guideTabs.map((tab) => (
               <Link
                 key={tab}
-                to="/travel-guide"
+                to="/destinations"
                 className="rounded-xl bg-background px-5 py-3 text-sm font-medium shadow-card transition-colors hover:text-primary"
               >
                 {tab}
@@ -173,6 +174,7 @@ export function Footer() {
           </div>
           <p className="text-muted-foreground/70">Based in Victoria Falls</p>
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground/60">Powered by SwutchTab</p>
       </div>
     </footer>
   );

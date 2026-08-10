@@ -2,10 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { Clock, MapPin, Plus, Star, Check } from "lucide-react";
 
 import type { Experience } from "@/data/experiences";
+import { useCurrency } from "@/lib/currency";
 import { useTrip } from "@/lib/trip";
 
 export function ExperienceCard({ item }: { item: Experience }) {
   const { add, remove, has } = useTrip();
+  const { formatPrice } = useCurrency();
   const added = has(item.slug);
   const visibleTags = item.tags.slice(0, 3);
   const extra = item.tags.length - visibleTags.length;
@@ -65,7 +67,7 @@ export function ExperienceCard({ item }: { item: Experience }) {
           <div>
             <p className="text-xs text-muted-foreground">Starting from</p>
             <p className="font-display text-2xl font-extrabold">
-              ${item.price}
+              {formatPrice(item.price)}
               <span className="text-sm font-medium text-muted-foreground">/person</span>
             </p>
           </div>

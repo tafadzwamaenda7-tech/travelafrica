@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookAndPenRouteImport } from './routes/book-and-pen'
+import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as TravelGuideRouteImport } from './routes/travel-guide'
@@ -30,6 +31,11 @@ const AboutRoute = AboutRouteImport.update({
 const BookAndPenRoute = BookAndPenRouteImport.update({
   id: '/book-and-pen',
   path: '/book-and-pen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationsRoute = DestinationsRouteImport.update({
+  id: '/destinations',
+  path: '/destinations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExplorerRoute = ExplorerRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
+  '/destinations': typeof DestinationsRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
+  '/destinations': typeof DestinationsRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
+  '/destinations': typeof DestinationsRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book-and-pen'
+    | '/destinations'
     | '/explorer'
     | '/gallery'
     | '/travel-guide'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book-and-pen'
+    | '/destinations'
     | '/explorer'
     | '/gallery'
     | '/travel-guide'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book-and-pen'
+    | '/destinations'
     | '/explorer'
     | '/gallery'
     | '/travel-guide'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BookAndPenRoute: typeof BookAndPenRoute
+  DestinationsRoute: typeof DestinationsRoute
   ExplorerRoute: typeof ExplorerRoute
   GalleryRoute: typeof GalleryRoute
   TravelGuideRoute: typeof TravelGuideRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/book-and-pen'
       fullPath: '/book-and-pen'
       preLoaderRoute: typeof BookAndPenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations': {
+      id: '/destinations'
+      path: '/destinations'
+      fullPath: '/destinations'
+      preLoaderRoute: typeof DestinationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explorer': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BookAndPenRoute: BookAndPenRoute,
+  DestinationsRoute: DestinationsRoute,
   ExplorerRoute: ExplorerRoute,
   GalleryRoute: GalleryRoute,
   TravelGuideRoute: TravelGuideRoute,
@@ -187,3 +208,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

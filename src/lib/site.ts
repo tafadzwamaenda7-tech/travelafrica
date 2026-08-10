@@ -14,7 +14,7 @@ export const CONTACT = {
 export const NAV = [
   { to: "/", label: "Home" },
   { to: "/explorer", label: "Explorer" },
-  { to: "/travel-guide", label: "Travel Guide" },
+  { to: "/destinations", label: "Travel Guide" },
   { to: "/gallery", label: "Gallery" },
   { to: "/book-and-pen", label: "Book & Pen" },
   { to: "/about", label: "About" },

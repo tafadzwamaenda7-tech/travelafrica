@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppWidget } from "@/components/site/WhatsAppWidget";
+import { CurrencyProvider } from "@/lib/currency";
 import { TripProvider } from "@/lib/trip";
 
 function NotFoundComponent() {
@@ -105,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/jpeg", href: "/logo.jpg" },
     ],
   }),
   shellComponent: RootShell,
@@ -133,7 +134,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TripProvider>
+      <CurrencyProvider>
+        <TripProvider>
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">
@@ -143,7 +145,8 @@ function RootComponent() {
           <Footer />
         </div>
         <WhatsAppWidget />
-      </TripProvider>
+        </TripProvider>
+      </CurrencyProvider>
     </QueryClientProvider>
   );
 }

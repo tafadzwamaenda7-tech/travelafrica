@@ -9,6 +9,8 @@ import {
   type Audience,
   type Country,
 } from "@/data/experiences";
+import { useCurrency } from "@/lib/currency";
+import { waLink } from "@/lib/site";
 import heroExplorer from "@/assets/hero-explorer.jpg";
 
 export const Route = createFileRoute("/explorer")({
@@ -108,20 +110,37 @@ function Explorer() {
         />
         <div className="hero-overlay absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <p className="eyebrow text-primary-foreground/85">Explorer</p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold text-primary-foreground sm:text-5xl">
-            Every experience, in one place
+          <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] text-primary-foreground sm:text-5xl">
+            Explore Southern Africa
           </h1>
           <p className="mt-5 max-w-xl text-sm text-primary-foreground/90 sm:text-base">
-            {experiences.length} curated safaris, cruises, stays and transfers across four countries.
+            Curated experiences across Zimbabwe, Zambia, Botswana &amp; Namibia. Expert local
+            guides, authentic encounters.
           </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#experiences"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lift"
+            >
+              Browse Experiences
+            </a>
+            <a
+              href={waLink("Hi! I'd like help planning a Southern Africa trip.")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/40 bg-background/10 px-6 py-3 text-sm font-bold text-primary-foreground backdrop-blur transition-colors hover:bg-background/20"
+            >
+              Learn More
+            </a>
+          </div>
 
           <div className="mt-8 flex max-w-2xl items-center gap-3 rounded-2xl bg-background p-2 shadow-lift">
             <Search className="ml-3 h-5 w-5 shrink-0 text-muted-foreground" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search Hwange, sunset cruise, Chobe..."
+              placeholder="Search destinations, activities, or tags..."
               aria-label="Search experiences"
               className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
@@ -192,22 +211,29 @@ function Explorer() {
         <div className="mt-8 lg:mt-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{results.length}</span> experiences found
+              <span className="font-semibold text-foreground">{results.length}</span> results
             </p>
-            <label className="flex items-center gap-3 text-sm">
-              <span className="text-muted-foreground">Sort by</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as Sort)}
-                className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium outline-none"
-              >
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
-                <option value="rating">Top rated</option>
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <CurrencyToggle />
+              <label className="flex items-center gap-3 text-sm">
+                <span className="text-muted-foreground">Sort by</span>
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as Sort)}
+                  className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium outline-none"
+                >
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="rating">Top rated</option>
+                </select>
+              </label>
+            </div>
           </div>
+
+          <h2 id="experiences" className="mt-10 font-display text-2xl font-extrabold">
+            Explore Experiences
+          </h2>
 
           {results.length === 0 ? (
             <div className="mt-10 rounded-2xl border border-dashed border-border p-14 text-center">
@@ -266,6 +292,36 @@ function FilterGroup({
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+function CurrencyToggle() {
+  const { currency, setCurrency } = useCurrency();
+  return (
+    <div className="flex items-center gap-1 rounded-xl border border-border bg-background p-1">
+      <button
+        type="button"
+        onClick={() => setCurrency("USD")}
+        className={
+          currency === "USD"
+            ? "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground"
+            : "rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        }
+      >
+        $
+      </button>
+      <button
+        type="button"
+        onClick={() => setCurrency("ZWL")}
+        className={
+          currency === "ZWL"
+            ? "rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground"
+            : "rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        }
+      >
+        ZW$
+      </button>
     </div>
   );
 }

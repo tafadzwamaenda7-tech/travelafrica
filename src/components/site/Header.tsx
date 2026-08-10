@@ -3,7 +3,8 @@ import { MessageCircle, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import { NAV, waLink } from "@/lib/site";
-import logo from "@/assets/logo.png";
+
+const logo = "/logo.jpg";
 
 export function Header() {
   const [open, setOpen] = useState(false);
