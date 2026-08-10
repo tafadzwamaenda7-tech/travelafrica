@@ -144,7 +144,6 @@ export function Footer() {
               <Link
                 key={tab}
                 to="/travel-guide"
-                search={{ tab: tab.toLowerCase().replace(/\s/g, "-") }}
                 className="rounded-xl bg-background px-5 py-3 text-sm font-medium shadow-card transition-colors hover:text-primary"
               >
                 {tab}
