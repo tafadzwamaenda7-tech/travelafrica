@@ -40,7 +40,7 @@ export const Route = createFileRoute("/item/$slug")({
 });
 
 function ItemDetail() {
-  const { item } = Route.useLoaderData();
+  const { item } = Route.useLoaderData() as { item: Experience };
   const { add, remove, has } = useTrip();
   const added = has(item.slug);
   const related = experiences
