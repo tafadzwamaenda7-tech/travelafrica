@@ -11,12 +11,12 @@ import {
 } from "lucide-react";
 
 import { ExperienceCard } from "@/components/site/ExperienceCard";
-import { experiences, getExperience } from "@/data/experiences";
+import { experiences, getExperience, type Experience } from "@/data/experiences";
 import { waLink } from "@/lib/site";
 import { useTrip } from "@/lib/trip";
 
 export const Route = createFileRoute("/item/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): { item: Experience } => {
     const item = getExperience(params.slug);
     if (!item) throw notFound();
     return { item };

@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookAndPenRouteImport } from './routes/book-and-pen'
 import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as TravelGuideRouteImport } from './routes/travel-guide'
+import { Route as ItemSlugRouteImport } from './routes/item.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookAndPenRoute = BookAndPenRouteImport.update({
@@ -40,49 +47,78 @@ const TravelGuideRoute = TravelGuideRouteImport.update({
   path: '/travel-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ItemSlugRoute = ItemSlugRouteImport.update({
+  id: '/item/$slug',
+  path: '/item/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
+  '/item/$slug': typeof ItemSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
+  '/item/$slug': typeof ItemSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-and-pen': typeof BookAndPenRoute
   '/explorer': typeof ExplorerRoute
   '/gallery': typeof GalleryRoute
   '/travel-guide': typeof TravelGuideRoute
+  '/item/$slug': typeof ItemSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/book-and-pen' | '/explorer' | '/gallery' | '/travel-guide'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/book-and-pen' | '/explorer' | '/gallery' | '/travel-guide'
-  id:
-    | '__root__'
+  fullPaths:
     | '/'
+    | '/about'
     | '/book-and-pen'
     | '/explorer'
     | '/gallery'
     | '/travel-guide'
+    | '/item/$slug'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/about'
+    | '/book-and-pen'
+    | '/explorer'
+    | '/gallery'
+    | '/travel-guide'
+    | '/item/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/book-and-pen'
+    | '/explorer'
+    | '/gallery'
+    | '/travel-guide'
+    | '/item/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BookAndPenRoute: typeof BookAndPenRoute
   ExplorerRoute: typeof ExplorerRoute
   GalleryRoute: typeof GalleryRoute
   TravelGuideRoute: typeof TravelGuideRoute
+  ItemSlugRoute: typeof ItemSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book-and-pen': {
@@ -122,15 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/item/$slug': {
+      id: '/item/$slug'
+      path: '/item/$slug'
+      fullPath: '/item/$slug'
+      preLoaderRoute: typeof ItemSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BookAndPenRoute: BookAndPenRoute,
   ExplorerRoute: ExplorerRoute,
   GalleryRoute: GalleryRoute,
   TravelGuideRoute: TravelGuideRoute,
+  ItemSlugRoute: ItemSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
