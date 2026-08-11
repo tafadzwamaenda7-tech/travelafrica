@@ -177,11 +177,16 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: var(--color-bg-light);
+    background-color: #ffffff;
     font-family: var(--font-sans);
     color: var(--color-dark);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -190,15 +195,27 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-blue-sky);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-sky);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
 @utility hero-overlay {
   background: linear-gradient(
     180deg,
-    oklch(0.24 0.045 262 / 0.55) 0%,
-    oklch(0.24 0.045 262 / 0.35) 45%,
-    oklch(0.24 0.045 262 / 0.7) 100%
+    oklch(0.16 0.03 262 / 0.5) 0%,
+    oklch(0.16 0.03 262 / 0.25) 45%,
+    oklch(0.13 0.03 262 / 0.78) 100%
   );
 }
 
@@ -212,10 +229,74 @@
 
 @utility card-hover {
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.3s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth);
   &:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lift-value);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-whatsapp,
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 select-none;
+  }
+
+  .btn-primary {
+    @apply bg-blue-deep text-white px-6 py-3 text-sm shadow-md hover:bg-blue-ocean hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-200 bg-white text-slate-700 px-6 py-3 text-sm hover:border-blue-deep hover:text-blue-deep hover:-translate-y-0.5;
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp text-white px-6 py-3 text-sm shadow-md hover:opacity-90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-light {
+    @apply bg-white text-blue-deep px-6 py-3 text-sm shadow-md hover:bg-slate-50 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all duration-200 focus:border-blue-deep focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-sky/15;
+  }
+
+  .section {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-slate-900 md:text-4xl;
+  }
+
+  .section-lead {
+    @apply mt-3 text-lg leading-relaxed text-slate-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

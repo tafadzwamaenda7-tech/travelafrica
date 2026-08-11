@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -48,445 +48,284 @@ const factRows = [
   { icon: Stamp, label: "Visa:" },
 ];
 
-function TravelGuide() {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -150]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
+};
 
+function TravelGuide() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      <motion.section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden" style={{ y }}>
+    <div>
+      <section className="relative flex min-h-[56vh] items-center justify-center overflow-hidden bg-slate-900">
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.12 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 20, ease: "linear" }}
+          transition={{ duration: 16, ease: "easeOut" }}
         >
           <img
             src={img("/WhatsApp Image 2026-06-01 at 07.28.46.jpeg")}
             alt="Southern Africa Landscape"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             loading="eager"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
+          <div className="absolute inset-0 hero-overlay" />
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          style={{ opacity }}
-          className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <motion.h1
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight"
-              >
-                <span className="block">Southern Africa</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-deep">
-                  Travel Guide
-                </span>
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.4, duration: 0.6 }}
-                className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed"
-              >
-                Essential travel information for Zimbabwe, Zambia, Botswana &amp; Namibia.
-                <span className="text-blue-400 font-medium"> Visas, currency, health tips, and curated itineraries.</span>
-              </motion.p>
+          <div className="section flex flex-col items-center text-center">
+            <span className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm">
+              <Globe size={13} />
+              Zimbabwe · Zambia · Botswana · Namibia
+            </span>
+            <h1 className="mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Southern Africa{" "}
+              <span className="bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-light bg-clip-text text-transparent">
+                Travel Guide
+              </span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
+              Essential travel information for Zimbabwe, Zambia, Botswana &amp; Namibia. Visas,
+              currency, health tips, and curated itineraries.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#destinations" className="btn-primary">
+                Explore Destinations
+                <ArrowUpRight size={16} />
+              </a>
+              <a href="#itineraries" className="btn-light">
+                View Itineraries
+              </a>
             </div>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.8, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-            >
-              <motion.div initial={{ scale: 0.8 }} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <a
-                  href="#destinations"
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Explore Destinations
-                  <motion.span initial={{ x: 0 }} whileHover={{ x: 2 }} transition={{ duration: 0.2 }}>
-                    <ArrowUpRight size={18} />
-                  </motion.span>
-                </a>
-              </motion.div>
-              <motion.div initial={{ scale: 0.8 }} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <a
-                  href="#itineraries"
-                  className="inline-flex items-center gap-2 px-8 py-3 border border-white/20 text-white font-medium rounded-lg hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
-                >
-                  View Itineraries
-                </a>
-              </motion.div>
-            </motion.div>
           </div>
         </motion.div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        id="destinations"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
-        className="py-20 bg-gray-50"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="destinations" className="py-20">
+        <div className="section">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.4 }}
-            className="text-center mb-16"
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Essential Travel Information</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Everything you need to know for a smooth Southern Africa journey
+            <span className="eyebrow text-blue-deep">Before You Go</span>
+            <h2 className="section-title mt-3">Essential Travel Information</h2>
+            <p className="section-lead">
+              Everything you need to know for a smooth Southern Africa journey.
             </p>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(travelInfo).map(([key, info], i) => {
               const Icon = infoIcons[key] ?? FileText;
               return (
                 <motion.div
                   key={key}
-                  initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  initial="hidden"
+                  whileInView="show"
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-xl transition-all duration-300 cursor-pointer group"
+                  variants={fadeUp}
+                  transition={{ delay: i * 0.08, duration: 0.5 }}
+                  className="card card-hover"
                 >
-                  <div className="space-y-4">
-                    <motion.div
-                      className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 group-hover:bg-blue-200 transition-colors duration-300"
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <Icon size={20} />
-                    </motion.div>
-                    <h3 className="text-lg font-semibold text-gray-900">{info.title}</h3>
-                    <ul className="text-gray-600 space-y-2">
-                      {info.tips.map((tip, j) => (
-                        <motion.li
-                          key={tip}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ delay: 1 + j * 0.1, duration: 0.4 }}
-                          className="flex items-start gap-2 text-sm"
-                        >
-                          <motion.span
-                            initial={{ scale: 0 }}
-                            whileInView={{ scale: 1 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ delay: 1.2 + j * 0.1, duration: 0.3 }}
-                          >
-                            <Check size={14} className="text-blue-ocean mt-0.5 flex-shrink-0" />
-                          </motion.span>
-                          <span>{tip}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-bg text-blue-deep">
+                    <Icon size={22} />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-bold text-slate-900">{info.title}</h3>
+                  <ul className="mt-3 space-y-2">
+                    {info.tips.map((tip) => (
+                      <li key={tip} className="flex items-start gap-2 text-sm text-slate-600">
+                        <Check size={14} className="mt-0.5 shrink-0 text-blue-ocean" />
+                        <span>{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </motion.div>
               );
             })}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
-        className="py-20"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-slate-50 py-20">
+        <div className="section">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.4 }}
-            className="text-center mb-16"
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Country Information</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">Quick facts for planning your journey</p>
+            <span className="eyebrow text-blue-deep">Quick Facts</span>
+            <h2 className="section-title mt-3">Country Information</h2>
+            <p className="section-lead">Quick facts for planning your journey.</p>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {countryCards.map((c, i) => (
               <motion.div
                 key={c.name}
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                initial="hidden"
+                whileInView="show"
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
-                whileHover={{ y: -8, scale: 1.03 }}
-                className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-xl transition-all duration-300 cursor-pointer group"
+                variants={fadeUp}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="card card-hover"
               >
-                <div className="space-y-4">
-                  <motion.div
-                    className="flex items-center gap-3"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <motion.div
-                      className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-gray-200 transition-colors duration-300"
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <span className="text-sm font-bold text-gray-700">{c.code}</span>
-                    </motion.div>
-                    <h3 className="text-lg font-semibold text-gray-900">{c.name}</h3>
-                  </motion.div>
-                  <div className="space-y-2 text-sm">
-                    {factRows.map((row, j) => {
-                      const Icon = row.icon;
-                      const value = [c.capital, c.currency, c.bestMonths, c.visa][j];
-                      return (
-                        <motion.div
-                          key={row.label}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ delay: 1 + i * 0.1 + j * 0.05, duration: 0.4 }}
-                          className="flex items-center gap-2"
-                        >
-                          <Icon size={14} className="text-gray-400" />
-                          <span className="text-gray-600">{row.label}</span>
-                          <span className="font-medium text-gray-900">{value}</span>
-                        </motion.div>
-                      );
-                    })}
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-700">
+                    {c.code}
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-slate-900">{c.name}</h3>
+                </div>
+                <div className="mt-5 space-y-2.5 text-sm">
+                  {factRows.map((row, j) => {
+                    const Icon = row.icon;
+                    const value = [c.capital, c.currency, c.bestMonths, c.visa][j];
+                    return (
+                      <div key={row.label} className="flex items-center gap-2">
+                        <Icon size={14} className="shrink-0 text-slate-400" />
+                        <span className="text-slate-600">{row.label}</span>
+                        <span className="font-medium text-slate-900">{value}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-5 border-t border-slate-100 pt-4">
+                  <p className="mb-2 text-xs font-medium text-slate-500">Popular destinations</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {c.popularDestinations.slice(0, 3).map((d) => (
+                      <span key={d} className="chip">
+                        {d}
+                      </span>
+                    ))}
+                    {c.popularDestinations.length > 3 && (
+                      <span className="text-xs text-slate-400">
+                        +{c.popularDestinations.length - 3}
+                      </span>
+                    )}
                   </div>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ delay: 1.4 + i * 0.1, duration: 0.4 }}
-                    className="pt-3 border-t border-gray-100"
-                  >
-                    <p className="text-xs text-gray-500 mb-2">Popular destinations:</p>
-                    <div className="flex flex-wrap gap-1">
-                      {c.popularDestinations.slice(0, 3).map((d, j) => (
-                        <motion.span
-                          key={d}
-                          initial={{ scale: 0 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ delay: 1.6 + i * 0.1 + j * 0.05, duration: 0.3 }}
-                          className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full hover:bg-gray-200 transition-colors duration-300 cursor-pointer"
-                        >
-                          {d}
-                        </motion.span>
-                      ))}
-                      {c.popularDestinations.length > 3 && (
-                        <span className="text-xs text-gray-500">+{c.popularDestinations.length - 3}</span>
-                      )}
-                    </div>
-                  </motion.div>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        id="itineraries"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
-        className="py-20 bg-gray-50"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="itineraries" className="py-20">
+        <div className="section">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.4 }}
-            className="text-center mb-16"
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-2xl text-center"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Sample Itineraries</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Route ideas for your Southern Africa adventure
-            </p>
+            <span className="eyebrow text-blue-deep">Trip Ideas</span>
+            <h2 className="section-title mt-3">Sample Itineraries</h2>
+            <p className="section-lead">Route ideas for your Southern Africa adventure.</p>
           </motion.div>
-          <div className="grid md:grid-cols-3 gap-8">
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {itineraries.map((it, i) => (
               <motion.div
                 key={it.id}
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="aspect-[16/10] overflow-hidden relative">
-                  <motion.img
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
                     src={img(it.image)}
                     alt={it.title}
-                    className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.7 }}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
+                  <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900 backdrop-blur-sm">
+                    <Clock size={12} />
+                    {it.days}
+                  </span>
                 </div>
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ delay: 1 + i * 0.1, duration: 0.4 }}
-                  className="p-6 space-y-4"
-                >
-                  <motion.div
-                    className="flex items-center gap-2"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <motion.span whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
-                      <Clock size={16} className="text-blue-600" />
-                    </motion.span>
-                    <span className="text-sm font-medium text-blue-600">{it.days}</span>
-                  </motion.div>
-                  <h3 className="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-deep">
                     {it.title}
                   </h3>
-                  <motion.p
-                    className="text-sm text-gray-600"
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <span className="font-medium">Route:</span> {it.route}
-                  </motion.p>
-                  <div className="space-y-2">
-                    <p className="text-sm font-medium text-gray-900">Highlights:</p>
-                    <div className="space-y-1">
-                      {it.highlights.slice(0, 3).map((h, j) => (
-                        <motion.div
-                          key={h}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.3 }}
-                          transition={{ delay: 1.2 + i * 0.1 + j * 0.05, duration: 0.4 }}
-                          className="flex items-center gap-2 text-sm text-gray-600"
-                        >
-                          <motion.span
-                            initial={{ scale: 0 }}
-                            whileInView={{ scale: 1 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ delay: 1.4 + i * 0.1 + j * 0.05, duration: 0.3 }}
-                            className="w-1.5 h-1.5 bg-blue-500 rounded-full"
-                          />
-                          <span>{h}</span>
-                        </motion.div>
-                      ))}
-                    </div>
+                  <p className="mt-2 text-sm text-slate-600">
+                    <span className="font-semibold text-slate-900">Route:</span> {it.route}
+                  </p>
+                  <div className="mt-4 space-y-1.5">
+                    {it.highlights.slice(0, 3).map((h) => (
+                      <div key={h} className="flex items-center gap-2 text-sm text-slate-600">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-ocean" />
+                        {h}
+                      </div>
+                    ))}
                   </div>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ delay: 1.6 + i * 0.1, duration: 0.4 }}
+                  <Link
+                    to="/explorer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-deep transition-colors hover:text-blue-ocean"
                   >
-                    <Link
-                      to="/explorer"
-                      className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors group/link"
-                    >
-                      <span className="group-hover/link:translate-x-1 transition-transform duration-300">
-                        View similar experiences
-                      </span>
-                      <motion.span initial={{ x: 0 }} whileHover={{ x: 2 }} transition={{ duration: 0.2 }}>
-                        <ArrowUpRight size={14} />
-                      </motion.span>
-                    </Link>
-                  </motion.div>
-                </motion.div>
+                    View similar experiences
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
-        className="relative py-20 text-white overflow-hidden"
-      >
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 20, ease: "linear" }}
-        >
+      <section className="relative overflow-hidden py-20 md:py-24">
+        <div className="absolute inset-0">
           <img
             src={img("/668493008_1445659880936274_5546091012089748380_n.jpg")}
             alt="Southern Africa Exploration"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
+            loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/40 to-blue-900/40" />
-        </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-slate-950/50 to-blue-deep/60" />
+        </div>
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial="hidden"
+          whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+          variants={fadeUp}
+          transition={{ duration: 0.6 }}
+          className="relative z-10 text-center"
         >
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">Ready to Explore Southern Africa?</h2>
-            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Browse our curated experiences and start planning your adventure today
+          <div className="section flex flex-col items-center">
+            <h2 className="max-w-2xl font-display text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+              Ready to Explore Southern Africa?
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-blue-100">
+              Browse our curated experiences and start planning your adventure today.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.div
-                initial={{ scale: 0.8 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link
-                  to="/explorer"
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-white text-blue-600 hover:bg-gray-50 font-medium rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  <span>Browse Experiences</span>
-                  <motion.span initial={{ rotate: 0 }} whileHover={{ rotate: 45 }} transition={{ duration: 0.3 }}>
-                    <ArrowUpRight size={18} />
-                  </motion.span>
-                </Link>
-              </motion.div>
-              <motion.div
-                initial={{ scale: 0.8 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 px-8 py-3 border border-white/20 text-white font-medium rounded-lg hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
-                >
-                  Learn More
-                </Link>
-              </motion.div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/explorer" className="btn-light">
+                Browse Experiences
+                <ArrowUpRight size={16} />
+              </Link>
+              <Link to="/about" className="btn-whatsapp">
+                Learn More
+              </Link>
             </div>
           </div>
         </motion.div>
-      </motion.section>
+      </section>
     </div>
   );
 }

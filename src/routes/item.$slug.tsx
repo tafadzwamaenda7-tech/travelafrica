@@ -1,9 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ChevronLeft, Clock, MapPin, MessageCircle, Star, Target } from "lucide-react";
+import { Check, ChevronLeft, Clock, MapPin, MessageCircle, ShieldCheck, Star, Target, X } from "lucide-react";
 
 import { experiences, img, type Experience } from "@/data/site";
 import { useTrip } from "@/lib/trip";
+import { useCurrency } from "@/lib/currency";
+import { waLink } from "@/lib/site";
 
 export const Route = createFileRoute("/item/$slug")({
   loader: ({ params }): { item: Experience } => {
@@ -181,9 +183,15 @@ function journalFor(title: string): Journal | null {
   return journals.find((j) => j.match.some((m) => title.includes(m))) ?? null;
 }
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
+};
+
 function ItemDetail() {
   const { item } = Route.useLoaderData();
   const { addToTrip, tripItems } = useTrip();
+  const { formatPrice } = useCurrency();
   const added = tripItems.some((t) => t.id === item.id);
   const related = [...experiences]
     .filter((e) => e.id !== item.id)
@@ -191,272 +199,350 @@ function ItemDetail() {
     .slice(0, 3);
   const journal = journalFor(item.title);
 
+  const testimonials = [
+    { name: "Sarah J.", text: "The most authentic connection to nature I've ever experienced. Every detail was handled with such care.", origin: "London, UK" },
+    { name: "David M.", text: "A profound experience that stays with you long after you leave the Zambezi. Simply world-class.", origin: "New York, USA" },
+  ];
+
   return (
-    <>
-      <div className="min-h-screen bg-white">
-        <div className="fixed top-32 left-8 z-[70]">
-          <Link to="/explorer">
-            <motion.div
-              whileHover={{ scale: 1.05, x: 5 }}
-              whileTap={{ scale: 0.95 }}
-              className="group flex items-center gap-0 hover:gap-3 bg-dark/20 backdrop-blur-2xl border border-white/10 p-2 pr-2 hover:pr-6 rounded-full text-white transition-all duration-500 shadow-2xl"
-            >
-              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-dark shadow-lg group-hover:bg-blue-600 group-hover:text-white transition-colors duration-500">
-                <ChevronLeft size={20} />
-              </div>
-              <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 text-[10px] font-black uppercase tracking-[0.2em] whitespace-nowrap">
-                Back to Explorer
-              </span>
-            </motion.div>
+    <div className="bg-white">
+      <section className="relative flex min-h-[78vh] items-end overflow-hidden bg-slate-900">
+        <motion.div
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.4, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          <img src={img(item.image)} alt={item.title} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/20" />
+        </motion.div>
+
+        <div className="absolute left-4 top-24 z-20 sm:left-6 lg:left-8">
+          <Link
+            to="/explorer"
+            className="group flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20"
+          >
+            <ChevronLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
+            Back to Explorer
           </Link>
         </div>
 
-        <section className="relative h-[85vh] min-h-[600px] overflow-hidden bg-dark">
-          <motion.div
-            initial={{ scale: 1.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            className="absolute inset-0"
-          >
-            <img src={img(item.image)} alt={item.title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent opacity-80" />
-          </motion.div>
-          <div className="absolute bottom-0 left-0 w-full pb-20 px-6">
-            <div className="max-w-5xl mx-auto space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.8 }}
-                className="space-y-4"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="text-[10px] font-black text-blue-400 uppercase tracking-[0.3em] bg-blue-400/10 backdrop-blur-md px-4 py-2 rounded-full border border-blue-400/20">
-                    {item.category}
-                  </span>
-                  <span className="flex items-center gap-2 text-white/60 text-[10px] font-black uppercase tracking-widest">
-                    <MapPin size={12} className="text-blue-400" /> {item.city}
-                  </span>
-                </div>
-                <h1 className="text-5xl md:text-8xl text-white font-display leading-[0.9] tracking-tighter max-w-4xl">
-                  {item.title}
-                </h1>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 1 }}
-                className="flex flex-wrap gap-12 pt-8 border-t border-white/10"
-              >
-                <div className="space-y-1">
-                  <div className="text-[10px] font-black text-white/30 uppercase tracking-widest">Duration</div>
-                  <div className="text-lg font-light text-white">{item.duration}</div>
-                </div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-black text-white/30 uppercase tracking-widest">Guest Rating</div>
-                  <div className="text-lg font-light text-white flex items-center gap-2">
-                    <Star size={16} className="text-blue-400 fill-blue-400" /> {item.rating}
+        <div className="relative z-10 w-full px-4 pb-12 sm:px-6 lg:px-8">
+          <div className="section">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.7 }}
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="chip border border-white/25 bg-white/15 text-white backdrop-blur-sm">
+                  {item.category}
+                </span>
+                <span className="flex items-center gap-1.5 text-sm text-white/80">
+                  <MapPin size={14} className="text-blue-sky" />
+                  {item.city}, {item.countryCode}
+                </span>
+                <span className="flex items-center gap-1.5 text-sm text-white/80">
+                  <Star size={14} className="fill-amber-400 text-amber-400" />
+                  {item.rating}
+                </span>
+              </div>
+              <h1 className="mt-5 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                {item.title}
+              </h1>
+              <div className="mt-8 flex flex-wrap gap-8 border-t border-white/15 pt-6">
+                <div>
+                  <div className="text-xs font-medium uppercase tracking-wide text-white/50">Duration</div>
+                  <div className="mt-1 flex items-center gap-1.5 text-lg font-semibold text-white">
+                    <Clock size={16} className="text-blue-sky" />
+                    {item.duration}
                   </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-black text-white/30 uppercase tracking-widest">Start Price</div>
-                  <div className="text-lg font-light text-white">${item.price}</div>
+                <div>
+                  <div className="text-xs font-medium uppercase tracking-wide text-white/50">From</div>
+                  <div className="mt-1 text-lg font-semibold text-white">{formatPrice(item.price)}</div>
                 </div>
-              </motion.div>
-            </div>
+                <div>
+                  <div className="text-xs font-medium uppercase tracking-wide text-white/50">Per</div>
+                  <div className="mt-1 text-lg font-semibold text-white">
+                    {item.priceRange?.per || "person"}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="max-w-7xl mx-auto px-6 py-24">
-          <div className="grid lg:grid-cols-12 gap-24">
-            <div className="lg:col-span-7 space-y-32">
-              <div className="space-y-8">
-                <h2 className="text-[10px] font-black text-blue-600 uppercase tracking-[0.4em] mb-4">The Experience</h2>
-                <div className="space-y-6 text-xl text-dark/70 font-light leading-relaxed">
-                  <p className="first-letter:text-5xl first-letter:font-display first-letter:text-blue-600 first-letter:mr-3 first-letter:float-left">
-                    {item.longDescription}
-                  </p>
-                  <p>
-                    Every detail of this journey has been curated to provide a deep, authentic connection to the Southern
-                    African landscape. We focus on low-impact, high-engagement tourism that respects both the environment
-                    and the local heritage.
-                  </p>
-                </div>
-              </div>
+      <section className="py-16 md:py-20">
+        <div className="section grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="space-y-16 lg:col-span-7">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="eyebrow text-blue-deep">The Experience</span>
+              <p className="mt-5 font-display text-lg leading-relaxed text-slate-700">
+                <span className="float-left mr-3 font-display text-5xl font-extrabold leading-[0.9] text-blue-deep">
+                  {item.longDescription.charAt(0)}
+                </span>
+                {item.longDescription.slice(1)}
+              </p>
+              <p className="mt-5 leading-relaxed text-slate-600">
+                Every detail of this journey has been curated to provide a deep, authentic connection
+                to the Southern African landscape. We focus on low-impact, high-engagement tourism
+                that respects both the environment and the local heritage.
+              </p>
+            </motion.div>
 
-              <div className="grid md:grid-cols-2 gap-16 pt-12 border-t border-gray-100">
-                <div className="space-y-8">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-dark flex items-center gap-3">
-                    <div className="w-1 h-6 bg-blue-600" /> What's Included
-                  </h3>
-                  <ul className="space-y-5">
-                    {item.includes.map((h) => (
-                      <li key={h} className="flex items-center gap-4 text-sm font-medium text-dark/60">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-600" /> {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="space-y-8">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-gray-400 flex items-center gap-3">
-                    <div className="w-1 h-6 bg-gray-200" /> Exclusions
-                  </h3>
-                  <ul className="space-y-5">
-                    {item.excludes.map((h) => (
-                      <li key={h} className="flex items-center gap-4 text-sm font-medium text-gray-400">
-                        <div className="w-1.5 h-1.5 rounded-full bg-gray-200" /> {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {journal && (
-                <div className="space-y-12">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-600">Visual Journal</h3>
-                  <div className={`grid gap-4 ${journal.cols === 1 ? "grid-cols-1" : journal.cols === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
-                    {journal.images.map((j) => (
-                      <motion.div
-                        key={j.src + j.aspect}
-                        whileHover={{ scale: 1.02 }}
-                        className={`rounded-3xl overflow-hidden ${j.aspect} bg-gray-100 shadow-xl`}
-                      >
-                        <img
-                          src={img(j.src)}
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                          alt={j.alt}
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-16">
-                <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-600 text-center">
-                  Guest Impressions
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="grid gap-10 sm:grid-cols-2"
+            >
+              <div>
+                <h3 className="mb-5 flex items-center gap-2.5 font-display text-base font-bold text-slate-900">
+                  <span className="h-6 w-1 rounded-full bg-blue-deep" />
+                  What's Included
                 </h3>
-                <div className="grid md:grid-cols-2 gap-12">
-                  {[
-                    { name: "Sarah J.", text: "The most authentic connection to nature I've ever experienced. Every detail was handled with such care.", origin: "London, UK" },
-                    { name: "David M.", text: "A profound experience that stays with you long after you leave the Zambezi. Simply world-class.", origin: "New York, USA" },
-                  ].map((g) => (
-                    <div key={g.name} className="space-y-4">
-                      <div className="flex gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} size={10} className="text-blue-600 fill-blue-600" />
-                        ))}
-                      </div>
-                      <p className="text-lg font-light text-dark italic leading-relaxed">"{g.text}"</p>
-                      <div className="pt-2">
-                        <div className="text-xs font-black uppercase tracking-widest text-dark">{g.name}</div>
-                        <div className="text-[10px] font-medium text-gray-400">{g.origin}</div>
-                      </div>
+                <ul className="space-y-3">
+                  {item.includes.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-slate-600">
+                      <Check size={15} className="mt-0.5 shrink-0 text-emerald-500" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="mb-5 flex items-center gap-2.5 font-display text-base font-bold text-slate-400">
+                  <span className="h-6 w-1 rounded-full bg-slate-300" />
+                  Exclusions
+                </h3>
+                <ul className="space-y-3">
+                  {item.excludes.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-slate-500">
+                      <X size={15} className="mt-0.5 shrink-0 text-slate-400" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {journal && (
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.15 }}
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+              >
+                <span className="eyebrow text-blue-deep">Visual Journal</span>
+                <div
+                  className={`mt-5 grid gap-4 ${
+                    journal.cols === 1 ? "grid-cols-1" : journal.cols === 2 ? "grid-cols-2" : "grid-cols-3"
+                  }`}
+                >
+                  {journal.images.map((j) => (
+                    <div
+                      key={j.src + j.aspect}
+                      className={`group overflow-hidden rounded-xl bg-slate-100 ${j.aspect}`}
+                    >
+                      <img
+                        src={img(j.src)}
+                        className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                        alt={j.alt}
+                        loading="lazy"
+                      />
                     </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
+            )}
 
-              <div className="border-t border-gray-100 pt-12">
-                <div className="bg-blue-50/30 rounded-[3rem] p-12 flex flex-col md:flex-row gap-12 items-center">
-                  <div className="w-20 h-20 rounded-full bg-blue-600/10 flex items-center justify-center shrink-0">
-                    <Target size={32} className="text-blue-600" />
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="eyebrow text-blue-deep">Guest Impressions</span>
+              <div className="mt-5 grid gap-6 md:grid-cols-2">
+                {testimonials.map((g) => (
+                  <figure key={g.name} className="card">
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={13} className="fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <blockquote className="mt-4 text-sm leading-relaxed text-slate-600 italic">
+                      "{g.text}"
+                    </blockquote>
+                    <figcaption className="mt-4 border-t border-slate-100 pt-3">
+                      <div className="text-sm font-bold text-slate-900">{g.name}</div>
+                      <div className="text-xs text-slate-500">{g.origin}</div>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="flex flex-col items-center gap-5 rounded-2xl bg-blue-bg p-8 text-center sm:flex-row sm:text-left"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-blue-deep shadow-sm">
+                <Target size={26} />
+              </span>
+              <div>
+                <h4 className="font-display text-lg font-bold text-slate-900">Conservation Commitment</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  A portion of every booking supports local anti-poaching initiatives and community
+                  education programs in the {item.city} region. By choosing this experience, you are
+                  directly supporting the preservation of Southern Africa's wild heritage.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="sticky top-28 space-y-4">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+                className="rounded-2xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-900/5"
+              >
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <div className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                      Starting from
+                    </div>
+                    <div className="mt-1 font-display text-4xl font-extrabold tracking-tight text-slate-900">
+                      {formatPrice(item.price)}
+                    </div>
+                    <div className="mt-0.5 text-sm text-slate-500">
+                      per {item.priceRange?.per || "person"}
+                    </div>
                   </div>
-                  <div className="space-y-3 text-center md:text-left">
-                    <h4 className="text-xl font-display text-dark">Conservation Commitment</h4>
-                    <p className="text-sm text-gray-500 leading-relaxed font-light">
-                      A portion of every booking is dedicated to local anti-poaching initiatives and community education
-                      programs in the {item.city} region. By choosing this experience, you are directly supporting the
-                      preservation of Southern Africa's wild heritage.
-                    </p>
+                  <span className="chip bg-blue-bg text-blue-deep">
+                    <ShieldCheck size={12} />
+                    Verified
+                  </span>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  <button
+                    onClick={() => addToTrip(item)}
+                    className={`btn w-full !py-4 ${
+                      added ? "bg-emerald-600 text-white hover:bg-emerald-600" : "btn-primary"
+                    }`}
+                  >
+                    {added ? "Added to Your Trip" : "Add to Trip"}
+                  </button>
+                  <a
+                    href={waLink(`I'm interested in ${item.title} at ${item.city}. Please send me more details.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-whatsapp w-full !py-4"
+                  >
+                    <MessageCircle size={18} />
+                    Ask on WhatsApp
+                  </a>
+                </div>
+
+                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                      <ShieldCheck size={14} className="text-emerald-500" />
+                      Verified
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">Local licensed operator</p>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                      <Clock size={14} className="text-blue-deep" />
+                      Flexible
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">Dates &amp; customization available</p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="sticky top-32 space-y-8">
-                <div className="bg-white p-12 rounded-[3rem] border border-gray-100 shadow-2xl shadow-gray-200/50 space-y-10">
-                  <div className="flex justify-between items-start">
-                    <div className="space-y-1">
-                      <div className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Secure Portal</div>
-                      <div className="text-5xl font-light text-dark">${item.price}</div>
-                    </div>
-                    <div className="text-right text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                      Per {item.priceRange?.per || "person"}
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => addToTrip(item)}
-                      className={`w-full py-6 rounded-2xl font-black text-xs uppercase tracking-[0.2em] transition-all duration-500 shadow-xl ${
-                        added ? "bg-blue-600 text-white shadow-blue-600/30" : "bg-dark text-white shadow-dark/20 hover:bg-blue-600"
-                      }`}
-                    >
-                      {added ? "Added to Itinerary" : "Confirm & Add to Trip"}
-                    </motion.button>
-                    <button
-                      onClick={() => window.open(`https://wa.me/263771135905?text=I'm interested in ${item.title}`, "_blank")}
-                      className="w-full py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] border-2 border-whatsapp text-whatsapp hover:bg-whatsapp hover:text-white transition-all duration-300 flex items-center justify-center gap-3"
-                    >
-                      <MessageCircle size={16} /> Instant Inquiry
-                    </button>
-                  </div>
-                  <div className="pt-10 border-t border-gray-50 grid grid-cols-2 gap-8">
-                    <div className="space-y-2">
-                      <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-dark">
-                        <Target size={16} />
-                      </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-dark/40">Verified</div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-dark">
-                        <Clock size={16} />
-                      </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-dark/40">Flexible</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </motion.div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="bg-white py-32 border-t border-gray-100">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-display text-dark">You May Also Like</h2>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {related.map((h) => (
+      <section className="border-t border-slate-100 bg-slate-50 py-16 md:py-20">
+        <div className="section">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            transition={{ duration: 0.5 }}
+            className="mb-10 text-center"
+          >
+            <span className="eyebrow text-blue-deep">Continue Exploring</span>
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+              You May Also Like
+            </h2>
+          </motion.div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {related.map((h, i) => (
+              <motion.div
+                key={h.id}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="h-full"
+              >
                 <Link
-                  key={h.id}
                   to="/item/$slug"
                   params={{ slug: h.id }}
-                  className="group block bg-blue-bg rounded-[2.5rem] overflow-hidden hover:shadow-xl transition-all duration-500 border border-gray-100"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="p-2">
-                    <div className="aspect-[4/3] rounded-[2rem] overflow-hidden">
-                      <img
-                        src={img(h.image)}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        alt={h.title}
-                      />
-                    </div>
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={img(h.image)}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      alt={h.title}
+                      loading="lazy"
+                    />
                   </div>
-                  <div className="p-8 pt-4 space-y-3">
-                    <h3 className="text-xl font-display text-dark leading-tight group-hover:text-blue-600 transition-colors">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-base font-bold text-slate-900 transition-colors group-hover:text-blue-deep">
                       {h.title}
                     </h3>
-                    <p className="text-sm text-gray-500 leading-relaxed line-clamp-3">{h.description}</p>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-500">{h.description}</p>
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                      <span className="font-semibold text-blue-deep">{formatPrice(h.price)}</span>
+                      <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
+                        <Clock size={12} />
+                        {h.duration}
+                      </span>
+                    </div>
                   </div>
                 </Link>
-              ))}
-            </div>
+              </motion.div>
+            ))}
           </div>
-        </section>
-      </div>
-    </>
+        </div>
+      </section>
+    </div>
   );
 }

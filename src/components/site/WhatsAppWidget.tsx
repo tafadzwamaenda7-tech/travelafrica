@@ -110,9 +110,6 @@ export function WhatsAppWidget() {
           aria-label="WhatsApp chat"
         >
           {open ? <X size={28} /> : <MessageCircle size={28} />}
-          <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center shadow-lg">
-            <span className="text-white text-[11px] font-bold">1</span>
-          </div>
         </motion.button>
       </div>
     </div>

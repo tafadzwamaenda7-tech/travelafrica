@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowRight,
   Globe,
   Heart,
+  MapPin,
   MessageCircle,
   Star,
   Users,
 } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 
 import { ExperienceCard } from "@/components/site/ExperienceCard";
 import { experiences, gallery, personas, img, type PersonaId } from "@/data/site";
@@ -83,42 +84,10 @@ const heroDestinations = [
 ];
 
 const homeStats = [
-  {
-    icon: Globe,
-    label: "4 Countries",
-    description: "Zimbabwe, Zambia, Botswana, Namibia",
-    circle: "bg-blue-100",
-    iconClass: "text-blue-600",
-    animate: { rotate: 360 },
-    transition: { duration: 20, repeat: Infinity, ease: "linear" as const },
-  },
-  {
-    icon: Users,
-    label: "15,000+ Travelers",
-    description: "Satisfied clients worldwide",
-    circle: "bg-blue-light",
-    iconClass: "text-blue-ocean",
-    animate: { opacity: [0, 1, 0] },
-    transition: { duration: 2 },
-  },
-  {
-    icon: Star,
-    label: "4.9/5 Rating",
-    description: "Consistent excellence",
-    circle: "bg-blue-100",
-    iconClass: "text-blue-600",
-    animate: { pathLength: 1 },
-    transition: { duration: 1.5 },
-  },
-  {
-    icon: Heart,
-    label: "Community Impact",
-    description: "Supporting local education",
-    circle: "bg-blue-light",
-    iconClass: "text-blue-ocean",
-    animate: { scale: [1, 1.2, 1] },
-    transition: { duration: 2, repeat: Infinity },
-  },
+  { icon: Globe, value: "4", label: "Countries", description: "Zimbabwe, Zambia, Botswana, Namibia" },
+  { icon: Users, value: "15,000+", label: "Travelers", description: "Satisfied clients worldwide" },
+  { icon: Star, value: "4.9/5", label: "Rating", description: "Across 2,400+ reviews" },
+  { icon: Heart, value: "2,450+", label: "Students", description: "Supported via Book & Pen" },
 ];
 
 const wildAfricaVideo = gallery.find((g) => g.id === "g1");
@@ -146,342 +115,344 @@ function getFiltered(persona: PersonaId | null) {
   return matched.length >= 3 ? matched.slice(0, 3) : experiences.slice(0, 3);
 }
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
+};
+
 function Home() {
   const { persona, setPersona } = useTrip();
   const filtered = useMemo(() => getFiltered(persona), [persona]);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <div className="space-y-20 pb-20">
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div>
+      <section
+        ref={heroRef}
+        className="relative flex min-h-[92vh] items-center justify-center overflow-hidden bg-slate-900"
+      >
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 20, ease: "linear" }}
+          transition={{ duration: 12, ease: "easeOut" }}
         >
           <img
             src={img("/654000370_1426611416174454_8064724270255052151_n.jpg")}
             alt="Victoria Falls - Southern Africa Landscape"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             loading="eager"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/30" />
+          <div className="absolute inset-0 hero-overlay" />
         </motion.div>
+
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10"
+          style={{ y: heroY, opacity: heroOpacity }}
+          className="relative z-10 w-full px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
-          <div className="text-center space-y-10">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
+          <div className="section flex flex-col items-center text-center">
+            <motion.span
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
-              className="space-y-6"
+              transition={{ delay: 0.1, duration: 0.6 }}
+              className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm"
             >
-              <motion.h1
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-6xl md:text-8xl font-display font-bold text-white leading-tight tracking-tight"
-              >
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="block">
-                  Discover
-                </motion.span>
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1 }}
-                  className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-deep"
-                >
-                  Southern Africa
-                </motion.span>
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="block">
-                  Like Never Before
-                </motion.span>
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.4, duration: 0.6 }}
-                className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed font-light"
-              >
-                Expertly crafted journeys across Zimbabwe, Zambia, Botswana &amp; Namibia with
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.6 }}
-                  className="text-blue-400 font-medium"
-                >
-                  {" "}local professional guidance
-                </motion.span>
-                .
-              </motion.p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              <MapPin size={12} />
+              Southern Africa's Premier Safari Agency
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.8, duration: 0.8 }}
-              className="max-w-5xl mx-auto"
+              transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
+              className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
             >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {heroDestinations.map((dest, i) => (
-                  <motion.div
-                    key={dest.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 2 + i * 0.1, duration: 0.6 }}
-                    whileHover={{ y: -5, scale: 1.05 }}
-                    className="group block"
-                  >
-                    <Link to={dest.link}>
-                      <div className="relative overflow-hidden rounded-xl border-2 border-white/10 bg-black/20 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-black/30">
-                        <div className="aspect-[4/3] overflow-hidden">
-                          <img
-                            src={img(dest.image)}
-                            alt={`${dest.name}, ${dest.country}`}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                        </div>
-                        <div className="absolute bottom-0 left-0 right-0 p-4">
-                          <h3 className="text-white font-semibold text-sm mb-1">{dest.name}</h3>
-                          <p className="text-white/70 text-xs">{dest.description}</p>
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
+              Discover Southern Africa
+              <span className="mt-2 block bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-light bg-clip-text text-transparent">
+                Like Never Before
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.6 }}
+              className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl"
+            >
+              Expertly crafted journeys across Zimbabwe, Zambia, Botswana &amp; Namibia — led by
+              local guides who know the bush and the people.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.6 }}
+              className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
+            >
+              <Link to="/explorer" className="btn-primary !px-8 !py-3.5 !text-base">
+                Explore Experiences
+                <ArrowRight size={18} />
+              </Link>
+              <a
+                href={waLink("Hi! I'd like to plan an African adventure.")}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-whatsapp !px-8 !py-3.5 !text-base"
+              >
+                <MessageCircle size={18} />
+                Get a Quote
+              </a>
             </motion.div>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:block"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-white/40 p-1.5"
+            aria-hidden="true"
+          >
+            <div className="h-2 w-1 rounded-full bg-white/70" />
+          </motion.div>
         </motion.div>
       </section>
 
-      <section className="bg-gray-50 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Local Expertise Since 2023</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Based in Victoria Falls with deep knowledge across Southern Africa
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {homeStats.map((stat, i) => (
+      <section className="relative z-10 -mt-20 pb-4">
+        <div className="section">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {heroDestinations.map((dest, i) => (
               <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 30 }}
+                key={dest.name}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + i * 0.2, duration: 0.6 }}
-                className="text-center"
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ delay: 0.8 + i * 0.2 }}
-                  className={`w-16 h-16 ${stat.circle} rounded-full flex items-center justify-center mx-auto mb-4`}
+                <Link
+                  to={dest.link}
+                  className="group relative block overflow-hidden rounded-2xl bg-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <motion.div
-                    initial={stat.animate}
-                    animate={stat.animate}
-                    transition={stat.transition}
-                  >
-                    <stat.icon size={24} className={stat.iconClass} />
-                  </motion.div>
-                </motion.div>
-                <h3 className="font-semibold text-lg text-gray-900 mb-2">{stat.label}</h3>
-                <p className="text-gray-600">{stat.description}</p>
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={img(dest.image)}
+                      alt={`${dest.name}, ${dest.country}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/10 to-transparent" />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-blue-sky">
+                      {dest.country}
+                    </span>
+                    <h3 className="font-display text-base font-bold text-white">{dest.name}</h3>
+                    <p className="mt-0.5 text-xs text-white/70">{dest.description}</p>
+                  </div>
+                  <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-900 opacity-0 shadow transition-all duration-300 group-hover:opacity-100">
+                    <ArrowRight size={15} />
+                  </div>
+                </Link>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 md:py-24">
+        <div className="section">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-center mb-12"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="text-center"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <span className="eyebrow text-blue-deep">Why Travel With Us</span>
+            <h2 className="section-title mt-3">Local Expertise Since 2023</h2>
+            <p className="section-lead mx-auto max-w-2xl">
+              Based in Victoria Falls with deep knowledge across Southern Africa.
+            </p>
+          </motion.div>
+          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+            {homeStats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={fadeUp}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="group bg-white p-8 text-center transition-colors duration-300 hover:bg-blue-bg"
+              >
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-bg text-blue-deep transition-all duration-300 group-hover:bg-blue-deep group-hover:text-white">
+                  <stat.icon size={22} />
+                </span>
+                <div className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-sm font-semibold text-slate-700">{stat.label}</div>
+                <p className="mt-1 text-xs text-slate-500">{stat.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 md:py-24">
+        <div className="section">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <span className="eyebrow text-blue-deep">Curated For You</span>
+            <h2 className="section-title mt-3">
               {persona
-                ? `Personalized For ${personas.find((p) => p.id === persona)?.label ?? ""}`
+                ? `Adventures for ${personas.find((p) => p.id === persona)?.label ?? "You"}`
                 : "Choose Your Travel Style"}
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="section-lead">
               {persona
-                ? "Hand-picked adventures selected for your travel style"
-                : "Select your traveler type for personalized recommendations and pricing"}
+                ? "Hand-picked experiences matched to your travel style and budget."
+                : "Select your traveler type for personalized recommendations and pricing."}
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="mb-8"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-10"
           >
-            <div className="flex flex-wrap items-center justify-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
-              <span className="text-sm font-medium text-gray-700">Filter by:</span>
-              <div className="flex flex-wrap gap-2">
-                <motion.button
-                  initial={{ scale: 0.8 }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setPersona(null)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    persona
-                      ? "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
-                      : "bg-blue-600 text-white shadow-md"
-                  }`}
-                >
-                  All
-                </motion.button>
-                {personas.map((p) => (
-                  <motion.button
-                    key={p.id}
-                    initial={{ scale: 0.8 }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setPersona(p.id)}
-                    transition={{ delay: 0.1 * personas.indexOf(p) }}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                      persona === p.id
-                        ? "bg-blue-600 text-white shadow-md"
-                        : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+              <span className="px-3 text-sm font-medium text-slate-500">Filter by:</span>
+              {[
+                { id: null as PersonaId | null, label: "All" },
+                ...personas.map((p) => ({ id: p.id as PersonaId, label: p.label })),
+              ].map((opt) => {
+                const active = persona === opt.id;
+                return (
+                  <button
+                    key={opt.label}
+                    onClick={() => setPersona(opt.id)}
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                      active
+                        ? "bg-blue-deep text-white shadow-md"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
-                    {p.label}
-                  </motion.button>
-                ))}
-              </div>
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-center mb-8"
-          >
-            <motion.h3
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl font-bold text-gray-900 mb-2"
-            >
+          <div className="mt-10 flex items-center justify-between gap-4">
+            <h3 className="font-display text-xl font-bold text-slate-900">
               {persona ? "Your Adventures" : "Featured Experiences"}
-            </motion.h3>
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="text-sm text-gray-600"
-            >
-              {filtered.length} experiences available
-            </motion.p>
-          </motion.div>
+            </h3>
+            <span className="text-sm text-slate-500">{filtered.length} experiences available</span>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-6"
-          >
-            {filtered.map((experience) => (
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((experience, i) => (
               <motion.div
                 key={experience.id}
-                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-                className="group"
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="h-full"
               >
                 <ExperienceCard item={experience} />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.5 }}
-            className="text-center"
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ duration: 0.5 }}
+            className="mt-12 text-center"
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-blue-700 p-0.5 rounded-xl shadow-lg"
-            >
-              <Link
-                to="/explorer"
-                className="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-lg font-bold text-gray-900 hover:bg-gray-50 transition-all duration-300 group text-sm"
-              >
-                {persona ? "View All Adventures" : "Explore Experiences"}
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
+            <Link to="/explorer" className="btn-primary">
+              {persona ? "View All Adventures" : "Explore Experiences"}
+              <ArrowRight size={16} />
+            </Link>
           </motion.div>
         </div>
       </section>
 
       {wildAfricaVideo && (
-        <section className="py-16 bg-gradient-to-b from-white to-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10"
-            >
-              <div className="w-full lg:w-[35%] shrink-0">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        <section className="py-20 md:py-24">
+          <div className="section">
+            <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-12">
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+                className="w-full lg:w-[38%]"
+              >
+                <span className="eyebrow text-blue-deep">Watch &amp; Wonder</span>
+                <h2 className="section-title mt-3">
                   See{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-deep to-blue-ocean">
+                  <span className="bg-gradient-to-r from-blue-deep to-blue-ocean bg-clip-text text-transparent">
                     Yourself Here
                   </span>
                 </h2>
-                <p className="text-base text-gray-600 mb-5">
+                <p className="section-lead">
                   Watch what an African adventure looks like. This is what awaits you.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                    <Link
-                      to="/gallery"
-                      className="inline-flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-gray-800 transition-colors shadow-lg"
-                    >
-                      View Full Gallery
-                      <ArrowRight size={16} />
-                    </Link>
-                  </motion.div>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Link to="/gallery" className="btn-secondary">
+                    View Full Gallery
+                    <ArrowRight size={16} />
+                  </Link>
                   <a
                     href={waLink("Hi! I saw your wild Africa video and I'd like to book a similar adventure.")}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 bg-whatsapp text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:opacity-90 transition-all shadow-lg"
+                    className="btn-whatsapp"
                   >
                     <MessageCircle size={16} />
                     Book This Experience
                   </a>
                 </div>
-              </div>
+              </motion.div>
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative w-full lg:w-[65%] rounded-2xl overflow-hidden shadow-2xl bg-black"
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="relative w-full flex-1 overflow-hidden rounded-2xl bg-black shadow-2xl"
               >
                 {wildAfricaVideo.type === "video" && wildAfricaVideo.src.includes("youtube") ? (
                   <iframe
                     src={wildAfricaVideo.src}
                     title={wildAfricaVideo.title}
-                    className="w-full aspect-[16/9]"
+                    className="aspect-video w-full"
                     allow="autoplay; encrypted-media"
                     allowFullScreen
                   />
@@ -493,64 +464,68 @@ function Home() {
                     loop
                     playsInline
                     preload="none"
-                    className="w-full aspect-[16/9] object-cover"
+                    className="aspect-video w-full object-cover"
                     poster={wildAfricaVideo.thumbnail}
                   />
                 )}
               </motion.div>
-            </motion.div>
+            </div>
           </div>
         </section>
       )}
 
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl overflow-hidden">
+      <section className="pb-20 md:pb-24">
+        <div className="section">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            transition={{ duration: 0.7 }}
+            className="relative overflow-hidden rounded-3xl"
+          >
             <div className="absolute inset-0">
               <img
                 src={img("/Gambian%20classroom.jpg")}
                 alt="Classroom in Africa"
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/60" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-900/40" />
             </div>
-            <div className="relative p-8 md:p-12 text-white">
-              <div className="max-w-3xl">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-blue-ocean rounded-xl flex items-center justify-center">
-                    <Heart size={24} />
-                  </div>
-                  <h3 className="text-2xl font-bold">Book &amp; Pen Initiative</h3>
+            <div className="relative px-6 py-16 md:px-16 md:py-20">
+              <div className="max-w-xl">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-blue-sky backdrop-blur-sm">
+                    <Heart size={22} />
+                  </span>
+                  <span className="eyebrow text-blue-sky">Book &amp; Pen Initiative</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight text-white md:text-4xl">
                   Your Travel Transforms Local Education
                 </h2>
-                <p className="text-lg text-white/90 mb-8">
-                  Every booking contributes directly to purchasing school supplies for rural communities in Zimbabwe.
+                <p className="mt-4 text-lg leading-relaxed text-white/85">
+                  Every booking contributes directly to purchasing school supplies for rural
+                  communities in Zimbabwe.
                 </p>
-                <div className="grid grid-cols-2 gap-8 mb-8">
+                <div className="mt-8 grid max-w-md grid-cols-2 gap-6">
                   <div>
-                    <div className="text-3xl font-bold text-blue-sky">2,500+</div>
-                    <div className="text-white/80">Students Assisted</div>
+                    <div className="font-display text-3xl font-extrabold text-blue-sky">2,500+</div>
+                    <div className="mt-1 text-sm text-white/75">Students Assisted</div>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-blue-sky">14</div>
-                    <div className="text-white/80">Schools Supported</div>
+                    <div className="font-display text-3xl font-extrabold text-blue-sky">14</div>
+                    <div className="mt-1 text-sm text-white/75">Schools Supported</div>
                   </div>
                 </div>
-                <Link
-                  to="/book-and-pen"
-                  className="inline-flex items-center gap-2 bg-blue-ocean text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-deep transition-colors"
-                >
+                <Link to="/book-and-pen" className="btn-primary mt-9 !bg-blue-sky hover:!bg-blue-ocean">
                   Learn How We Give Back
-                  <ArrowRight size={20} />
+                  <ArrowRight size={17} />
                 </Link>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>
   );
 }
-

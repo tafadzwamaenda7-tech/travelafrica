@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Calendar, Check, Clock, Compass, GraduationCap, MapPin, MessageCircle, Plus, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Check, MapPin, MessageCircle, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { useTrip } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
@@ -33,21 +33,10 @@ export function TripDrawer() {
     setTimeout(() => setAddedId(null), 2000);
   };
 
-  const progress = Math.min((tripItems.length / 12) * 100, 100);
-  const stage = useMemo(
-    () => (progress === 0 ? "Planning" : progress < 30 ? "Drafting" : progress < 70 ? "Narrative" : progress < 100 ? "Logistics" : "Ready"),
-    [progress],
-  );
-  const statusWord =
-    stage === "Planning" ? "Conceptualizing" : stage === "Drafting" ? "Designing" : stage === "Narrative" ? "Refining" : stage === "Logistics" ? "Finalizing" : "Complete";
-
-  const recommendations = useMemo(() => {
-    const addedIds = new Set(tripItems.map((item) => item.id));
-    return experiences
-      .filter((item) => !addedIds.has(item.id))
-      .sort((a, b) => b.rating - a.rating)
-      .slice(0, 6);
-  }, [tripItems]);
+  const recommendations = experiences
+    .filter((item) => !tripItems.some((t) => t.id === item.id))
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 4);
 
   return (
     <AnimatePresence>
@@ -58,263 +47,164 @@ export function TripDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsTripOpen(false)}
-            className="fixed inset-0 bg-dark/20 backdrop-blur-sm z-[80]"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[80]"
           />
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 40, stiffness: 400, mass: 1 }}
-            className="fixed right-0 top-0 h-screen w-full max-w-2xl bg-white z-[90] shadow-[-20px_0_60px_-10px_rgba(0,0,0,0.1)] flex flex-col"
+            transition={{ type: "spring", damping: 36, stiffness: 380, mass: 1 }}
+            role="dialog"
+            aria-label="Your trip"
+            className="fixed right-0 top-0 z-[90] flex h-screen w-full max-w-xl flex-col bg-white shadow-2xl"
           >
-            <div className="relative bg-gradient-to-br from-slate-50 to-white border-b border-slate-200/60">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-blue-ocean/5" />
-              <div className="relative p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-6">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
-                        <div className="text-[7px] font-extrabold text-blue-600 uppercase tracking-[0.4em] opacity-80">
-                          Experience Portfolio
-                        </div>
-                      </div>
-                      <h3 className="text-2xl font-bold text-slate-900 tracking-tight leading-tight">
-                        Curated Itinerary
-                      </h3>
-                    </div>
-                    <div className="h-8 w-px bg-gradient-to-b from-slate-200 to-transparent" />
-                    <div className="flex items-center gap-4">
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-100">
-                        <Calendar size={12} className="text-slate-500" />
-                        <span className="text-sm font-semibold text-slate-700">{tripItems.length}</span>
-                      </div>
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-100">
-                        <Clock size={12} className="text-slate-500" />
-                        <span className="text-sm font-semibold text-slate-700">{tripItems.length * 3}d</span>
-                      </div>
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-100">
-                        <GraduationCap size={12} className="text-slate-500" />
-                        <span className="text-sm font-semibold text-slate-700">2p</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="flex flex-col items-end">
-                      <div className="flex items-center gap-2 mb-1">
-                        <div className="w-2 h-2 bg-blue-sky rounded-full animate-pulse" />
-                        <div className="text-[7px] font-extrabold text-slate-500 uppercase tracking-[0.3em]">
-                          {statusWord}
-                        </div>
-                      </div>
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-2xl font-bold text-slate-900 tabular-nums">{Math.round(progress)}</span>
-                        <span className="text-sm font-medium text-slate-500">%</span>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setIsTripOpen(false)}
-                      className="group w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all duration-200 shadow-sm"
-                      aria-label="Close trip drawer"
-                    >
-                      <X size={18} className="group-hover:rotate-90 transition-transform duration-300" />
-                    </button>
-                  </div>
-                </div>
+            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+              <div>
+                <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">Your Trip</h3>
+                <p className="mt-0.5 text-sm text-slate-500">
+                  {tripItems.length === 0
+                    ? "No experiences added yet"
+                    : `${tripItems.length} experience${tripItems.length === 1 ? "" : "s"} · ${persona ? `Traveling as ${persona}` : "General travel"}`}
+                </p>
               </div>
-              <div className="relative h-1 bg-slate-100">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${progress}%` }}
-                  className="h-full bg-gradient-to-r from-blue-500 to-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.3)] relative"
-                >
-                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-blue-600 rounded-full shadow-lg" />
-                </motion.div>
-              </div>
+              <button
+                onClick={() => setIsTripOpen(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:bg-slate-900 hover:text-white"
+                aria-label="Close trip drawer"
+              >
+                <X size={16} />
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto">
-              <div className="p-6 space-y-4">
-                <AnimatePresence mode="popLayout">
-                  {tripItems.map((item) => (
-                    <motion.div
-                      key={item.id}
-                      layout
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, x: 20 }}
-                      className="group relative flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all duration-300"
+              <div className="p-6">
+                {tripItems.length === 0 ? (
+                  <div className="py-20 text-center">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-bg text-blue-deep">
+                      <Sparkles size={28} />
+                    </div>
+                    <h4 className="mt-5 font-display text-lg font-bold text-slate-900">
+                      Build your African adventure
+                    </h4>
+                    <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500">
+                      Add experiences from our explorer to create a custom itinerary, then send it to
+                      us for a final quote.
+                    </p>
+                    <button
+                      onClick={() => setIsTripOpen(false)}
+                      className="btn-primary mt-6"
                     >
-                      <div className="w-16 h-20 rounded-lg overflow-hidden bg-gray-200 shrink-0">
-                        <img
-                          src={item.image}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          alt=""
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-start mb-2">
-                          <div className="min-w-0">
-                            <div className="text-[8px] font-black text-blue-600 uppercase tracking-[0.2em] mb-1">
-                              {item.category}
-                            </div>
-                            <h4 className="text-sm font-display text-dark font-medium leading-tight truncate">
+                      Browse Experiences
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <AnimatePresence mode="popLayout">
+                      {tripItems.map((item) => (
+                        <motion.div
+                          key={item.id}
+                          layout
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, x: 20 }}
+                          className="flex items-center gap-4 rounded-xl border border-slate-100 bg-white p-3 shadow-sm"
+                        >
+                          <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                            <img
+                              src={item.image}
+                              className="h-full w-full object-cover"
+                              alt=""
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="truncate font-display text-sm font-semibold text-slate-900">
                               {item.title}
                             </h4>
-                            <div className="text-[8px] text-gray-400 font-medium uppercase tracking-widest flex items-center gap-1 mt-1">
-                              <MapPin size={8} className="text-gray-300" /> {item.city}
+                            <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                              <MapPin size={11} />
+                              {item.city}, {item.country}
+                            </div>
+                            <div className="mt-1.5 font-semibold text-blue-deep">
+                              {formatPrice(item.price)}
                             </div>
                           </div>
                           <button
                             onClick={() => removeFromTrip(item.id)}
-                            className="p-1.5 text-gray-400 hover:text-gray-500 hover:bg-gray-100 rounded-lg transition-all flex-shrink-0"
+                            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
                             aria-label={`Remove ${item.title}`}
                           >
-                            <Trash2 size={14} />
+                            <Trash2 size={15} />
                           </button>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <div className="text-sm font-semibold text-dark">{formatPrice(item.price)}</div>
-                          <div className="h-2 w-[1px] bg-gray-300" />
-                          <div className="text-[8px] font-black text-blue-ocean uppercase tracking-widest bg-blue-light px-2 py-0.5 rounded">
-                            Confirmed
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-
-                {tripItems.length === 0 && (
-                  <div className="py-16 text-center space-y-6">
-                    <div className="text-2xl font-display text-gray-200 italic px-8 leading-relaxed tracking-tighter">
-                      Your premium African experience awaits curation.
-                    </div>
-                    <button
-                      onClick={() => setIsTripOpen(false)}
-                      className="inline-flex items-center gap-3 text-[10px] font-black text-blue-600 uppercase tracking-[0.4em] group"
-                    >
-                      Begin Curation{" "}
-                      <Compass size={14} className="group-hover:rotate-90 transition-transform" />
-                    </button>
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
                   </div>
                 )}
               </div>
 
-              {tripItems.length > 0 && recommendations.length > 0 && (
-                <div className="border-t border-gray-100 bg-gray-50/50">
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 bg-blue-sky rounded-full animate-pulse" />
-                        <div>
-                          <h4 className="text-[10px] font-black text-blue-ocean uppercase tracking-[0.4em]">
-                            Intelligent Recommendations
-                          </h4>
-                          <div className="text-[9px] text-gray-400 italic">
-                            Algorithmically curated based on your preferences
+              {tripItems.length > 0 && (
+                <div className="px-6 pb-6">
+                  <div className="mb-3 flex items-center gap-2">
+                    <h4 className="font-display text-sm font-bold text-slate-900">You might also like</h4>
+                    <div className="h-px flex-1 bg-slate-100" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {recommendations.map((item) => (
+                      <div
+                        key={item.id}
+                        className="group relative overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition-shadow hover:shadow-md"
+                      >
+                        <div className="relative aspect-[16/10]">
+                          <img
+                            src={item.image}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            alt=""
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent" />
+                          <button
+                            onClick={() => quickAdd(item)}
+                            className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full shadow-lg transition-all ${
+                              addedId === item.id
+                                ? "bg-emerald-500 text-white"
+                                : "bg-white/90 text-slate-900 hover:bg-blue-deep hover:text-white"
+                            }`}
+                            aria-label={`Add ${item.title} to trip`}
+                          >
+                            {addedId === item.id ? <Check size={15} /> : <Plus size={15} />}
+                          </button>
+                          <div className="absolute inset-x-0 bottom-0 p-3">
+                            <h5 className="truncate font-display text-xs font-semibold text-white">
+                              {item.title}
+                            </h5>
+                            <div className="mt-0.5 text-xs text-white/80">{formatPrice(item.price)}</div>
                           </div>
                         </div>
                       </div>
-                      <span className="text-[8px] font-bold text-gray-300 uppercase tracking-widest bg-white px-2 py-1 rounded-full border border-gray-200">
-                        {recommendations.length} Optimized
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      {recommendations.slice(0, 4).map((item) => (
-                        <motion.div
-                          key={item.id}
-                          whileHover={{ y: -4, scale: 1.02 }}
-                          className="group relative bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
-                        >
-                          <div className="aspect-[4/3] relative overflow-hidden">
-                            <img
-                              src={item.image}
-                              className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-300 group-hover:scale-105"
-                              alt=""
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                            <div className="absolute top-2 right-2">
-                              <AnimatePresence mode="wait">
-                                {addedId === item.id ? (
-                                  <motion.div
-                                    key="check"
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="w-8 h-8 rounded-full bg-blue-sky flex items-center justify-center text-white shadow-lg"
-                                  >
-                                    <Check size={16} />
-                                  </motion.div>
-                                ) : (
-                                  <motion.button
-                                    key="add"
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    onClick={() => quickAdd(item)}
-                                    className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-white flex items-center justify-center text-dark shadow-md hover:bg-blue-deep hover:text-white hover:border-blue-deep transition-all"
-                                    aria-label={`Add ${item.title} to trip`}
-                                  >
-                                    <Plus size={16} />
-                                  </motion.button>
-                                )}
-                              </AnimatePresence>
-                            </div>
-                            <div className="absolute bottom-0 left-0 right-0 p-3">
-                              <div className="space-y-2">
-                                <span className="text-[6px] font-black text-white uppercase tracking-widest bg-white/20 backdrop-blur-sm px-1.5 py-0.5 rounded-full inline-block">
-                                  {item.category}
-                                </span>
-                                <h5 className="text-xs font-display text-white leading-tight font-medium">
-                                  {item.title}
-                                </h5>
-                                <div className="flex items-center justify-between">
-                                  <div className="text-[8px] text-white/80 font-medium uppercase tracking-widest flex items-center gap-1">
-                                    <MapPin size={6} /> {item.city}
-                                  </div>
-                                  <div className="text-sm font-light text-white">{formatPrice(item.price)}</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
               )}
+            </div>
 
-              <div className="border-t border-gray-100 bg-white p-6">
-                <div className="flex items-center justify-between gap-4 mb-3">
-                  <div className="space-y-0">
-                    <div className="text-[8px] font-black text-gray-300 uppercase tracking-widest leading-none">
-                      Total Investment
-                    </div>
-                    <div className="text-2xl font-display text-dark tracking-tighter leading-none">
+            {tripItems.length > 0 && (
+              <div className="border-t border-slate-100 bg-slate-50 px-6 py-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-500">Estimated total</div>
+                    <div className="font-display text-2xl font-bold tracking-tight text-slate-900">
                       {formatPrice(totalPrice)}
                     </div>
                   </div>
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    disabled={tripItems.length === 0}
+                  <button
                     onClick={openWhatsApp}
-                    className="flex-1 bg-whatsapp text-white py-3 px-4 rounded-xl font-black text-[9px] uppercase tracking-[0.3em] shadow-lg transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90 flex items-center justify-center gap-2 group"
+                    className="btn-whatsapp !px-6 !py-3"
                   >
-                    <MessageCircle size={14} strokeWidth={1.5} className="group-hover:rotate-12 transition-transform" />
-                    WhatsApp Quote
-                  </motion.button>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="text-[7px] font-medium text-gray-300 italic max-w-[70%] leading-tight">
-                    Pricing reflects seasonal logistics and verified availability.
-                  </div>
-                  <div className="text-[8px] font-black text-blue-600 uppercase tracking-widest px-2 py-0.5 bg-blue-50 rounded-full">
-                    Verified
-                  </div>
+                    <MessageCircle size={18} />
+                    Get Final Quote
+                  </button>
                 </div>
               </div>
-            </div>
+            )}
           </motion.aside>
         </>
       )}

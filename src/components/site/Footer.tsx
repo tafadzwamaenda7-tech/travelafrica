@@ -156,17 +156,10 @@ export function Footer() {
             <div className="flex flex-wrap gap-4 justify-center lg:justify-end">
               <Link
                 to="/destinations"
-                hash="countries"
+                hash="destinations"
                 className="px-4 py-2 bg-white rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
               >
-                Destinations
-              </Link>
-              <Link
-                to="/destinations"
-                hash="travel-tips"
-                className="px-4 py-2 bg-white rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
-              >
-                Travel Tips
+                Travel Information
               </Link>
               <Link
                 to="/destinations"
@@ -176,11 +169,10 @@ export function Footer() {
                 Itineraries
               </Link>
               <Link
-                to="/destinations"
-                hash="faqs"
+                to="/explorer"
                 className="px-4 py-2 bg-white rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
               >
-                FAQs
+                All Experiences
               </Link>
             </div>
           </div>

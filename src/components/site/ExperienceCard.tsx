@@ -3,9 +3,9 @@ import { motion } from "motion/react";
 import {
   ArrowRight,
   Check,
+  Clock,
   GraduationCap,
   Heart,
-  Home,
   Link2,
   MapPin,
   MessageCircle,
@@ -32,17 +32,17 @@ function personaBadge(persona: PersonaId | null): BadgeConfig | null {
   if (!persona) return null;
   switch (persona) {
     case "local":
-      return { label: "RESIDENT RATE", color: "bg-green text-white", icon: <MapPin size={10} />, priceNote: "Local ID required" };
+      return { label: "Resident Rate", color: "bg-emerald-600", icon: <MapPin size={10} />, priceNote: "Local ID required" };
     case "school":
-      return { label: "EDUCATIONAL", color: "bg-blue text-white", icon: <GraduationCap size={10} />, priceNote: "Group rate applies" };
+      return { label: "Educational", color: "bg-blue-600", icon: <GraduationCap size={10} />, priceNote: "Group rate applies" };
     case "wedding":
-      return { label: "ROMANTIC", color: "bg-blue-deep text-white", icon: <Heart size={10} />, priceNote: "Honeymoon deal" };
+      return { label: "Romantic", color: "bg-rose-600", icon: <Heart size={10} />, priceNote: "Honeymoon deal" };
     case "business":
-      return { label: "TAX INVOICE", color: "bg-dark text-white", icon: <ShieldCheck size={10} />, priceNote: "VAT Exclusive" };
+      return { label: "Tax Invoice", color: "bg-slate-800", icon: <ShieldCheck size={10} />, priceNote: "VAT Exclusive" };
     case "diaspora":
-      return { label: "HOMECOMING", color: "bg-blue-sky text-white", icon: <Home size={10} />, priceNote: "Family discount" };
+      return { label: "Homecoming", color: "bg-blue-sky", icon: <MapPin size={10} />, priceNote: "Family discount" };
     case "tourist":
-      return { label: "VISITOR TOP PICK", color: "bg-blue-sky text-white", icon: <ArrowRight size={10} />, priceNote: "All-inclusive" };
+      return { label: "Visitor Top Pick", color: "bg-blue-sky", icon: <ArrowRight size={10} />, priceNote: "All-inclusive" };
     default:
       return null;
   }
@@ -54,157 +54,138 @@ export function ExperienceCard({ item }: { item: Experience }) {
   const inTrip = tripItems.some((v) => v.id === item.id);
   const badge = useMemo(() => personaBadge(persona), [persona]);
 
+  const copyLink = () => {
+    navigator.clipboard.writeText(`${window.location.origin}/item/${item.id}`);
+  };
+
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -8 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="group relative bg-white rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-lg hover:shadow-gray-500/5 transition-all duration-200 overflow-hidden"
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 320, damping: 30 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-[0_20px_50px_-16px_rgba(26,82,118,0.25)]"
     >
-      <div className="absolute top-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <button
-          onClick={() => window.open(waLink(`I'm interested in ${item.title}`), "_blank")}
-          className="bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-lg hover:bg-white transition-all"
-          title="Quick inquiry"
-        >
-          <MessageCircle size={16} className="text-whatsapp" />
-        </button>
-        <button
-          onClick={() => {
-            const url = `${window.location.origin}/item/${item.id}`;
-            navigator.clipboard.writeText(url);
-          }}
-          className="bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-lg hover:bg-white transition-all"
-          title="Copy link"
-        >
-          <Link2 size={16} className="text-blue-500" />
-        </button>
-      </div>
-
-      <Link to="/item/$slug" params={{ slug: item.id }} className="relative h-72 overflow-hidden block">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none z-10" />
+      <Link
+        to="/item/$slug"
+        params={{ slug: item.id }}
+        className="relative block h-60 overflow-hidden"
+        aria-label={item.title}
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/5 opacity-90" />
         <img
           src={item.image}
           alt={item.title}
-          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           onError={onImgError}
         />
-        <div className="absolute bottom-0 left-0 right-0 bg-black/60 p-4 z-20">
-          <div className="flex justify-between items-end">
-            <div className="flex items-center gap-3 text-white/90 text-[11px] font-medium">
-              <MapPin size={12} className="text-blue-400" />
-              <span>
-                {item.city}, {item.countryCode}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="bg-white/20 backdrop-blur-sm text-white text-[10px] font-medium px-2 py-1 rounded-full">
-                {item.duration}
-              </span>
-              {badge?.priceNote && (
-                <span className="bg-blue-500/80 backdrop-blur-sm text-white text-[9px] font-medium px-2 py-1 rounded-full">
-                  {badge.priceNote}
-                </span>
-              )}
-            </div>
+
+        <div className="absolute left-4 top-4 flex items-center gap-2">
+          <span className="chip bg-white/95 text-slate-700 shadow-sm backdrop-blur-sm">
+            <MapPin size={11} />
+            {item.city}, {item.countryCode}
+          </span>
+        </div>
+
+        <div className="absolute right-4 top-4 flex items-center gap-2">
+          {badge && (
+            <span className={`chip ${badge.color} text-white shadow-sm`}>
+              {badge.icon}
+              {badge.label}
+            </span>
+          )}
+          <span className="chip bg-white/95 text-slate-700 shadow-sm backdrop-blur-sm">
+            <Clock size={11} />
+            {item.duration}
+          </span>
+        </div>
+
+        <div className="absolute inset-x-4 bottom-4">
+          <div className="flex items-center gap-1.5 text-white/90">
+            <Star size={12} className="fill-amber-400 text-amber-400" />
+            <span className="text-sm font-semibold">{item.rating}</span>
+            <span className="text-xs text-white/70">({item.reviewCount} reviews)</span>
           </div>
         </div>
       </Link>
 
-      <div className="p-8 flex-1 flex flex-col">
-        <div className="flex justify-between items-start mb-4">
-          <div className="flex-1 min-w-0">
-            <Link to="/item/$slug" params={{ slug: item.id }} className="group block">
-              <h3 className="text-xl font-bold text-gray-900 leading-tight mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
-                {item.title}
-              </h3>
-            </Link>
-            <div className="flex items-center gap-4 text-sm text-gray-600">
-              <div className="flex items-center gap-1">
-                <MapPin size={14} className="text-blue-500" />
-                <span className="font-medium">
-                  {item.city}, {item.countryCode}
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Star size={14} className="text-blue-sky fill-blue-sky" />
-                <span className="font-semibold">{item.rating}</span>
-                <span className="text-gray-400">({item.reviewCount} reviews)</span>
-              </div>
+      <div className="flex flex-1 flex-col p-5">
+        <Link to="/item/$slug" params={{ slug: item.id }} className="group/title">
+          <h3 className="font-display text-lg font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover/title:text-blue-deep line-clamp-2">
+            {item.title}
+          </h3>
+        </Link>
+
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 line-clamp-2">{item.description}</p>
+
+        {item.tags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {item.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="chip bg-slate-100 text-slate-600">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+          <div>
+            <div className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+              Starting from
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="font-display text-2xl font-bold text-slate-900">
+                {formatPrice(item.price)}
+              </span>
+              <span className="text-xs text-slate-500">/person</span>
             </div>
           </div>
-          <button className="p-2 text-gray-400 hover:text-gray-500 transition-colors" title="Save to favorites">
-            <Heart size={20} className={inTrip ? "fill-blue-deep text-blue-deep" : ""} />
-          </button>
-        </div>
-
-        <p className="text-gray-600 leading-relaxed mb-6 line-clamp-3">{item.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-          {item.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium hover:bg-gray-200 transition-colors"
+          <div className="flex gap-2">
+            <button
+              onClick={() => window.open(waLink(`I'm interested in ${item.title}`), "_blank")}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-whatsapp transition-all duration-200 hover:border-whatsapp hover:bg-whatsapp hover:text-white"
+              aria-label={`Inquire about ${item.title}`}
             >
-              #{tag}
-            </span>
-          ))}
-          {item.tags.length > 3 && (
-            <span className="text-gray-400 text-xs">+{item.tags.length - 3} more</span>
-          )}
+              <MessageCircle size={16} />
+            </button>
+            <button
+              onClick={copyLink}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-200 hover:border-blue-deep hover:bg-blue-deep hover:text-white"
+              aria-label={`Copy link to ${item.title}`}
+            >
+              <Link2 size={15} />
+            </button>
+          </div>
         </div>
 
-        <div className="mt-auto pt-6 border-t border-gray-200">
-          <div className="flex items-center justify-between">
-            <div className="space-y-2">
-              <div className="text-xs text-gray-500 font-medium uppercase tracking-wider">Starting from</div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-gray-900">{formatPrice(item.price)}</span>
-                <span className="text-sm text-gray-500">/person</span>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 }}
-                className="flex items-center gap-2 text-xs font-medium text-blue-ocean bg-blue-light px-3 py-1 rounded-full border border-blue-light"
-              >
-                <GraduationCap size={12} />
-                <span>{item.savedCount} saved this week</span>
-              </motion.div>
-            </div>
-
-            <div className="flex flex-col gap-3 w-full sm:w-auto min-w-[140px]">
-              <Link to="/item/$slug" params={{ slug: item.id }} className="w-full">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full bg-white text-dark border-2 border-dark/10 py-2.5 rounded-xl font-bold text-xs hover:bg-dark hover:text-white hover:border-dark transition-all duration-300 flex items-center justify-center gap-2"
-                >
-                  View Details <ArrowRight size={14} />
-                </motion.button>
-              </Link>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => addToTrip(item)}
-                className={`w-full py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all duration-300 ${
-                  inTrip ? "bg-green text-white shadow-lg shadow-green/20" : "bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700"
-                }`}
-              >
-                {inTrip ? (
-                  <>
-                    <Check size={14} /> In Trip
-                  </>
-                ) : (
-                  <>
-                    <Plus size={14} /> Add to Trip
-                  </>
-                )}
-              </motion.button>
-            </div>
-          </div>
+        <div className="mt-4 flex flex-col gap-2">
+          <Link to="/item/$slug" params={{ slug: item.id }} className="w-full">
+            <span className="btn-secondary w-full !py-2.5 text-xs">
+              View Details
+              <ArrowRight size={14} />
+            </span>
+          </Link>
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            onClick={() => addToTrip(item)}
+            className={`w-full rounded-full py-2.5 text-xs font-semibold transition-all duration-200 ${
+              inTrip
+                ? "bg-emerald-600 text-white shadow-sm"
+                : "bg-blue-deep text-white hover:bg-blue-ocean"
+            }`}
+          >
+            {inTrip ? (
+              <>
+                <Check size={14} className="mr-1.5 inline" />
+                In Trip
+              </>
+            ) : (
+              <>
+                <Plus size={14} className="mr-1.5 inline" />
+                Add to Trip
+              </>
+            )}
+          </motion.button>
         </div>
       </div>
     </motion.div>

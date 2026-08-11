@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { MotionConfig } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -164,16 +165,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
         <TripProvider>
-          <div className="min-h-screen flex flex-col font-sans text-dark bg-bg-light">
-            <Header />
-            <main className="flex-1">
-              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <Outlet />
-            </main>
-            <Footer />
-          </div>
-          <TripDrawer />
-          <WhatsAppWidget />
+          <MotionConfig reducedMotion="user">
+            <div className="min-h-screen flex flex-col font-sans text-dark bg-white">
+              <Header />
+              <main className="flex-1">
+                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                <Outlet />
+              </main>
+              <Footer />
+            </div>
+            <TripDrawer />
+            <WhatsAppWidget />
+          </MotionConfig>
         </TripProvider>
       </CurrencyProvider>
     </QueryClientProvider>
