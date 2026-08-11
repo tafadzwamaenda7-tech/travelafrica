@@ -1,181 +1,289 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, GraduationCap, HeartHandshake, MessageCircle, PenLine, School } from "lucide-react";
-
-import { waLink } from "@/lib/site";
-import classroom from "@/assets/classroom.jpg";
-import supplies from "@/assets/supplies.jpg";
-import expVillage from "@/assets/exp-village.jpg";
+import { motion } from "motion/react";
+import { ArrowRight, Heart, ShieldCheck, Target, TrendingUp, Users } from "lucide-react";
 
 export const Route = createFileRoute("/book-and-pen")({
   head: () => ({
     meta: [
-      { title: "Book & Pen Initiative — Travel That Supplies Classrooms | Travel Africa" },
+      { title: "Book & Pen - Community Impact Program | Travel Africa" },
       {
         name: "description",
         content:
-          "Every Travel Africa booking sends exercise books and pens to rural schools near Victoria Falls. Visit a school in person on your trip.",
-      },
-      { property: "og:title", content: "The Book & Pen Initiative" },
-      {
-        property: "og:description",
-        content: "How our safaris fund school supplies for rural classrooms in Zimbabwe.",
+          "Travel Africa's Book & Pen community program: every booking provides essential school supplies directly to rural communities. Visit schools in person, meet students, and see the impact.",
       },
     ],
   }),
   component: BookAndPen,
 });
 
-const impact = [
-  { value: "3,200+", label: "Exercise books delivered" },
-  { value: "18", label: "Partner schools" },
-  { value: "1,450", label: "Pupils reached" },
-  { value: "100%", label: "Delivered by hand" },
+const pillars = [
+  {
+    title: "Direct Impact",
+    description: "Every booking provides essential school supplies directly to rural communities",
+    icon: Target,
+    stats: "2,450+ Students",
+    color: "bg-blue-500",
+  },
+  {
+    title: "Transparent Giving",
+    description: "Visit schools, meet students, and see exactly how your contribution helps",
+    icon: ShieldCheck,
+    stats: "14 Schools",
+    color: "bg-blue-600",
+  },
+  {
+    title: "Sustainable Support",
+    description: "Building long-term educational opportunities through consistent community partnerships",
+    icon: TrendingUp,
+    stats: "8+ Years",
+    color: "bg-blue-700",
+  },
 ];
 
-const steps = [
-  {
-    icon: BookOpen,
-    title: "You book an experience",
-    body: "A fixed portion of every safari, cruise or transfer goes straight into the Book & Pen fund.",
-  },
-  {
-    icon: PenLine,
-    title: "We buy locally",
-    body: "Supplies are purchased from Victoria Falls stationers, keeping the money in the local economy.",
-  },
-  {
-    icon: School,
-    title: "Schools receive termly",
-    body: "Head teachers tell us what each class needs; deliveries go out at the start of every term.",
-  },
-  {
-    icon: GraduationCap,
-    title: "You can come along",
-    body: "Add a school visit to your itinerary and hand the books over yourself.",
-  },
+const visitPoints = [
+  "Authentic cultural exchange",
+  "Direct hand-over of supplies",
+  "Transparent tracking of every contribution",
+  "No voluntourism -- just real support",
 ];
 
 function BookAndPen() {
   return (
-    <>
-      <section className="relative isolate overflow-hidden">
-        <img
-          src={classroom}
-          alt="Pupils at a rural Zimbabwean school holding new exercise books"
-          width={1920}
-          height={900}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="hero-overlay absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <p className="eyebrow text-primary-foreground/85">Community Impact</p>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold text-primary-foreground sm:text-5xl">
-            The Book &amp; Pen Initiative
-          </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
-            Tourism should leave more than footprints. Every trip you take with us puts books and
-            pens into the hands of children in the villages we travel through.
-          </p>
+    <div className="min-h-screen">
+      <section className="relative pt-40 pb-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop"
+            className="w-full h-full object-cover"
+            alt=""
+          />
+          <div className="absolute inset-0 bg-black/60" />
         </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {impact.map((i) => (
-            <div key={i.label} className="rounded-2xl border border-border bg-card p-7 shadow-card">
-              <dd className="font-display text-3xl font-extrabold text-primary">{i.value}</dd>
-              <dt className="mt-2 text-sm text-muted-foreground">{i.label}</dt>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-sm text-white rounded-full text-sm font-medium mb-6 border border-white/20">
+              <Heart size={14} /> Community Impact Program
             </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="bg-surface py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="eyebrow text-brand">How it works</p>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Four simple steps</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <article key={s.title} className="rounded-2xl border border-border bg-card p-7 shadow-card">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-surface-2 text-brand">
-                    <s.icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-display text-2xl font-extrabold text-muted-foreground/40">
-                    0{i + 1}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-lg font-bold">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow text-primary">Visit Schools In Person</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-              Meet the classrooms you support
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Guests who add a school visit spend a morning with pupils and teachers — a short lesson,
-              a game of soccer, and the handover of the supplies your booking funded. Visits are
-              arranged with head teachers in advance and always outside exam weeks.
+            <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+              <span className="block">Every Book, Every Pen,</span>
+              <span className="block text-blue-300">Every Booking.</span>
+            </h1>
+            <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
+              Travel Africa Agency was founded with a dual purpose: to showcase the beauty of Africa and to ensure that
+              travel directly benefits the education of local children.
             </p>
-            <ul className="mt-8 space-y-4">
-              {[
-                "Half-day visit, easily combined with a village tour",
-                "Small groups only, to keep classrooms calm",
-                "Bring extra supplies if you like — we'll advise what's needed",
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href={waLink("I'd like to add a Book & Pen school visit to my trip.")}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-4 text-sm font-bold text-brand-foreground"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Add a school visit
-              </a>
-              <Link
-                to="/item/$slug"
-                params={{ slug: "village-school-visit" }}
-                className="rounded-full border border-border bg-background px-8 py-4 text-sm font-bold"
-              >
-                See the tour
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-6">
-            <img
-              src={supplies}
-              alt="Stacks of exercise books and pens ready for delivery"
-              width={1200}
-              height={800}
-              loading="lazy"
-              className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lift"
-            />
-            <img
-              src={expVillage}
-              alt="Guests walking through a village near Victoria Falls"
-              width={1200}
-              height={800}
-              loading="lazy"
-              className="aspect-[3/2] w-full rounded-3xl object-cover shadow-card"
-            />
-          </div>
+          </motion.div>
         </div>
       </section>
-    </>
+
+      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+          >
+            Our Three Pillars of Impact
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg text-gray-600 max-w-3xl mx-auto"
+          >
+            Every booking creates educational opportunities for children in rural communities
+          </motion.p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {pillars.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15, duration: 0.6 }}
+              className="text-center"
+            >
+              <div className={`${p.color} rounded-2xl p-8 text-white shadow-lg`}>
+                <div className="text-white mb-4 flex justify-center">
+                  <p.icon size={32} />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
+                <p className="text-white/90 leading-relaxed">{p.description}</p>
+                <div className="text-lg font-bold text-white mt-4">{p.stats}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-gray-50 py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="text-4xl font-bold text-gray-900">
+                Visit Schools <span className="text-blue-600">In Person</span>
+              </h2>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-lg text-gray-600 leading-relaxed"
+            >
+              We don't just send money. We invite you (if you choose) to visit one of our partner schools during your
+              trip. Hand over the supplies yourself, meet the teachers, and see the impact first-hand.
+            </motion.p>
+            <div className="space-y-3">
+              {visitPoints.map((point, i) => (
+                <motion.div
+                  key={point}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.1, duration: 0.4 }}
+                  className="flex items-center gap-3 text-gray-700"
+                >
+                  <ShieldCheck size={20} className="text-blue-600 flex-shrink-0" />
+                  <span>{point}</span>
+                </motion.div>
+              ))}
+            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <Link
+                to="/explorer"
+                search={{ category: "village" }}
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:bg-blue-700 transition-colors"
+              >
+                Book a Village or School Visit
+                <ArrowRight size={18} />
+              </Link>
+            </motion.div>
+          </div>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative"
+          >
+            <div className="aspect-square rounded-2xl overflow-hidden shadow-xl">
+              <img
+                src="/Donate or Collect School (and Office) Supplies.jpg"
+                className="w-full h-full object-cover"
+                alt="School supplies donation"
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg max-w-xs border border-gray-100">
+              <div className="text-2xl font-bold text-blue-600 mb-1">&quot;It was the highlight of our 2-week trip.&quot;</div>
+              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">The Miller Family, USA</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-24 text-center max-w-4xl mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-8"
+        >
+          <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto text-white shadow-lg">
+            <Users size={32} />
+          </div>
+        </motion.div>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-4xl font-bold text-gray-900 mb-6"
+        >
+          Become an Impact Ambassador
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-lg text-gray-600 leading-relaxed mb-8"
+        >
+          Schools, churches, and corporate groups can join our partnership program to adopt a school long-term. We
+          provide quarterly reports and assist with logistics for large-scale equipment donations.
+        </motion.p>
+        <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="bg-blue-600 text-white px-10 py-4 rounded-xl font-semibold text-lg shadow-lg hover:bg-blue-700 transition-colors"
+        >
+          Enquire about Corporate Partnerships
+        </motion.button>
+      </section>
+
+      <section className="relative py-20 text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/Charity Gifts Catalog.jpg"
+            className="w-full h-full object-cover"
+            alt="Charity Gifts Catalog"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+        </div>
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Make a Difference Through Travel</h2>
+            <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+              Join our Book &amp; Pen program. Every booking helps provide education for children in local communities.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/explorer"
+                className="inline-flex items-center justify-center bg-white text-gray-900 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors"
+              >
+                Start Planning Your Trip
+              </Link>
+              <button
+                onClick={() =>
+                  window.open(
+                    "https://wa.me/263771135905?text=Hi%20Mandla%2C%20I%20want%20to%20learn%20more%20about%20the%20Book%20%26%20Pen%20program",
+                    "_blank",
+                  )
+                }
+                className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Learn About Book &amp; Pen
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppWidget } from "@/components/site/WhatsAppWidget";
+import { TripDrawer } from "@/components/site/TripDrawer";
 import { CurrencyProvider } from "@/lib/currency";
 import { TripProvider } from "@/lib/trip";
 import { LOGO } from "@/lib/site";
@@ -83,21 +84,47 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Travel Africa Agency — Southern Africa Safaris & Tours" },
+      {
+        title:
+          "Travel Africa Agency - Southern Africa Tours & Safaris | Zimbabwe, Zambia, Botswana",
+      },
       {
         name: "description",
         content:
-          "Locally owned Victoria Falls travel agency crafting safaris, cruises and cultural tours across Zimbabwe, Zambia, Botswana and Namibia.",
+          "Experience authentic African adventures with Travel Africa Agency. Expert-guided safaris, Victoria Falls tours, cultural experiences, and luxury accommodations across Zimbabwe, Zambia, and Botswana.",
+      },
+      {
+        name: "keywords",
+        content:
+          "African safari, Victoria Falls, Zimbabwe tours, Zambia safaris, Botswana wildlife, Hwange National Park, Mana Pools, Chobe National Park, travel agency, safari packages, adventure travel",
       },
       { name: "author", content: "Travel Africa Agency" },
-      { property: "og:title", content: "Travel Africa Agency — Southern Africa Safaris & Tours" },
+      {
+        property: "og:title",
+        content: "Travel Africa Agency - Southern Africa Tours & Safaris",
+      },
       {
         property: "og:description",
         content:
-          "Safaris, river cruises and cultural experiences across Southern Africa, planned by local guides in Victoria Falls.",
+          "Experience authentic African adventures with expert-guided safaris, Victoria Falls tours, and cultural experiences across Zimbabwe, Zambia, and Botswana.",
       },
+      { property: "og:url", content: "https://www.travelafrica.co.zw/" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/logo.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Travel Africa Agency - Southern Africa Tours & Safaris",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Experience authentic African adventures with expert-guided safaris, Victoria Falls tours, and cultural experiences across Zimbabwe, Zambia, and Botswana.",
+      },
+      { name: "twitter:image", content: "/logo.jpg" },
+      { name: "theme-color", content: "#2980B9" },
+      { name: "application-name", content: "Travel Africa Agency" },
+      { name: "mobile-web-app-capable", content: "yes" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -137,15 +164,16 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
         <TripProvider>
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </main>
-          <Footer />
-        </div>
-        <WhatsAppWidget />
+          <div className="min-h-screen flex flex-col font-sans text-dark bg-bg-light">
+            <Header />
+            <main className="flex-1">
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </main>
+            <Footer />
+          </div>
+          <TripDrawer />
+          <WhatsAppWidget />
         </TripProvider>
       </CurrencyProvider>
     </QueryClientProvider>

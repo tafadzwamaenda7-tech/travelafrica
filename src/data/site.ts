@@ -1,0 +1,2649 @@
+// Auto-generated from live site bundle extraction. Do not hand-edit beyond data shape.
+
+export type PersonaId = "tourist" | "local" | "diaspora" | "school" | "wedding" | "business";
+
+export type Experience = {
+  id: string;
+  title: string;
+  category: string;
+  country: string;
+  countryCode: string;
+  destination: string;
+  city: string;
+  region: string;
+  price: number;
+  rating: number;
+  reviewCount: number;
+  savedCount: number;
+  popularity: string;
+  duration: string;
+  image: string;
+  description: string;
+  longDescription: string;
+  includes: string[];
+  excludes: string[];
+  bestMonths?: string[];
+  tags: string[];
+  personaAvailability: PersonaId[];
+  bookable: boolean;
+  recurrence?: string;
+  dayOfWeek?: string;
+  time?: string;
+  dates?: string;
+  priceRange?: { per?: string };
+};
+
+export type GalleryItem = {
+  id: string;
+  type: "image" | "video";
+  src: string;
+  thumbnail?: string;
+  title: string;
+  description?: string;
+  clientName?: string;
+  location: string;
+  experience?: string;
+  rating?: number;
+  date?: string;
+  likes?: number;
+  tags?: string[];
+};
+
+export type Itinerary = {
+  id: string;
+  title: string;
+  days: string;
+  route: string;
+  highlights: string[];
+  bestFor: string[];
+  image: string;
+};
+
+export type CountryCard = {
+  name: string;
+  code: string;
+  capital: string;
+  currency: string;
+  bestMonths: string;
+  visa: string;
+  language: string;
+  popularDestinations: string[];
+};
+
+export const experiences: Experience[] = [
+ {
+  "id": "hwange-elephant-safari",
+  "title": "Hwange Elephant Safari",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "hwange",
+  "city": "Hwange",
+  "region": "Northwest",
+  "price": 85,
+  "rating": 4.9,
+  "reviewCount": 127,
+  "savedCount": 89,
+  "popularity": "popular",
+  "duration": "Full day (8-10 hours)",
+  "image": "/elphant 1.jpg",
+  "description": "Full day game drive in Hwange's Ngamo Plains. See massive elephant herds, lions, and painted wolves.",
+  "longDescription": "Hwange National Park is Zimbabwe's largest game reserve. This safari takes you deep into the heart of the park where you can witness massive elephant herds and the elusive African painted dogs.",
+  "includes": [
+   "Park fees",
+   "Experienced guide",
+   "Picnic lunch",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers to park gate"
+  ],
+  "bestMonths": [
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "tags": [
+   "elephants",
+   "big game",
+   "family-friendly"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "mana-pools-walking",
+  "title": "Mana Pools Walking Safari",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "mana-pools",
+  "city": "Mana Pools",
+  "region": "North",
+  "price": 140,
+  "rating": 4.98,
+  "reviewCount": 64,
+  "savedCount": 42,
+  "popularity": "premium",
+  "duration": "Half day (4-5 hours)",
+  "image": "/mana pools 1.jpg",
+  "description": "Walk with armed guides through one of Africa's last true wilderness areas. Track elephants on foot.",
+  "longDescription": "Mana Pools is a UNESCO World Heritage site offering some of Africa's best walking safaris. Experience the thrill of tracking wildlife on foot with experienced armed guides.",
+  "includes": [
+   "Armed guide",
+   "Park fees",
+   "Walking stick",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "tags": [
+   "walking safari",
+   "wilderness",
+   "adventure",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "gonarezhou-remote",
+  "title": "Gonarezhou Remote Safari",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "gonarezhou",
+  "city": "Gonarezhou",
+  "region": "Southeast",
+  "price": 120,
+  "rating": 4.95,
+  "reviewCount": 23,
+  "savedCount": 18,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/gono3.jpg",
+  "description": "Off-the-beaten-path safari in Zimbabwe's wildest park. Few tourists, giant tuskers, stunning canyons.",
+  "longDescription": "Gonarezhou is Zimbabwe's second-largest park and remains largely untouched by tourism. Experience pristine wilderness with giant elephant tuskers and spectacular Chilojo Cliffs.",
+  "includes": [
+   "Park fees",
+   "4x4 vehicle",
+   "Guide",
+   "Picnic lunch"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "tags": [
+   "off-grid",
+   "remote",
+   "4x4 required",
+   "wilderness",
+   "hidden-gem"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "matusadona-lake-safari",
+  "title": "Matusadona Lake Safari",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "matusadona",
+  "city": "Lake Kariba",
+  "region": "Northwest",
+  "price": 110,
+  "rating": 4.85,
+  "reviewCount": 45,
+  "savedCount": 28,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/kariba1.jpg",
+  "description": "Lake Kariba shoreline safari. Elephants, lions, buffalo. Boat transfer to remote areas.",
+  "longDescription": "Matusadona offers unique lake-shore game viewing. Access remote areas by boat and see wildlife in a stunning lakeside setting.",
+  "includes": [
+   "Boat transfer",
+   "Game drive",
+   "Picnic lunch",
+   "Park fees"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "tags": [
+   "lake",
+   "boat safari",
+   "remote",
+   "wildlife"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "zambezi-sunset-cruise",
+  "title": "Zambezi Sunset Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 55,
+  "rating": 4.85,
+  "reviewCount": 342,
+  "savedCount": 189,
+  "popularity": "essential",
+  "duration": "2 hours",
+  "image": "/Sunset Cruise Victoria Falls.jpg",
+  "description": "Relaxing 2-hour cruise on the Zambezi River. Drinks, snacks, hippos, crocodiles, and stunning African sunset.",
+  "longDescription": "The classic Zambezi sunset cruise is a must-do experience. Enjoy drinks and snacks while watching hippos, crocodiles, and spectacular birdlife as the sun sets over the river.",
+  "includes": [
+   "Welcome drink",
+   "Snacks",
+   "Life jacket",
+   "Guide"
+  ],
+  "excludes": [
+   "National Park fees ($10)",
+   "Tips"
+  ],
+  "bestMonths": [
+   "All year",
+   "April-May for best views"
+  ],
+  "tags": [
+   "sunset",
+   "relaxing",
+   "family-friendly",
+   "romantic"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "kariba-houseboat",
+  "title": "Lake Kariba Houseboat",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "kariba",
+  "city": "Kariba",
+  "region": "Northwest",
+  "price": 180,
+  "rating": 4.9,
+  "reviewCount": 89,
+  "savedCount": 56,
+  "popularity": "premium",
+  "duration": "Overnight (2-7 days)",
+  "image": "/Binga House Boats - Lake Kariba holidays.jpg",
+  "description": "Live on a houseboat for 2-7 days. Fish, watch wildlife from the water, sleep under the stars.",
+  "longDescription": "Experience the ultimate Kariba adventure on a houseboat. Fish for tiger fish, watch wildlife from the water, and sleep under the stars in this unique floating accommodation.",
+  "includes": [
+   "Houseboat accommodation",
+   "Captain",
+   "Fuel",
+   "Basic meals"
+  ],
+  "excludes": [
+   "Fishing equipment",
+   "Alcoholic drinks",
+   "Tips"
+  ],
+  "bestMonths": [
+   "April-October"
+  ],
+  "tags": [
+   "houseboat",
+   "overnight",
+   "fishing",
+   "romantic"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "pure-africa-sunset-cruise",
+  "title": "Pure Africa Sunset Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 65,
+  "rating": 4.9,
+  "reviewCount": 445,
+  "savedCount": 278,
+  "popularity": "premium",
+  "duration": "2 hours",
+  "image": "/Zambezi River cruise (almost) to Victoria Falls.jpg",
+  "description": "Premium sunset cruise with Pure Africa. Open bar, gourmet snacks, and exceptional wildlife viewing.",
+  "longDescription": "Experience the Zambezi River in style with Pure Africa's premium sunset cruise. Enjoy unlimited drinks, gourmet snacks, and expert guides who ensure the best wildlife sightings.",
+  "includes": [
+   "Open bar",
+   "Gourmet snacks",
+   "Expert guide",
+   "Life jacket",
+   "Hotel pickup/dropoff"
+  ],
+  "excludes": [
+   "National Park fees ($12)",
+   "Tips"
+  ],
+  "bestMonths": [
+   "All year",
+   "April-May for best views"
+  ],
+  "tags": [
+   "sunset",
+   "premium",
+   "open-bar",
+   "romantic",
+   "wildlife"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "pure-africa-dinner-cruise",
+  "title": "Pure Africa Dinner Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 95,
+  "rating": 4.95,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "premium",
+  "duration": "3 hours",
+  "image": "/sherwater-riversong-cruise.jpeg",
+  "description": "Elegant dinner cruise on the Zambezi. 3-course meal with wine pairing and live entertainment.",
+  "longDescription": "Indulge in Pure Africa's signature dinner cruise featuring a gourmet 3-course meal with wine pairing, live entertainment, and stunning river views under the stars.",
+  "includes": [
+   "3-course dinner",
+   "Wine pairing",
+   "Live entertainment",
+   "Hotel pickup/dropoff"
+  ],
+  "excludes": [
+   "National Park fees ($12)",
+   "Additional drinks",
+   "Tips"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "dinner",
+   "premium",
+   "romantic",
+   "fine-dining",
+   "entertainment"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "pure-africa-lunch-cruise",
+  "title": "Pure Africa Lunch Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 95,
+  "rating": 4.88,
+  "reviewCount": 189,
+  "savedCount": 134,
+  "popularity": "popular",
+  "duration": "2.5 hours",
+  "image": "/shewater1.jpg",
+  "description": "Scenic lunch cruise with freshly prepared meals. Plus $12 park fee included.",
+  "longDescription": "Enjoy a leisurely lunch on the Zambezi with Pure Africa. Freshly prepared meals, wildlife viewing, and the perfect midday river experience.",
+  "includes": [
+   "Lunch",
+   "Drinks",
+   "Park fees ($12)",
+   "Guide"
+  ],
+  "excludes": [
+   "Tips",
+   "Additional activities"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "lunch",
+   "scenic",
+   "family-friendly",
+   "value"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "chobe-national-park",
+  "title": "Chobe National Park Safari",
+  "category": "safari",
+  "country": "botswana",
+  "countryCode": "BW",
+  "destination": "chobe",
+  "city": "Kasane",
+  "region": "North",
+  "price": 85,
+  "rating": 4.9,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "essential",
+  "duration": "Full day",
+  "image": "/Chobe National Park.jpg",
+  "description": "Full day safari in Chobe National Park. Elephants, lions, buffalo, diverse wildlife.",
+  "longDescription": "Experience Botswana's premier wildlife destination. Chobe National Park boasts Africa's largest elephant population and incredible biodiversity with expert guides.",
+  "includes": [
+   "Park fees",
+   "Game drive vehicle",
+   "Professional guide",
+   "Picnic lunch",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "May-October"
+  ],
+  "tags": [
+   "history",
+   "UNESCO",
+   "ancient",
+   "cultural"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "matobo-rock-art",
+  "title": "Matobo Hills Rock Art & Rhino Trek",
+  "category": "village",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "matobo",
+  "city": "Matobo",
+  "region": "Southwest",
+  "price": 65,
+  "rating": 4.92,
+  "reviewCount": 89,
+  "savedCount": 67,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/matobo1.jpg",
+  "description": "Walk among ancient rock art (13,000+ years old) and track endangered black rhinos on foot.",
+  "longDescription": "Matobo Hills offers a unique combination of ancient rock art and wildlife. Explore 13,000-year-old San paintings and track endangered black rhinos with expert guides.",
+  "includes": [
+   "Rock art guide",
+   "Armed rhino ranger",
+   "Park fees",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Meals"
+  ],
+  "bestMonths": [
+   "May-September"
+  ],
+  "tags": [
+   "history",
+   "wildlife",
+   "hiking",
+   "UNESCO",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "school"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "harare-mbare-market",
+  "title": "Mbare Musika Market Tour",
+  "category": "village",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "harare",
+  "city": "Harare",
+  "region": "Harare",
+  "price": 20,
+  "rating": 4.7,
+  "reviewCount": 89,
+  "savedCount": 45,
+  "popularity": "popular",
+  "duration": "2-3 hours",
+  "image": "/mbare1.jpg",
+  "description": "Tour Harare's largest and most authentic market. Fresh produce, local goods, vibrant atmosphere.",
+  "longDescription": "Experience the vibrant heart of Harare at Mbare Musika market. See how locals shop, discover traditional foods, and immerse yourself in authentic Zimbabwean market culture.",
+  "includes": [
+   "Local guide",
+   "Market introduction"
+  ],
+  "excludes": [
+   "Personal purchases",
+   "Tips"
+  ],
+  "tags": [
+   "market",
+   "urban",
+   "authentic",
+   "budget"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "eastern-highlands-hiking",
+  "title": "Eastern Highlands Hike",
+  "category": "village",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "eastern-highlands",
+  "city": "Nyanga",
+  "region": "East",
+  "price": 45,
+  "rating": 4.85,
+  "reviewCount": 67,
+  "savedCount": 34,
+  "popularity": "popular",
+  "duration": "Full day",
+  "image": "/nyanga1.jpg",
+  "description": "Hike through misty mountains, waterfalls, and tea estates. Cool climate, stunning views.",
+  "longDescription": "Escape the heat in Zimbabwe's Eastern Highlands. Hike through misty mountains, discover hidden waterfalls, and explore historic tea plantations.",
+  "includes": [
+   "Local guide",
+   "Park fees"
+  ],
+  "excludes": [
+   "Meals",
+   "Tips"
+  ],
+  "bestMonths": [
+   "April-May",
+   "August-October"
+  ],
+  "tags": [
+   "hiking",
+   "mountains",
+   "cool climate",
+   "nature"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "shearwater-explorers-hotel",
+  "title": "Shearwater Explorers Hotel",
+  "category": "accommodation",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 85,
+  "rating": 4.75,
+  "reviewCount": 1245,
+  "savedCount": 567,
+  "popularity": "popular",
+  "duration": "per night",
+  "image": "/Shearwater Explorers Village.jpg",
+  "description": "Mid-range hotel 400m from Victoria Falls. Pool, restaurant, family rooms, camping available.",
+  "longDescription": "Shearwater Explorers Hotel offers comfortable accommodation just steps from Victoria Falls. Perfect for families and budget-conscious travelers.",
+  "includes": [
+   "Accommodation",
+   "Pool access",
+   "WiFi",
+   "Breakfast (select rooms)"
+  ],
+  "excludes": [
+   "Lunch",
+   "Dinner",
+   "Activities"
+  ],
+  "tags": [
+   "mid-range",
+   "pool",
+   "family-friendly",
+   "value"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "hwange-campsite",
+  "title": "Hwange Main Camp Campsite",
+  "category": "accommodation",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "hwange",
+  "city": "Hwange",
+  "region": "Northwest",
+  "price": 15,
+  "rating": 4.5,
+  "reviewCount": 342,
+  "savedCount": 212,
+  "popularity": "popular",
+  "duration": "per night per person",
+  "image": "/camp1.jpg",
+  "description": "Basic campsite inside Hwange. No fence - wildlife walks through. Real bush camping.",
+  "longDescription": "Experience authentic bush camping in Hwange National Park. No fences means wildlife walks freely through the campsite - an unforgettable wilderness experience.",
+  "includes": [
+   "Campsite",
+   "Shared ablutions",
+   "Water"
+  ],
+  "excludes": [
+   "Food",
+   "Equipment",
+   "Park fees"
+  ],
+  "tags": [
+   "camping",
+   "budget",
+   "wildlife",
+   "adventure"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "meikles-harare",
+  "title": "Meikles Hotel Harare",
+  "category": "accommodation",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "harare",
+  "city": "Harare",
+  "region": "Harare",
+  "price": 120,
+  "rating": 4.7,
+  "reviewCount": 456,
+  "savedCount": 234,
+  "popularity": "premium",
+  "duration": "per night",
+  "image": "/meikles1.jpg",
+  "description": "Luxury hotel in central Harare. Great for business travelers. Pool, gym, multiple restaurants.",
+  "longDescription": "Harare's iconic luxury hotel since 1915. Perfect for business travelers and those seeking premium accommodation in the city center.",
+  "includes": [
+   "Accommodation",
+   "Breakfast",
+   "WiFi",
+   "Pool access",
+   "Gym"
+  ],
+  "excludes": [
+   "Lunch",
+   "Dinner",
+   "Business center"
+  ],
+  "tags": [
+   "luxury",
+   "business",
+   "city center",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "4x4-toyota-hilux",
+  "title": "4x4 Toyota Hilux (Double Cab)",
+  "category": "car",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "nationwide",
+  "city": "Various",
+  "region": "Nationwide",
+  "price": 90,
+  "rating": 4.8,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "popular",
+  "duration": "per day",
+  "image": "/WhatsApp Image 2026-06-01 at 12.57.40.jpeg",
+  "description": "Reliable 4x4 for self-drive safaris. Unlimited km, full insurance, roadside assistance.",
+  "longDescription": "Perfect for self-drive safaris and exploring Zimbabwe's national parks. This Toyota Hilux comes with unlimited kilometers and comprehensive support.",
+  "includes": [
+   "Unlimited km",
+   "Comprehensive insurance",
+   "Roadside assistance"
+  ],
+  "excludes": [
+   "Fuel",
+   "Park fees",
+   "Driver"
+  ],
+  "tags": [
+   "4x4",
+   "self-drive",
+   "adventure"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "sedan-toyota-corolla",
+  "title": "Sedan Toyota Corolla",
+  "category": "car",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "nationwide",
+  "city": "Various",
+  "region": "Nationwide",
+  "price": 45,
+  "rating": 4.7,
+  "reviewCount": 156,
+  "savedCount": 98,
+  "popularity": "popular",
+  "duration": "per day",
+  "image": "/WhatsApp Image 2026-06-01 at 12.57.40 (1).jpeg",
+  "description": "Comfortable sedan for city driving and paved roads. Great fuel economy.",
+  "longDescription": "Ideal for city driving and trips on paved roads. This Toyota Corolla offers excellent fuel economy and comfort for business or leisure travel.",
+  "includes": [
+   "300 km/day included",
+   "Basic insurance",
+   "Roadside assistance"
+  ],
+  "excludes": [
+   "Extra km fees",
+   "Fuel"
+  ],
+  "tags": [
+   "sedan",
+   "economy",
+   "city"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "vic-falls-airport-transfer",
+  "title": "Victoria Falls Airport Transfer",
+  "category": "transfer",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 15,
+  "rating": 4.9,
+  "reviewCount": 1234,
+  "savedCount": 890,
+  "popularity": "essential",
+  "duration": "30 minutes",
+  "image": "/488259325_1102040208631578_6954282699859656960_n.jpg",
+  "description": "Private transfer from VFA airport to any hotel in Victoria Falls (Zimbabwe side).",
+  "longDescription": "Hassle-free airport transfer with meet-and-greet service. Your driver will meet you at arrivals and take you directly to your hotel.",
+  "includes": [
+   "Meet and greet",
+   "Private vehicle",
+   "Driver",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Extra luggage fees"
+  ],
+  "tags": [
+   "transfer",
+   "airport",
+   "private",
+   "reliable"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "harare-vic-falls-bus",
+  "title": "Harare to Vic Falls Intercity Bus",
+  "category": "transfer",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "intercity",
+  "city": "Harare/Vic Falls",
+  "region": "Nationwide",
+  "price": 18,
+  "rating": 4.2,
+  "reviewCount": 456,
+  "savedCount": 234,
+  "popularity": "popular",
+  "duration": "12-14 hours",
+  "image": "/WhatsApp Image 2026-06-01 at 13.03.17.jpeg",
+  "description": "Overnight bus between Harare and Victoria Falls. Reclining seats, air conditioning, safe travel.",
+  "longDescription": "The most economical way to travel between Harare and Victoria Falls. Choose from reputable bus companies with comfortable seating.",
+  "includes": [
+   "Bus ticket",
+   "Standard luggage (20kg)",
+   "Air conditioning"
+  ],
+  "excludes": [
+   "Meals",
+   "Extra luggage",
+   "Travel insurance"
+  ],
+  "tags": [
+   "bus",
+   "budget",
+   "overnight",
+   "local-transport"
+  ],
+  "personaAvailability": [
+   "local",
+   "diaspora",
+   "school"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-boma",
+  "title": "Victoria Falls Boma Place of Eating",
+  "category": "event",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 45,
+  "rating": 4.9,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "essential",
+  "duration": "3-4 hours",
+  "image": "/boma place.jpeg",
+  "description": "Traditional African dining experience. Live entertainment, buffet, cultural show.",
+  "longDescription": "The Boma Place of Eating offers an authentic African dining experience with traditional buffet, live cultural performances, and interactive entertainment.",
+  "includes": [
+   "Buffet dinner",
+   "Cultural show",
+   "Traditional performances",
+   "Welcome drink"
+  ],
+  "excludes": [
+   "Additional drinks",
+   "Tips",
+   "Hotel transfers"
+  ],
+  "recurrence": "Daily",
+  "dayOfWeek": "Friday",
+  "time": "20:00",
+  "tags": [
+   "music",
+   "nightlife",
+   "culture",
+   "weekly"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "business"
+  ],
+  "bookable": false
+ },
+ {
+  "id": "harare-craft-market",
+  "title": "Harare Gardens Craft Market",
+  "category": "event",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "harare",
+  "city": "Harare",
+  "region": "Harare",
+  "price": 0,
+  "rating": 4.7,
+  "reviewCount": 267,
+  "savedCount": 189,
+  "popularity": "popular",
+  "duration": "3-4 hours",
+  "image": "/victoria-falls-market.jpg",
+  "description": "Weekend market with local artisans. Stone carvings, baskets, paintings, jewelry.",
+  "longDescription": "Browse authentic Zimbabwean crafts at Harare Gardens. Support local artisans and find unique souvenirs directly from the makers.",
+  "includes": [
+   "Entry",
+   "Parking"
+  ],
+  "excludes": [
+   "Purchases",
+   "Food"
+  ],
+  "recurrence": "Weekly",
+  "dayOfWeek": "Saturday, Sunday",
+  "time": "09:00-16:00",
+  "tags": [
+   "market",
+   "shopping",
+   "weekend",
+   "free"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "business"
+  ],
+  "bookable": false
+ },
+ {
+  "id": "vic-falls-carnival",
+  "title": "Victoria Falls Carnival",
+  "category": "event",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 150,
+  "rating": 4.9,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "essential",
+  "duration": "3 days",
+  "image": "/victoria-tour-final.jpg",
+  "description": "New Year's Eve music festival at Victoria Falls. International and local artists.",
+  "longDescription": "Southern Africa's premier New Year's Eve festival. Three days of music, culture, and celebration at one of the world's most iconic destinations.",
+  "includes": [
+   "3-day festival pass",
+   "Access to all stages",
+   "Camping area"
+  ],
+  "excludes": [
+   "Food",
+   "Drinks",
+   "Accommodation"
+  ],
+  "recurrence": "Annual",
+  "dates": "December 29-31",
+  "tags": [
+   "festival",
+   "music",
+   "NYE",
+   "annual"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "livingstone-vic-falls",
+  "title": "Victoria Falls (Zambia Side)",
+  "category": "safari",
+  "country": "zambia",
+  "countryCode": "ZM",
+  "destination": "livingstone",
+  "city": "Livingstone",
+  "region": "South",
+  "price": 20,
+  "rating": 4.85,
+  "reviewCount": 890,
+  "savedCount": 456,
+  "popularity": "essential",
+  "duration": "3-4 hours",
+  "image": "/victoria-falls-zambia-new.jpg",
+  "description": "Entry to the Zambia side of Victoria Falls. Devil's Pool (seasonal) available.",
+  "longDescription": "Experience Victoria Falls from the Zambian side with access to Devil's Pool (seasonal). Different perspectives and fewer crowds than the Zimbabwe side.",
+  "includes": [
+   "Park entry",
+   "Access to Devil's Pool (seasonal)"
+  ],
+  "excludes": [
+   "Devil's Pool guide fee",
+   "Tips"
+  ],
+  "bestMonths": [
+   "Devil's Pool: Sep-Dec",
+   "Full falls: Apr-Jun"
+  ],
+  "tags": [
+   "victoria-falls",
+   "adventure",
+   "devils-pool",
+   "UNESCO"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "lower-zambezi-canoe",
+  "title": "Lower Zambezi Canoe Safari",
+  "category": "safari",
+  "country": "zambia",
+  "countryCode": "ZM",
+  "destination": "lower-zambezi",
+  "city": "Lower Zambezi",
+  "region": "Central",
+  "price": 95,
+  "rating": 4.92,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/lowe zambezi.jpeg",
+  "description": "Paddle the Zambezi River. See hippos, crocodiles, elephants from the water.",
+  "longDescription": "Get up close to wildlife on a canoe safari down the Lower Zambezi. Experience the river from a unique perspective with expert guides.",
+  "includes": [
+   "Canoe",
+   "Guide",
+   "Life jacket",
+   "Picnic lunch"
+  ],
+  "excludes": [
+   "Alcoholic drinks",
+   "Tips"
+  ],
+  "bestMonths": [
+   "May-October"
+  ],
+  "tags": [
+   "canoe",
+   "water-safari",
+   "adventure"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "south-luangwa-safari",
+  "title": "South Luangwa Walking Safari",
+  "category": "safari",
+  "country": "zambia",
+  "countryCode": "ZM",
+  "destination": "south-luangwa",
+  "city": "South Luangwa",
+  "region": "East",
+  "price": 130,
+  "rating": 4.95,
+  "reviewCount": 345,
+  "savedCount": 234,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/mana pool walking safari.jpeg",
+  "description": "Walking safari in the park that invented it. Excellent for leopards and lions.",
+  "longDescription": "South Luangwa is the birthplace of the walking safari. Track wildlife on foot in this pristine wilderness known for exceptional leopard sightings.",
+  "includes": [
+   "Armed guide",
+   "Park fees",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Meals",
+   "Tips"
+  ],
+  "bestMonths": [
+   "May-October"
+  ],
+  "tags": [
+   "walking-safari",
+   "wildlife",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "zambezi-rafting",
+  "title": "Zambezi River Rafting",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 120,
+  "rating": 4.9,
+  "reviewCount": 456,
+  "savedCount": 234,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/rafiting.jpeg",
+  "description": "World-class rafting on the Zambezi River. Grade 5 rapids, adrenaline rush.",
+  "longDescription": "Experience some of the world's best white-water rafting on the Zambezi River below Victoria Falls. Grade 5 rapids and breathtaking scenery.",
+  "includes": [
+   "Rafting equipment",
+   "Professional guide",
+   "Safety briefing",
+   "Lunch",
+   "Transfers"
+  ],
+  "excludes": [
+   "Park fees",
+   "Tips",
+   "Personal insurance"
+  ],
+  "bestMonths": [
+   "August-December",
+   "March-May"
+  ],
+  "tags": [
+   "rafting",
+   "adventure",
+   "adrenaline",
+   "water-sports"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "gorge-swing",
+  "title": "Victoria Falls Gorge Swing",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 85,
+  "rating": 4.85,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "popular",
+  "duration": "2-3 hours",
+  "image": "/gorge swing.jpeg",
+  "description": "70-meter free fall gorge swing. Ultimate adrenaline rush over the Zambezi.",
+  "longDescription": "Leap into the Zambezi Gorge for a 70-meter free fall swing. One of the world's most thrilling adventure activities with spectacular views.",
+  "includes": [
+   "All equipment",
+   "Professional instructors",
+   "Safety briefing",
+   "Photos"
+  ],
+  "excludes": [
+   "Park fees",
+   "Tips",
+   "Videos"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "adventure",
+   "adrenaline",
+   "swing",
+   "thrill"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "mana-pool-walking-safari",
+  "title": "Mana Pools Walking Safari",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "mana-pools",
+  "city": "Mana Pools",
+  "region": "North",
+  "price": 140,
+  "rating": 4.98,
+  "reviewCount": 89,
+  "savedCount": 67,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/mana pool walking safari.jpeg",
+  "description": "Walking safari in Mana Pools UNESCO site. Track elephants, lions on foot.",
+  "longDescription": "Experience Africa's premier walking safari in Mana Pools National Park. Track wildlife on foot with armed guides in this pristine wilderness.",
+  "includes": [
+   "Armed guide",
+   "Park fees",
+   "Walking stick",
+   "Picnic lunch",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Alcoholic drinks",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "May-October"
+  ],
+  "tags": [
+   "walking-safari",
+   "UNESCO",
+   "wilderness",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "shearwater-explorers-village",
+  "title": "Shearwater Explorers Village",
+  "category": "accommodation",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 45,
+  "rating": 4.7,
+  "reviewCount": 234,
+  "savedCount": 189,
+  "popularity": "popular",
+  "duration": "per night",
+  "image": "/shearwater-explorers-village.jpeg",
+  "description": "Budget accommodation near Victoria Falls. Pool, restaurant, adventure hub.",
+  "longDescription": "Shearwater Explorers Village offers comfortable budget accommodation with excellent facilities. Perfect base for adventure activities in Victoria Falls.",
+  "includes": [
+   "Accommodation",
+   "Pool access",
+   "WiFi",
+   "Security"
+  ],
+  "excludes": [
+   "Meals",
+   "Activities",
+   "Transfers"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "budget",
+   "accommodation",
+   "adventure-hub",
+   "backpacker"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-village-tour",
+  "title": "Victoria Village Tour",
+  "category": "village",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 65,
+  "rating": 4.8,
+  "reviewCount": 156,
+  "savedCount": 98,
+  "popularity": "popular",
+  "duration": "3 hours",
+  "image": "/test-image.jpg",
+  "description": "Guided tour of Victoria Falls town. Local culture, markets, viewpoints.",
+  "longDescription": "Explore Victoria Falls town with a local guide. Visit markets, viewpoints, and learn about the town's history and culture.",
+  "includes": [
+   "Local guide",
+   "Entrance fees",
+   "Transport",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Tips",
+   "Shopping",
+   "Meals"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "cultural",
+   "town-tour",
+   "local-life",
+   "markets"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "zambezi-helicopter",
+  "title": "Zambezi Helicopter Flight",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 150,
+  "rating": 4.95,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "premium",
+  "duration": "15 minutes",
+  "image": "/zambezi helicopter.jpeg",
+  "description": "Helicopter flight over Victoria Falls. $150 per person plus $25 national park fee.",
+  "longDescription": "See Victoria Falls from the air on this spectacular helicopter flight. The 'Flight of Angels' offers breathtaking views of the falls and Zambezi River.",
+  "includes": [
+   "15-minute flight",
+   "Hotel transfers",
+   "Safety briefing"
+  ],
+  "excludes": [
+   "National Park fees ($25)",
+   "Photos",
+   "Videos"
+  ],
+  "bestMonths": [
+   "All year",
+   "April-May for full falls"
+  ],
+  "tags": [
+   "helicopter",
+   "aerial-view",
+   "luxury",
+   "photography"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "standard-dinner-cruise-zambezi",
+  "title": "Standard Dinner Cruise (Zambezi Breeze)",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 90,
+  "rating": 4.7,
+  "reviewCount": 312,
+  "savedCount": 198,
+  "popularity": "popular",
+  "duration": "3 hours",
+  "image": "/487154729_1096793552489577_1254491835122269614_n.jpg",
+  "description": "Standard multi-course dinner cruise. $90-$110 per person plus $12 national parks fee.",
+  "longDescription": "Enjoy a classic dinner cruise on the Zambezi Breeze with multi-course meals and river views. Great value dining experience on the water.",
+  "includes": [
+   "Multi-course dinner",
+   "Standard drinks",
+   "Park fees ($12)"
+  ],
+  "excludes": [
+   "Premium drinks",
+   "Tips",
+   "Hotel transfer"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "dinner",
+   "standard",
+   "value",
+   "multi-course"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "shearwater-riversong-cruise",
+  "title": "Shearwater Riversong Luxury River Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 100,
+  "rating": 4.92,
+  "reviewCount": 178,
+  "savedCount": 123,
+  "popularity": "premium",
+  "duration": "2.5 hours",
+  "image": "/sherwater-riversong-cruise.jpeg",
+  "description": "Luxury sunrise, lunch, or sunset cruise. $100 per person plus $12 National Parks fee.",
+  "longDescription": "Shearwater's premium Riversong cruise offers luxury morning, lunch, or sunset experiences with exceptional service and wildlife viewing.",
+  "includes": [
+   "Premium drinks",
+   "Gourmet snacks",
+   "Expert guide",
+   "Hotel pickup/dropoff"
+  ],
+  "excludes": [
+   "National Park fees ($12)",
+   "Tips"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "luxury",
+   "sunrise",
+   "lunch",
+   "sunset",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "okavango-delta-day-trip",
+  "title": "Okavango Delta Safari Day Trip",
+  "category": "safari",
+  "country": "botswana",
+  "countryCode": "BW",
+  "destination": "okavango",
+  "city": "Maun",
+  "region": "Northwest",
+  "price": 395,
+  "rating": 4.95,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/okavango delta.jpeg",
+  "description": "Day trip to Okavango Delta. $395 per person with mokoro safari and wildlife viewing.",
+  "longDescription": "Experience the magic of the Okavango Delta on a day trip. Glide through pristine waterways in traditional mokoros and witness incredible wildlife.",
+  "includes": [
+   "Mokoro safari",
+   "Wildlife viewing",
+   "Picnic lunch",
+   "Transfers from Maun",
+   "Park fees"
+  ],
+  "excludes": [
+   "Alcoholic drinks",
+   "Tips",
+   "Travel to Maun"
+  ],
+  "bestMonths": [
+   "June-October"
+  ],
+  "tags": [
+   "delta",
+   "day-trip",
+   "mokoro",
+   "wildlife",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-guide",
+  "title": "Victoria Falls Guide",
+  "category": "village",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 85,
+  "rating": 4.8,
+  "reviewCount": 345,
+  "savedCount": 234,
+  "popularity": "popular",
+  "duration": "Full day",
+  "image": "/victoria-falls-market.jpg",
+  "description": "Professional guide for Victoria Falls. $85 per person with market tour and cultural insights.",
+  "longDescription": "Explore Victoria Falls with an expert local guide. Visit colorful markets, learn about local culture, and discover hidden gems around the falls.",
+  "includes": [
+   "Professional guide",
+   "Market tour",
+   "Cultural insights",
+   "Entrance fees",
+   "Transport"
+  ],
+  "excludes": [
+   "Meals",
+   "Shopping",
+   "Tips"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "guide",
+   "cultural",
+   "markets",
+   "local-insights"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-airport-transfer",
+  "title": "Victoria Falls Airport Transfer",
+  "category": "transfer",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 25,
+  "rating": 4.9,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "essential",
+  "duration": "30 minutes",
+  "image": "/airport transfer.jpeg",
+  "description": "Private airport transfer from VFA to hotels. Reliable service with meet and greet.",
+  "longDescription": "Hassle-free airport transfer with professional drivers. Meet and greet service at Victoria Falls Airport with comfortable vehicles.",
+  "includes": [
+   "Meet and greet",
+   "Private vehicle",
+   "Driver",
+   "Bottled water",
+   "Luggage assistance"
+  ],
+  "excludes": [
+   "Tips",
+   "Extra luggage fees"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "transfer",
+   "airport",
+   "private",
+   "reliable"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "chobe-river-cruise",
+  "title": "Chobe River Safari Cruise",
+  "category": "cruise",
+  "country": "botswana",
+  "countryCode": "BW",
+  "destination": "chobe",
+  "city": "Kasane",
+  "region": "North",
+  "price": 75,
+  "rating": 4.95,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "essential",
+  "duration": "3 hours",
+  "image": "/487872563_1101286155373650_6172650321091080853_n.jpg",
+  "description": "Iconic Chobe River cruise. See elephants swimming, massive crocodiles, and incredible birdlife.",
+  "longDescription": "The ultimate Chobe River experience. Watch elephants swim across the river, spot massive crocodiles, and enjoy exceptional bird watching.",
+  "includes": [
+   "Boat",
+   "Guide",
+   "Bottled water",
+   "Life jacket"
+  ],
+  "excludes": [
+   "Park fees",
+   "Tips"
+  ],
+  "bestMonths": [
+   "April-October"
+  ],
+  "tags": [
+   "elephants",
+   "birding",
+   "wildlife",
+   "family-friendly"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "okavango-mokoro",
+  "title": "Okavango Delta Mokoro Trip",
+  "category": "safari",
+  "country": "botswana",
+  "countryCode": "BW",
+  "destination": "okavango",
+  "city": "Maun",
+  "region": "Northwest",
+  "price": 120,
+  "rating": 4.98,
+  "reviewCount": 678,
+  "savedCount": 456,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/okavango delta.jpeg",
+  "description": "Glide through the Okavango Delta in a traditional mokoro (dugout canoe).",
+  "longDescription": "Experience the Okavango Delta the traditional way. Glide silently through pristine waterways in a mokoro, getting incredibly close to wildlife.",
+  "includes": [
+   "Mokoro",
+   "Polar guide",
+   "Bottled water",
+   "Picnic lunch"
+  ],
+  "excludes": [
+   "Alcoholic drinks",
+   "Tips"
+  ],
+  "bestMonths": [
+   "June-October"
+  ],
+  "tags": [
+   "delta",
+   "water-safari",
+   "UNESCO",
+   "premium"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "etosha-self-drive",
+  "title": "Etosha Self-Drive Safari",
+  "category": "safari",
+  "country": "namibia",
+  "countryCode": "NA",
+  "destination": "etosha",
+  "city": "Etosha",
+  "region": "Northwest",
+  "price": 60,
+  "rating": 4.85,
+  "reviewCount": 567,
+  "savedCount": 345,
+  "popularity": "popular",
+  "duration": "per day",
+  "image": "/etosha self .jpeg",
+  "description": "Self-drive and guided safari in Etosha. $195 per day with expert guides.",
+  "longDescription": "Explore Etosha National Park with expert guides or self-drive. Exceptional wildlife viewing at floodlit waterholes and diverse ecosystems.",
+  "includes": [
+   "Park entry (24 hours)",
+   "Map",
+   "Access to floodlit waterholes"
+  ],
+  "excludes": [
+   "Vehicle",
+   "Fuel",
+   "Accommodation"
+  ],
+  "bestMonths": [
+   "June-October"
+  ],
+  "tags": [
+   "self-drive",
+   "waterholes",
+   "value"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "sossusvlei-dunes",
+  "title": "Sossusvlei Dunes Tour",
+  "category": "safari",
+  "country": "namibia",
+  "countryCode": "NA",
+  "destination": "sossusvlei",
+  "city": "Sossusvlei",
+  "region": "Central",
+  "price": 85,
+  "rating": 4.92,
+  "reviewCount": 456,
+  "savedCount": 289,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/mana pool walking safari.jpeg",
+  "description": "Visit the tallest sand dunes in the world. Sunrise climb, Dead Vlei, stunning photography.",
+  "longDescription": "Climb the world's tallest sand dunes at sunrise and explore the surreal landscape of Dead Vlei. A photographer's paradise and unforgettable experience.",
+  "includes": [
+   "Park entry",
+   "Guide",
+   "Bottled water"
+  ],
+  "excludes": [
+   "Meals",
+   "Tips",
+   "Photography fees"
+  ],
+  "bestMonths": [
+   "May-September"
+  ],
+  "tags": [
+   "dunes",
+   "photography",
+   "landscape",
+   "UNESCO"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ }
+];
+
+export const gallery: GalleryItem[] = [
+ {
+  "id": "g1",
+  "type": "video",
+  "src": "https://www.youtube.com/embed/-1ikXOSEFjc?autoplay=1&mute=1&loop=1&playlist=-1ikXOSEFjc",
+  "title": "Wild Africa Experience",
+  "description": "Raw, unfiltered encounters with Africa's most magnificent wildlife",
+  "clientName": "Safari Adventurers",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Wildlife Safari",
+  "rating": 5,
+  "date": "2026-05-01",
+  "likes": 423,
+  "tags": [
+   "wildlife",
+   "safari",
+   "adventure"
+  ]
+ },
+ {
+  "id": "g2",
+  "type": "image",
+  "src": "/victoria-falls-zambia-new.jpg",
+  "title": "Victoria Falls Majesty",
+  "description": "Guests experiencing the spray of the world's largest waterfall up close",
+  "clientName": "Sarah & Michael",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Guided Tour",
+  "rating": 5,
+  "date": "2026-04-28",
+  "likes": 89,
+  "tags": [
+   "waterfall",
+   "tour",
+   "couple"
+  ]
+ },
+ {
+  "id": "g3",
+  "type": "image",
+  "src": "/Chobe National Park Game Drive, Botswana.jpg",
+  "title": "Elephant Encounter in Chobe",
+  "description": "Up-close wildlife viewing on a sunset game drive",
+  "clientName": "The Johnson Family",
+  "location": "Chobe, Botswana",
+  "experience": "Game Drive",
+  "rating": 5,
+  "date": "2026-04-25",
+  "likes": 134,
+  "tags": [
+   "safari",
+   "wildlife",
+   "family"
+  ]
+ },
+ {
+  "id": "g4",
+  "type": "image",
+  "src": "/shearwater-explorers-village.jpeg",
+  "title": "Village Cultural Experience",
+  "description": "Immersive cultural tour with local community interactions",
+  "clientName": "Emma & Team",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Cultural Tour",
+  "rating": 5,
+  "date": "2026-04-22",
+  "likes": 67,
+  "tags": [
+   "culture",
+   "village",
+   "community"
+  ]
+ },
+ {
+  "id": "g5",
+  "type": "image",
+  "src": "/Sunset Cruise Victoria Falls.jpg",
+  "title": "Zambezi Sunset Cruise",
+  "description": "Breathtaking sunset views with champagne on the Zambezi River",
+  "clientName": "David & Lisa",
+  "location": "Zambezi River, Zimbabwe",
+  "experience": "Sunset Cruise",
+  "rating": 5,
+  "date": "2026-04-20",
+  "likes": 156,
+  "tags": [
+   "cruise",
+   "sunset",
+   "romantic"
+  ]
+ },
+ {
+  "id": "g6",
+  "type": "image",
+  "src": "/Mana Pools Walking Safari_ Zimbabwe.jpg",
+  "title": "Walking Safari in Mana Pools",
+  "description": "Guided walking safari through pristine wilderness",
+  "clientName": "Adventure Group",
+  "location": "Mana Pools, Zimbabwe",
+  "experience": "Walking Safari",
+  "rating": 5,
+  "date": "2026-04-18",
+  "likes": 201,
+  "tags": [
+   "safari",
+   "walking",
+   "adventure"
+  ]
+ },
+ {
+  "id": "g7",
+  "type": "image",
+  "src": "/Helicopter Ride in Victoria Falls.jpg",
+  "title": "Helicopter Over the Falls",
+  "description": "Aerial view of Victoria Falls — a bucket-list moment",
+  "clientName": "The Martins",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Helicopter Tour",
+  "rating": 5,
+  "date": "2026-04-15",
+  "likes": 245,
+  "tags": [
+   "helicopter",
+   "aerial",
+   "premium"
+  ]
+ },
+ {
+  "id": "g8",
+  "type": "image",
+  "src": "/okavango delta.jpeg",
+  "title": "Okavango Delta Safari",
+  "description": "Mokoro canoe ride through the delta's pristine waterways",
+  "clientName": "Nature Lovers",
+  "location": "Okavango Delta, Botswana",
+  "experience": "Delta Safari",
+  "rating": 5,
+  "date": "2026-04-12",
+  "likes": 178,
+  "tags": [
+   "safari",
+   "delta",
+   "botswana"
+  ]
+ },
+ {
+  "id": "g9",
+  "type": "image",
+  "src": "/rafiting.jpeg",
+  "title": "White Water Rafting Thrills",
+  "description": "Conquering the legendary Zambezi rapids — Grade 5 adventure",
+  "clientName": "Thrill Seekers",
+  "location": "Zambezi River, Zimbabwe",
+  "experience": "White Water Rafting",
+  "rating": 5,
+  "date": "2026-04-10",
+  "likes": 312,
+  "tags": [
+   "rafting",
+   "adventure",
+   "thrills"
+  ]
+ },
+ {
+  "id": "g10",
+  "type": "image",
+  "src": "/Little Vumbura _ Botswana _ Safari Lifestyles.jpg",
+  "title": "Luxury Lodge Stay",
+  "description": "Unwinding at a premium safari lodge in Botswana",
+  "clientName": "Honeymoon Couple",
+  "location": "Okavango Delta, Botswana",
+  "experience": "Luxury Accommodation",
+  "rating": 5,
+  "date": "2026-04-08",
+  "likes": 198,
+  "tags": [
+   "luxury",
+   "lodge",
+   "romantic"
+  ]
+ },
+ {
+  "id": "g11",
+  "type": "image",
+  "src": "/gorge swing.jpeg",
+  "title": "Gorge Swing Adrenaline",
+  "description": "The ultimate leap of faith at Victoria Falls Gorge",
+  "clientName": "Solo Adventurer",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Gorge Swing",
+  "rating": 5,
+  "date": "2026-04-05",
+  "likes": 267,
+  "tags": [
+   "adventure",
+   "thrills",
+   "bungee"
+  ]
+ },
+ {
+  "id": "g12",
+  "type": "image",
+  "src": "/canoe.jpeg",
+  "title": "Canoe Safari on Zambezi",
+  "description": "Paddling alongside hippos and elephants on the upper Zambezi",
+  "clientName": "Outdoor Enthusiasts",
+  "location": "Upper Zambezi, Zambia",
+  "experience": "Canoe Safari",
+  "rating": 5,
+  "date": "2026-04-02",
+  "likes": 145,
+  "tags": [
+   "canoe",
+   "wildlife",
+   "zambia"
+  ]
+ },
+ {
+  "id": "g13",
+  "type": "image",
+  "src": "/boma place.jpeg",
+  "title": "Traditional Dinner & Dance",
+  "description": "Cultural feast with traditional music and dance under the stars",
+  "clientName": "Group of 12",
+  "location": "Victoria Falls, Zimbabwe",
+  "experience": "Boma Dinner",
+  "rating": 5,
+  "date": "2026-03-30",
+  "likes": 112,
+  "tags": [
+   "culture",
+   "food",
+   "entertainment"
+  ]
+ },
+ {
+  "id": "g14",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.26.56 - Copy.jpeg",
+  "title": "African Adventure Moment",
+  "description": "Experience the thrill of African wilderness",
+  "location": "Southern Africa",
+  "experience": "Adventure",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 100,
+  "tags": [
+   "adventure",
+   "wildlife"
+  ]
+ },
+ {
+  "id": "g15",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.27.05 - Copy.jpeg",
+  "title": "Safari Wilderness",
+  "description": "Untamed beauty of African safari",
+  "location": "Southern Africa",
+  "experience": "Safari",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 110,
+  "tags": [
+   "safari",
+   "wildlife"
+  ]
+ },
+ {
+  "id": "g16",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.27.12 - Copy.jpeg",
+  "title": "Cultural Experience",
+  "description": "Local community interaction",
+  "location": "Southern Africa",
+  "experience": "Culture",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 95,
+  "tags": [
+   "culture",
+   "community"
+  ]
+ },
+ {
+  "id": "g17",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.27.23 - Copy.jpeg",
+  "title": "Wildlife Encounter",
+  "description": "Close-up with African wildlife",
+  "location": "Southern Africa",
+  "experience": "Wildlife",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 120,
+  "tags": [
+   "wildlife",
+   "safari"
+  ]
+ },
+ {
+  "id": "g18",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.27.25 - Copy.jpeg",
+  "title": "River Adventure",
+  "description": "Zambezi river experience",
+  "location": "Southern Africa",
+  "experience": "River",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 85,
+  "tags": [
+   "river",
+   "adventure"
+  ]
+ },
+ {
+  "id": "g19",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.27.28 - Copy.jpeg",
+  "title": "Sunset Safari",
+  "description": "African sunset over the savanna",
+  "location": "Southern Africa",
+  "experience": "Sunset",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 130,
+  "tags": [
+   "sunset",
+   "safari"
+  ]
+ },
+ {
+  "id": "g20",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.28.08.jpeg",
+  "title": "Adventure Awaits",
+  "description": "Thrilling African adventure",
+  "location": "Southern Africa",
+  "experience": "Adventure",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 90,
+  "tags": [
+   "adventure",
+   "thrills"
+  ]
+ },
+ {
+  "id": "g21",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.28.37.jpeg",
+  "title": "Nature Walk",
+  "description": "Guided nature walk experience",
+  "location": "Southern Africa",
+  "experience": "Walking Safari",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 75,
+  "tags": [
+   "walking",
+   "safari"
+  ]
+ },
+ {
+  "id": "g22",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.28.48.jpeg",
+  "title": "Cultural Dance",
+  "description": "Traditional dance performance",
+  "location": "Southern Africa",
+  "experience": "Culture",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 88,
+  "tags": [
+   "culture",
+   "dance"
+  ]
+ },
+ {
+  "id": "g23",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.28.52.jpeg",
+  "title": "Camp Experience",
+  "description": "Wilderness camping under stars",
+  "location": "Southern Africa",
+  "experience": "Camping",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 105,
+  "tags": [
+   "camping",
+   "adventure"
+  ]
+ },
+ {
+  "id": "g24",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.28.58.jpeg",
+  "title": "Safari Moments",
+  "description": "Capturing safari memories",
+  "location": "Southern Africa",
+  "experience": "Safari",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 115,
+  "tags": [
+   "safari",
+   "wildlife"
+  ]
+ },
+ {
+  "id": "g25",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.29.00 (1).jpeg",
+  "title": "Adventure Team",
+  "description": "Group adventure in Africa",
+  "location": "Southern Africa",
+  "experience": "Group Tour",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 92,
+  "tags": [
+   "group",
+   "adventure"
+  ]
+ },
+ {
+  "id": "g26",
+  "type": "image",
+  "src": "/WhatsApp Image 2026-06-01 at 07.29.00.jpeg",
+  "title": "Final Adventure",
+  "description": "Memorable African journey",
+  "location": "Southern Africa",
+  "experience": "Adventure",
+  "rating": 5,
+  "date": "2026-06-01",
+  "likes": 98,
+  "tags": [
+   "adventure",
+   "memories"
+  ]
+ }
+];
+
+export const itineraries: Itinerary[] = [
+ {
+  "id": "classic-zimbabwe",
+  "title": "Classic Zimbabwe Overland",
+  "days": "7-10 days",
+  "route": "Harare → Great Zimbabwe → Matobo → Hwange → Victoria Falls",
+  "highlights": [
+   "UNESCO Great Zimbabwe ruins",
+   "Rhino tracking in Matobo Hills",
+   "Elephant herds in Hwange",
+   "Victoria Falls sunset cruise"
+  ],
+  "bestFor": [
+   "First-time visitors",
+   "Couples",
+   "Solo travellers"
+  ],
+  "image": "/488481430_1101286498706949_7527251434183609019_n.jpg"
+ },
+ {
+  "id": "zim-botswana",
+  "title": "Zimbabwe & Botswana Safari",
+  "days": "8-10 days",
+  "route": "Victoria Falls → Chobe → Okavango Delta → Hwange",
+  "highlights": [
+   "Chobe river cruise with elephants",
+   "Okavango mokoro trip",
+   "Walking safari in Hwange",
+   "Victoria Falls helicopter flight"
+  ],
+  "bestFor": [
+   "Wildlife enthusiasts",
+   "Photographers",
+   "Couples"
+  ],
+  "image": "/488512680_1101272238708375_6070584183889228496_n.jpg"
+ },
+ {
+  "id": "family-adventure",
+  "title": "Family Zimbabwe Adventure",
+  "days": "10-14 days",
+  "route": "Harare → Eastern Highlands → Matobo → Hwange → Victoria Falls",
+  "highlights": [
+   "Slow pace, shorter driving days",
+   "Kid-friendly lodges with pools",
+   "School visit with Book & Pen",
+   "Easy game drives suitable for children"
+  ],
+  "bestFor": [
+   "Families with kids 6-16",
+   "Multi-generation trips"
+  ],
+  "image": "/488567598_1101286568706942_1921237828069121279_n.jpg"
+ }
+];
+
+export const countryCards: CountryCard[] = [
+ {
+  "name": "Zimbabwe",
+  "code": "ZW",
+  "capital": "Harare",
+  "currency": "USD (primary), ZWL",
+  "bestMonths": "May-October",
+  "visa": "Visa on arrival ($30)",
+  "language": "English, Shona, Ndebele",
+  "popularDestinations": [
+   "Victoria Falls",
+   "Hwange",
+   "Great Zimbabwe",
+   "Matobo Hills",
+   "Mana Pools",
+   "Eastern Highlands"
+  ]
+ },
+ {
+  "name": "Zambia",
+  "code": "ZM",
+  "capital": "Lusaka",
+  "currency": "ZMW, USD",
+  "bestMonths": "May-October",
+  "visa": "Visa on arrival or KAZA Univisa",
+  "language": "English, Bemba, Nyanja",
+  "popularDestinations": [
+   "Livingstone",
+   "Victoria Falls (Zambia side)",
+   "Lower Zambezi",
+   "South Luangwa",
+   "Kafue"
+  ]
+ },
+ {
+  "name": "Botswana",
+  "code": "BW",
+  "capital": "Gaborone",
+  "currency": "BWP, USD",
+  "bestMonths": "June-October",
+  "visa": "Visa-free for many nationalities",
+  "language": "English, Setswana",
+  "popularDestinations": [
+   "Chobe",
+   "Okavango Delta",
+   "Moremi",
+   "Central Kalahari",
+   "Makgadikgadi Pans"
+  ]
+ },
+ {
+  "name": "Namibia",
+  "code": "NA",
+  "capital": "Windhoek",
+  "currency": "NAD, ZAR, USD",
+  "bestMonths": "May-September",
+  "visa": "Visa-free for many nationalities",
+  "language": "English, Afrikaans, German",
+  "popularDestinations": [
+   "Etosha",
+   "Sossusvlei",
+   "Skeleton Coast",
+   "Caprivi Strip",
+   "Fish River Canyon"
+  ]
+ }
+];
+
+export const travelInfo = {
+ "visas": {
+  "title": "Visas",
+  "icon": "Travel Documents",
+  "tips": [
+   "Most nationalities get visa on arrival ($30 USD)",
+   "KAZA Univisa ($50) covers Zimbabwe + Zambia",
+   "Passport valid 6+ months required",
+   "Check visa requirements for your nationality"
+  ]
+ },
+ "currency": {
+  "title": "Currency",
+  "icon": "Payment Methods",
+  "tips": [
+   "USD accepted everywhere in Zimbabwe",
+   "Bring small bills ($1, $5, $10)",
+   "Credit cards accepted at hotels/lodges",
+   "Ecocash mobile money popular locally"
+  ]
+ },
+ "health": {
+  "title": "Health",
+  "icon": "Medical Precautions",
+  "tips": [
+   "Yellow fever certificate required from endemic countries",
+   "Malaria prophylaxis recommended (especially Nov-May)",
+   "Travel insurance recommended",
+   "Bring basic medications & first aid"
+  ]
+ },
+ "bestTime": {
+  "title": "Best Time to Visit",
+  "icon": "Climate and Weather",
+  "tips": [
+   "May-October: Dry season (best wildlife viewing)",
+   "November-March: Green season (lower prices, birding)",
+   "Victoria Falls: Full flow Feb-May, low flow Oct-Dec",
+   "Pack layers - temperature varies by region"
+  ]
+ }
+};
+
+export const countries = [
+ {
+  "id": "zimbabwe",
+  "name": "Zimbabwe",
+  "code": "ZW",
+  "flag": "ZW"
+ },
+ {
+  "id": "zambia",
+  "name": "Zambia",
+  "code": "ZM",
+  "flag": "ZM"
+ },
+ {
+  "id": "botswana",
+  "name": "Botswana",
+  "code": "BW",
+  "flag": "BW"
+ },
+ {
+  "id": "namibia",
+  "name": "Namibia",
+  "code": "NA",
+  "flag": "NA"
+ }
+];
+
+export const activities = [
+ {
+  "id": "safari",
+  "name": "Safari",
+  "icon": "Safari"
+ },
+ {
+  "id": "cruise",
+  "name": "Cruise",
+  "icon": "Cruise"
+ },
+ {
+  "id": "village",
+  "name": "Village Tour",
+  "icon": "Village"
+ },
+ {
+  "id": "accommodation",
+  "name": "Accommodation",
+  "icon": "Hotel"
+ },
+ {
+  "id": "car",
+  "name": "Car Rental",
+  "icon": "Car"
+ },
+ {
+  "id": "transfer",
+  "name": "Transfer",
+  "icon": "Transfer"
+ },
+ {
+  "id": "event",
+  "name": "Event",
+  "icon": "Event"
+ }
+];
+
+export const stats = [
+ {
+  "value": "2023",
+  "label": "Founded",
+  "sub": "Victoria Falls"
+ },
+ {
+  "value": "15,000+",
+  "label": "Travelers",
+  "sub": "Worldwide"
+ },
+ {
+  "value": "4.9/5",
+  "label": "Rating",
+  "sub": "From 2,400+ reviews"
+ },
+ {
+  "value": "2,450+",
+  "label": "Children Supported",
+  "sub": "Through Book & Pen"
+ }
+];
+
+export const personas: { id: PersonaId; label: string; description: string; accent: string }[] = [
+  { id: "tourist", label: "International", description: "Exploring Africa", accent: "bg-slate-900" },
+  { id: "local", label: "Local (Zim)", description: "SADC/Residents", accent: "bg-slate-800" },
+  { id: "diaspora", label: "Diaspora", description: "Visiting Home", accent: "bg-slate-700" },
+  { id: "school", label: "Educational", description: "School Groups", accent: "bg-slate-600" },
+  { id: "wedding", label: "Wedding", description: "Events/Honeymoon", accent: "bg-slate-500" },
+  { id: "business", label: "Business", description: "Corporate Travel", accent: "bg-slate-400" },
+];
+
+export function img(src?: string) {
+  if (!src) return "";
+  if (/^(https?:|data:)/.test(src)) return src;
+  return "/" + decodeURIComponent(src.replace(/^\//, "").replace(/^images\//, ""));
+}
