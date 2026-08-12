@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Check, MapPin, MessageCircle, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 
 import { useTrip } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
@@ -87,15 +88,21 @@ export function TripDrawer() {
                       Build your African adventure
                     </h4>
                     <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500">
-                      Add experiences from our explorer to create a custom itinerary, then send it to
-                      us for a final quote.
+                      Use our guided trip builder to pick your travel style, choose experiences and
+                      get a personalized quote. Or browse the explorer and add favorites directly.
                     </p>
-                    <button
-                      onClick={() => setIsTripOpen(false)}
-                      className="btn-primary mt-6"
-                    >
-                      Browse Experiences
-                    </button>
+                    <div className="mt-6 flex flex-col items-center gap-2.5">
+                      <Link to="/build-your-trip" onClick={() => setIsTripOpen(false)} className="btn-primary w-full max-w-xs">
+                        <Plus size={16} />
+                        Start Building
+                      </Link>
+                      <button
+                        onClick={() => setIsTripOpen(false)}
+                        className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+                      >
+                        Browse Experiences
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-3">

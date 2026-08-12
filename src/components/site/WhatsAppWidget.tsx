@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronRight, Clock, MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 
 import { WA_LINK } from "@/lib/site";
 
@@ -9,6 +10,8 @@ const STATUS_TEXT = "Typically replies within 5 minutes";
 export function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
   const [showTip, setShowTip] = useState(true);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hidden = pathname === "/build-your-trip";
 
   useEffect(() => {
     const timeout = setTimeout(() => setShowTip(false), 8000);
@@ -22,6 +25,8 @@ export function WhatsAppWidget() {
   const startChat = () => {
     window.open(WA_LINK, "_blank", "noopener,noreferrer");
   };
+
+  if (hidden) return null;
 
   return (
     <div className="fixed bottom-10 right-6 z-[9999] flex flex-col items-end gap-3">

@@ -13,14 +13,13 @@ import {
   Mail,
   MapPin,
   Menu,
-  MessageCircle,
   Phone,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { CONTACT, NAV, LOGO, SOCIAL, WA_LINK } from "@/lib/site";
+import { CONTACT, NAV, LOGO, SOCIAL } from "@/lib/site";
 import { useTrip } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
 
@@ -127,15 +126,10 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-2">
-            <a
-              href={WA_LINK}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-whatsapp hidden lg:inline-flex"
-            >
-              <MessageCircle size={16} />
-              WhatsApp Quote
-            </a>
+            <Link to="/build-your-trip" className="btn-primary hidden lg:inline-flex">
+              <Compass size={16} />
+              Build a Trip
+            </Link>
             <button
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -219,7 +213,7 @@ export function Header() {
                             <Link
                               to={item.to}
                               onClick={() => setOpen(false)}
-                              className={`group flex items-center gap-3.5 rounded-2xl px-3.5 py-3 transition-colors duration-200 ${
+                              className={`group flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 transition-colors duration-200 ${
                                 active
                                   ? "bg-blue-bg text-blue-deep"
                                   : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
@@ -288,19 +282,28 @@ export function Header() {
                       </motion.div>
 
                       <motion.div variants={itemVariants} className="px-1.5 pt-3">
-                        <a
-                          href={WA_LINK}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn-whatsapp w-full !py-3.5"
+                        <Link
+                          to="/build-your-trip"
+                          onClick={() => setOpen(false)}
+                          className="flex w-full items-center gap-3.5 rounded-2xl border border-blue-deep/20 bg-blue-bg p-3.5 text-left transition-colors duration-200 hover:border-blue-deep/40 hover:bg-blue-bg"
                         >
-                          <MessageCircle size={17} />
-                          WhatsApp Quote
-                        </a>
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-deep text-white shadow-md shadow-blue-deep/20">
+                            <Compass size={18} />
+                          </span>
+                          <span className="flex-1">
+                            <span className="block font-display text-[15px] font-semibold text-slate-900">
+                              Build Your Own Journey
+                            </span>
+                            <span className="mt-0.5 block text-xs text-slate-500">
+                              Guided 3-step trip builder
+                            </span>
+                          </span>
+                          <ChevronRight size={16} className="text-slate-400" />
+                        </Link>
                       </motion.div>
                     </motion.nav>
 
-                    <div className="border-t border-slate-100 px-5 pb-4 pt-2.5">
+                    <div className="border-t border-slate-100 px-5 pb-3 pt-2">
                       <div className="flex items-center justify-between gap-3 text-xs">
                         <a
                           href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}

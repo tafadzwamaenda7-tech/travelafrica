@@ -79,11 +79,7 @@ function TravelGuide() {
           className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
           <div className="section flex flex-col items-center text-center">
-            <span className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm">
-              <Globe size={13} />
-              Zimbabwe · Zambia · Botswana · Namibia
-            </span>
-            <h1 className="mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Southern Africa{" "}
               <span className="bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-light bg-clip-text text-transparent">
                 Travel Guide
@@ -134,7 +130,7 @@ function TravelGuide() {
                   viewport={{ once: true, amount: 0.3 }}
                   variants={fadeUp}
                   transition={{ delay: i * 0.08, duration: 0.5 }}
-                  className="card card-hover"
+                  className="card card-hover p-6"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-bg text-blue-deep">
                     <Icon size={22} />
@@ -179,7 +175,7 @@ function TravelGuide() {
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeUp}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="card card-hover"
+                className="card card-hover p-6"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-700">

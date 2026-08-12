@@ -4,6 +4,7 @@ export type PersonaId = "tourist" | "local" | "diaspora" | "school" | "wedding" 
 
 export type Experience = {
   id: string;
+  kind?: "experience" | "package";
   title: string;
   category: string;
   country: string;
@@ -31,6 +32,41 @@ export type Experience = {
   time?: string;
   dates?: string;
   priceRange?: { per?: string };
+  countries?: string[];
+  itinerary?: ItineraryDay[];
+  countryHighlights?: CountryHighlight[];
+  highlights?: Highlight[];
+  faqs?: Faq[];
+  groupSize?: string;
+};
+
+export type ItineraryDay = {
+  day: string;
+  title: string;
+  countryCode: string;
+  location: string;
+  summary: string;
+  items: string[];
+  meals: string;
+  accommodation: string;
+  image: string;
+};
+
+export type CountryHighlight = {
+  code: string;
+  name: string;
+  items: string[];
+  image?: string;
+};
+
+export type Highlight = {
+  title: string;
+  text: string;
+};
+
+export type Faq = {
+  q: string;
+  a: string;
 };
 
 export type GalleryItem = {
@@ -1925,12 +1961,298 @@ export const experiences: Experience[] = [
    "landscape",
    "UNESCO"
   ],
-  "personaAvailability": [
-   "tourist",
-   "diaspora"
-  ],
-  "bookable": true
- }
+   "personaAvailability": [
+    "tourist",
+    "diaspora"
+   ],
+   "bookable": true
+  },
+  {
+   "id": "three-country-safari",
+   "kind": "package",
+   "title": "7-Day Zimbabwe, Zambia & Botswana Safari Adventure",
+   "category": "safari",
+   "country": "zimbabwe",
+   "countryCode": "ZW",
+   "countries": [
+    "zimbabwe",
+    "zambia",
+    "botswana"
+   ],
+   "destination": "multi-country",
+   "city": "Victoria Falls",
+   "region": "Multi-Country",
+   "price": 1850,
+   "rating": 5,
+   "reviewCount": 12,
+   "savedCount": 34,
+   "popularity": "premium",
+   "duration": "7 Days / 6 Nights",
+   "image": "/victoria-falls-zambia-new.jpg",
+   "description": "Victoria Falls • Wildlife • Rhino Tracking • Chobe Safari • Boat Cruises • Culture • Adventure — 3 countries, 7 unforgettable days.",
+   "longDescription": "Experience the very best of Southern Africa on an unforgettable seven-day journey through Zimbabwe, Zambia and Botswana. From the breathtaking majesty of Victoria Falls and the mighty Zambezi River to close encounters with wildlife in Mosi-oa-Tunya National Park and the elephant-rich wilderness of Chobe National Park, this adventure combines nature, wildlife, culture and luxury into one extraordinary safari.",
+   "includes": [
+    "Airport pickup & private transfers",
+    "Accommodation for 6 nights (lodges/hotels)",
+    "Daily meals as listed in the itinerary",
+    "Victoria Falls National Park guided tour",
+    "Zambezi Sunset Boat Cruise",
+    "Lion & Cheetah Interaction",
+    "Helicopter flight over Victoria Falls",
+    "Boma Dinner & Drum Show",
+    "Mosi-oa-Tunya National Park game drive & rhino tracking",
+    "Zambian side of Victoria Falls guided tour",
+    "Chobe National Park game drives",
+    "Chobe River Boat Cruise",
+    "Park fees & permits",
+    "Professional safari guides"
+   ],
+   "excludes": [
+    "International flights",
+    "Visas & border fees",
+    "Travel insurance",
+    "Tips & gratuities",
+    "Personal expenses & souvenirs",
+    "Optional activities (Victoria Falls Bridge Tour, additional cruises)"
+   ],
+   "bestMonths": [
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October"
+   ],
+   "tags": [
+    "multi-country",
+    "7-day package",
+    "victoria falls",
+    "chobe",
+    "rhino tracking",
+    "all-inclusive",
+    "luxury"
+   ],
+   "personaAvailability": [
+    "tourist",
+    "diaspora",
+    "wedding",
+    "business"
+   ],
+   "bookable": true,
+   "priceRange": {
+    "per": "person sharing"
+   },
+   "itinerary": [
+    {
+     "day": "Day 1",
+     "title": "Arrival in Victoria Falls, Zimbabwe",
+     "countryCode": "ZW",
+     "location": "Victoria Falls",
+     "image": "/Sunset Cruise Victoria Falls.jpg",
+     "summary": "Your African adventure begins with your arrival at Victoria Falls Airport.",
+     "items": [
+      "Airport pickup and private transfer",
+      "Check-in at Victoria Falls Safari Lodge",
+      "Time to relax and settle in",
+      "Afternoon/evening Zambezi Sunset Boat Cruise",
+      "Wildlife viewing along the Zambezi River",
+      "Sunset drinks and scenic views"
+     ],
+     "meals": "Dinner",
+     "accommodation": "Victoria Falls Safari Lodge"
+    },
+    {
+     "day": "Day 2",
+     "title": "Victoria Falls & Boma Cultural Experience",
+     "countryCode": "ZW",
+     "location": "Victoria Falls",
+     "image": "/victoria-falls-zambia-new.jpg",
+     "summary": "Begin the day by experiencing one of the world's greatest natural wonders.",
+     "items": [
+      "Breakfast at the lodge",
+      "Visit Victoria Falls National Park",
+      "Guided tour of the Zimbabwean side of the Falls",
+      "Explore the rainforest and spectacular viewpoints",
+      "Learn about the history, geology and significance of the Falls",
+      "Leisure time in Victoria Falls",
+      "Evening: The Boma — Dinner & Drum Show",
+      "Traditional Zimbabwean cuisine, drumming, dancing and cultural performances"
+     ],
+     "meals": "Breakfast, Lunch & Dinner",
+     "accommodation": "Victoria Falls Safari Lodge"
+    },
+    {
+     "day": "Day 3",
+     "title": "Wildlife, Helicopter Flight & Lookout Café",
+     "countryCode": "ZW",
+     "location": "Victoria Falls",
+     "image": "/Helicopter Ride in Victoria Falls.jpg",
+     "summary": "Early morning predator encounters, then take to the skies for a helicopter flight over the Falls.",
+     "items": [
+      "Breakfast",
+      "Lion & Cheetah Interaction — get closer to Africa's most iconic predators under professional supervision",
+      "Leisure time or optional Victoria Falls activities",
+      "Helicopter flight over Victoria Falls",
+      "Spectacular aerial views of the Falls, Zambezi River, Batoka Gorge and surrounding wilderness",
+      "Dinner at Lookout Café, famous for its views over the Batoka Gorge"
+     ],
+     "meals": "Breakfast & Lunch",
+     "accommodation": "Victoria Falls Safari Lodge"
+    },
+    {
+     "day": "Day 4",
+     "title": "Zambia: Mosi-oa-Tunya National Park",
+     "countryCode": "ZM",
+     "location": "Livingstone",
+     "image": "/Zambezi River cruise (almost) to Victoria Falls.jpg",
+     "summary": "Cross into Zambia and discover the incredible wildlife and natural beauty of Livingstone.",
+     "items": [
+      "Transfer from Victoria Falls to Livingstone",
+      "Visit Mosi-oa-Tunya National Park",
+      "Guided safari game drive",
+      "Rhino tracking",
+      "Wildlife viewing and photography — elephants, giraffes, buffalo, rhinos and more",
+      "Guided tour of the Zambian side of Victoria Falls",
+      "Experience the Falls from a different perspective",
+      "Optional Zambezi sunset boat cruise"
+     ],
+     "meals": "Breakfast, Lunch & Dinner",
+     "accommodation": "Lodge in Livingstone"
+    },
+    {
+     "day": "Day 5",
+     "title": "Zambia to Botswana: Chobe National Park",
+     "countryCode": "BW",
+     "location": "Kasane / Chobe",
+     "image": "/Chobe National Park.jpg",
+     "summary": "Your adventure continues into Botswana.",
+     "items": [
+      "Transfer from Livingstone to Kasane",
+      "Cross the Zambia–Botswana border",
+      "Guided game drive in Chobe National Park in search of elephants, buffalo, lions, giraffes, zebras, antelope and numerous bird species",
+      "Chobe River Boat Cruise",
+      "Watch wildlife gathering along the riverbanks, including large herds of elephants and pods of hippos",
+      "Photography and birdwatching opportunities"
+     ],
+     "meals": "Breakfast, Lunch & Dinner",
+     "accommodation": "Lodge in Kasane"
+    },
+    {
+     "day": "Day 6",
+     "title": "Full-Day Chobe Safari",
+     "countryCode": "BW",
+     "location": "Chobe National Park",
+     "image": "/Chobe National Park Game Drive, Botswana.jpg",
+     "summary": "Spend a full day immersed in the spectacular wilderness of Botswana.",
+     "items": [
+      "Sunrise game drive in Chobe National Park",
+      "Extended wildlife safari — large herds of elephants, buffalo, lions, leopards, giraffes, zebras, antelope, hippos and a wide variety of birdlife",
+      "Expert safari guide sharing the hidden stories of the African bush",
+      "Excellent opportunities for wildlife photography",
+      "Return to your lodge and enjoy your final evening in Botswana"
+     ],
+     "meals": "Breakfast, Lunch & Dinner",
+     "accommodation": "Lodge in Kasane"
+    },
+    {
+     "day": "Day 7",
+     "title": "Botswana to Victoria Falls",
+     "countryCode": "BW",
+     "location": "Victoria Falls",
+     "image": "/victoria-falls-market.jpg",
+     "summary": "Your final day brings the journey full circle.",
+     "items": [
+      "Breakfast at the lodge",
+      "Check out",
+      "Transfer from Kasane back to Victoria Falls",
+      "Free time for photographs and souvenirs",
+      "Optional Victoria Falls Bridge Tour",
+      "Relax before your departure",
+      "Transfer to Victoria Falls Airport for your onward flight"
+     ],
+     "meals": "Breakfast & Lunch",
+     "accommodation": "Departure day"
+    }
+   ],
+   "countryHighlights": [
+    {
+     "code": "ZW",
+     "name": "Zimbabwe",
+     "image": "/victoria-falls-zambia-new.jpg",
+     "items": [
+      "Victoria Falls",
+      "Zambezi Sunset Cruise",
+      "Lion & Cheetah Experience",
+      "Helicopter Flight",
+      "Boma Dinner"
+     ]
+    },
+    {
+     "code": "ZM",
+     "name": "Zambia",
+     "image": "/lowe zambezi.jpeg",
+     "items": [
+      "Mosi-oa-Tunya National Park",
+      "Rhino Tracking",
+      "Wildlife Safari",
+      "Zambian Side of Victoria Falls"
+     ]
+    },
+    {
+     "code": "BW",
+     "name": "Botswana",
+     "image": "/Chobe National Park Game Drive, Botswana.jpg",
+     "items": [
+      "Chobe National Park",
+      "Game Drives",
+      "Chobe River Boat Cruise",
+      "Elephant Encounters",
+      "Wildlife Photography"
+     ]
+    }
+   ],
+   "highlights": [
+    {
+     "title": "Zambezi Sunset Cruise",
+     "text": "Drift along the mighty Zambezi on a sunset cruise with wildlife viewing, drinks and views over the river."
+    },
+    {
+     "title": "Flight of the Angels",
+     "text": "Soar over Victoria Falls and the Batoka Gorge by helicopter for the aerial view of a lifetime."
+    },
+    {
+     "title": "Rhino Tracking, Zambia",
+     "text": "Follow white rhinos on foot through Mosi-oa-Tunya National Park with expert armed rangers."
+    },
+    {
+     "title": "Chobe's Elephant Kingdom",
+     "text": "Discover the world's largest elephant herds on game drives and river cruises in Botswana."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Is this a private or shared safari?",
+     "a": "It can be either. The package is booked on a private basis for your party with a dedicated vehicle and guide, so you set the pace. Larger groups are welcome and can be quoted separately."
+    },
+    {
+     "q": "Do I need visas for Zambia and Botswana?",
+     "a": "Most nationalities receive visas on arrival or entry at both borders for tourism. We recommend confirming requirements for your passport with your local embassy, and we are happy to advise before you travel."
+    },
+    {
+     "q": "When is the best time to take this safari?",
+     "a": "May to October is ideal — the dry season brings clear skies, cooler mornings and outstanding wildlife viewing, especially around Chobe's water sources."
+    },
+    {
+     "q": "Can I customise the itinerary?",
+     "a": "Absolutely. Add a gorge swing, white-water rafting, a microlight flight or an extra night anywhere on the route. We will tailor the journey to your interests and budget."
+    },
+    {
+     "q": "What should I pack?",
+     "a": "Light neutral clothing for game drives, a warm layer for early mornings, sunscreen, insect repellent, a hat, binoculars, a camera and comfortable walking shoes. A full checklist is provided at booking."
+    }
+   ],
+   "groupSize": "Private & small groups"
+  }
 ];
 
 export const gallery: GalleryItem[] = [

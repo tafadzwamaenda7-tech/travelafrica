@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ArrowRight, BookOpen, Heart, MessageCircle, ShieldCheck, Target, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, BookOpen, MessageCircle, ShieldCheck, Target, TrendingUp, Users } from "lucide-react";
 
 import { waLink } from "@/lib/site";
 
@@ -76,11 +76,7 @@ function BookAndPen() {
           className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
           <div className="section flex flex-col items-center text-center">
-            <span className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm">
-              <Heart size={13} />
-              Community Impact Program
-            </span>
-            <h1 className="mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Every Book, Every Pen,
               <span className="block bg-gradient-to-r from-blue-sky to-blue-light bg-clip-text text-transparent">
                 Every Booking.
@@ -120,7 +116,7 @@ function BookAndPen() {
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeUp}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="card card-hover flex flex-col items-start text-left"
+                className="card card-hover flex flex-col items-start p-6 text-left"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-deep text-white">
                   <p.icon size={22} />

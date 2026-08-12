@@ -103,10 +103,7 @@ function About() {
               transition={{ duration: 0.7 }}
               className="max-w-3xl"
             >
-              <span className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm">
-                Our Story
-              </span>
-              <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white md:text-7xl">
+              <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white md:text-7xl">
                 The Story{" "}
                 <span className="block bg-gradient-to-r from-blue-sky to-blue-light bg-clip-text text-transparent">
                   Behind Africa
@@ -232,7 +229,7 @@ function About() {
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeUp}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="card card-hover"
+                className="card card-hover p-6"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-bg text-blue-deep">
                   <v.icon size={22} />
@@ -302,7 +299,7 @@ function About() {
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeUp}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="card card-hover text-center"
+                className="card card-hover p-6 text-center"
               >
                 <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-blue-bg text-blue-ocean">
                   <p.icon size={20} />

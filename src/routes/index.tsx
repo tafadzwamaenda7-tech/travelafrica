@@ -4,8 +4,8 @@ import {
   ArrowRight,
   Globe,
   Heart,
-  MapPin,
   MessageCircle,
+  Plus,
   Star,
   Users,
 } from "lucide-react";
@@ -123,6 +123,7 @@ const fadeUp = {
 function Home() {
   const { persona, setPersona } = useTrip();
   const filtered = useMemo(() => getFiltered(persona), [persona]);
+  const packages = useMemo(() => experiences.filter((e) => e.kind === "package"), []);
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 160]);
@@ -155,21 +156,11 @@ function Home() {
           className="relative z-10 w-full px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
           <div className="section flex flex-col items-center text-center">
-            <motion.span
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.6 }}
-              className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm"
-            >
-              <MapPin size={12} />
-              Southern Africa's Premier Safari Agency
-            </motion.span>
-
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
-              className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
             >
               Discover Southern Africa
               <span className="mt-2 block bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-light bg-clip-text text-transparent">
@@ -196,6 +187,10 @@ function Home() {
               <Link to="/explorer" className="btn-primary !px-8 !py-3.5 !text-base">
                 Explore Experiences
                 <ArrowRight size={18} />
+              </Link>
+              <Link to="/build-your-trip" className="btn-light !px-8 !py-3.5 !text-base">
+                <Plus size={18} />
+                Build Your Own Journey
               </Link>
               <a
                 href={waLink("Hi! I'd like to plan an African adventure.")}
@@ -267,6 +262,68 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {packages.length > 0 && (
+        <section className="bg-slate-50 py-16 md:py-20">
+          <div className="section">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="text-center"
+            >
+              <span className="eyebrow text-blue-deep">Curated Journeys</span>
+              <h2 className="section-title mt-3">Multi-Day Safari Packages</h2>
+              <p className="section-lead mx-auto max-w-2xl">
+                Pre-planned adventures across Zimbabwe, Zambia &amp; Botswana — ready to book, easy to customize.
+              </p>
+            </motion.div>
+
+            <div className={`mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 ${packages.length > 1 ? "lg:grid-cols-3" : ""}`}>
+              {packages.map((pkg, i) => (
+                <motion.div
+                  key={pkg.id}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ delay: i * 0.08, duration: 0.5 }}
+                  className="h-full"
+                >
+                  <ExperienceCard item={pkg} />
+                </motion.div>
+              ))}
+
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ delay: packages.length * 0.08, duration: 0.5 }}
+                className="h-full"
+              >
+                <Link
+                  to="/build-your-trip"
+                  className="flex h-full min-h-[320px] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blue-deep/25 bg-blue-bg/40 p-8 text-center transition-all duration-300 hover:border-blue-deep/60 hover:bg-blue-bg"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-deep text-white shadow-md">
+                    <Plus size={24} />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-bold text-slate-900">
+                    Build Your Own Journey
+                  </h3>
+                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
+                    Mix and match experiences into your own multi-day trip, then send it to us for a custom quote.
+                  </p>
+                  <span className="btn-secondary mt-6 !py-2.5 text-xs">Start Building</span>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-20 md:py-24">
         <div className="section">

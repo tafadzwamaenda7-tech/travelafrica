@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Camera, ChevronLeft, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
 import { useState } from "react";
 
 import { gallery, img, type GalleryItem } from "@/data/site";
@@ -171,11 +171,7 @@ function Gallery() {
           className="relative z-10 px-4 pb-16 pt-28 sm:px-6 lg:px-8"
         >
           <div className="section flex flex-col items-center text-center">
-            <span className="chip border border-white/25 bg-white/10 text-white/90 backdrop-blur-sm">
-              <Camera size={13} />
-              Travel Africa Agency
-            </span>
-            <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
               Our Gallery
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">

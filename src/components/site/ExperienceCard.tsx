@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Check,
   Clock,
+  Flag,
   GraduationCap,
   Heart,
   Link2,
@@ -20,6 +21,7 @@ import { useCurrency } from "@/lib/currency";
 import { waLink } from "@/lib/site";
 import { onImgError } from "@/lib/image";
 import type { Experience, PersonaId } from "@/data/site";
+import { countries } from "@/data/site";
 
 type BadgeConfig = {
   label: string;
@@ -48,11 +50,20 @@ function personaBadge(persona: PersonaId | null): BadgeConfig | null {
   }
 }
 
+function countryCodes(item: Experience) {
+  return item.countries?.length
+    ? item.countries.map((c) => countries.find((x) => x.id === c)?.code ?? c.toUpperCase())
+    : [];
+}
+
 export function ExperienceCard({ item }: { item: Experience }) {
+  const isPackage = item.kind === "package";
   const { addToTrip, tripItems, persona } = useTrip();
   const { formatPrice } = useCurrency();
   const inTrip = tripItems.some((v) => v.id === item.id);
   const badge = useMemo(() => personaBadge(persona), [persona]);
+  const codes = countryCodes(item);
+  const location = codes.length ? codes.join(" · ") : `${item.city}, ${item.countryCode}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(`${window.location.origin}/item/${item.id}`);
@@ -81,10 +92,17 @@ export function ExperienceCard({ item }: { item: Experience }) {
         />
 
         <div className="absolute left-4 top-4 flex items-center gap-2">
-          <span className="chip bg-white/95 text-slate-700 shadow-sm backdrop-blur-sm">
-            <MapPin size={11} />
-            {item.city}, {item.countryCode}
-          </span>
+          {isPackage ? (
+            <span className="chip bg-blue-deep text-white shadow-sm">
+              <Flag size={11} />
+              Multi-Day Package
+            </span>
+          ) : (
+            <span className="chip bg-white/95 text-slate-700 shadow-sm backdrop-blur-sm">
+              <MapPin size={11} />
+              {location}
+            </span>
+          )}
         </div>
 
         <div className="absolute right-4 top-4 flex items-center gap-2">
@@ -106,6 +124,11 @@ export function ExperienceCard({ item }: { item: Experience }) {
             <span className="text-sm font-semibold">{item.rating}</span>
             <span className="text-xs text-white/70">({item.reviewCount} reviews)</span>
           </div>
+          {isPackage && (
+            <div className="mt-1 text-xs font-semibold tracking-wide text-blue-sky">
+              {item.duration} · {codes.length} Countries
+            </div>
+          )}
         </div>
       </Link>
 
@@ -131,13 +154,13 @@ export function ExperienceCard({ item }: { item: Experience }) {
         <div className="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
           <div>
             <div className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
-              Starting from
+              {isPackage ? "From, per person sharing" : "Starting from"}
             </div>
             <div className="flex items-baseline gap-1">
               <span className="font-display text-2xl font-bold text-slate-900">
                 {formatPrice(item.price)}
               </span>
-              <span className="text-xs text-slate-500">/person</span>
+              <span className="text-xs text-slate-500">{isPackage ? "pp" : "/person"}</span>
             </div>
           </div>
           <div className="flex gap-2">
@@ -161,7 +184,7 @@ export function ExperienceCard({ item }: { item: Experience }) {
         <div className="mt-4 flex flex-col gap-2">
           <Link to="/item/$slug" params={{ slug: item.id }} className="w-full">
             <span className="btn-secondary w-full !py-2.5 text-xs">
-              View Details
+              {isPackage ? "View The Journey" : "View Details"}
               <ArrowRight size={14} />
             </span>
           </Link>

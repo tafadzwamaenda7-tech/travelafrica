@@ -33,25 +33,32 @@ function Explorer() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("all");
   const [activity, setActivity] = useState("all");
+  const [type, setType] = useState("all");
 
   const results = useMemo(() => {
     const q = query.toLowerCase();
-    return experiences.filter((e) => {
-      const countryOk = country === "all" || e.country === country;
+    const filtered = experiences.filter((e) => {
+      const countryOk = country === "all" || e.country === country || (e.countries?.includes(country) ?? false);
       const activityOk = activity === "all" || e.category === activity;
+      const typeOk = type === "all" || (type === "package" ? e.kind === "package" : e.kind !== "package");
       const textOk =
         e.title.toLowerCase().includes(q) ||
         (e.destination && e.destination.toLowerCase().includes(q)) ||
         (e.tags && e.tags.some((t) => t.toLowerCase().includes(q)));
-      return countryOk && activityOk && textOk;
+      return countryOk && activityOk && typeOk && textOk;
     });
-  }, [query, country, activity]);
+    if (query === "" && country === "all" && activity === "all" && type === "all") {
+      return [...filtered].sort((a, b) => Number(b.kind === "package") - Number(a.kind === "package"));
+    }
+    return filtered;
+  }, [query, country, activity, type]);
 
-  const hasFilters = country !== "all" || activity !== "all" || query !== "";
+  const hasFilters = country !== "all" || activity !== "all" || type !== "all" || query !== "";
   const clear = () => {
     setQuery("");
     setCountry("all");
     setActivity("all");
+    setType("all");
   };
 
   const fadeUp = {
@@ -152,6 +159,16 @@ function Explorer() {
                       {a.name}
                     </option>
                   ))}
+                </select>
+                <select
+                  value={type}
+                  onChange={(e) => setType(e.target.value)}
+                  className="field"
+                  aria-label="Filter by type"
+                >
+                  <option value="all">All Types</option>
+                  <option value="experience">Experiences</option>
+                  <option value="package">Packages</option>
                 </select>
                 <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
                   <button
