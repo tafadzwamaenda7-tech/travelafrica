@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Clock,
   Compass,
+  Copy,
   Flag,
   Globe,
   GraduationCap,
@@ -27,10 +28,12 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
+import { SmartImage } from "@/components/site/SmartImage";
 import { activities, countries, experiences, img, personas, type PersonaId } from "@/data/site";
-import { useTrip } from "@/lib/trip";
+import { buildTripLink, useTrip } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 
@@ -273,6 +276,7 @@ function BuildYourTrip() {
   const [addedId, setAddedId] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const today = new Date().toISOString().split("T")[0];
   const personaLabel = personas.find((p) => p.id === persona)?.label ?? "General";
@@ -373,6 +377,39 @@ function BuildYourTrip() {
     setConfirmClear(false);
   };
 
+  const copyTripLink = async () => {
+    const url = buildTripLink({ items: tripItems, persona, travelers, travelDate, notes });
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Trip link copied", {
+        description: "Share it and your itinerary loads instantly for anyone who opens it.",
+        duration: 3500,
+      });
+    } catch {
+      window.prompt("Copy your trip link:", url);
+    }
+  };
+
+  const onStepTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const onStepTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 56) return;
+    if (dx < 0 && step < STEPS.length) {
+      if (step === 2 && !canContinue) return;
+      setStep(step + 1);
+    } else if (dx > 0 && step > 1) {
+      setStep(step - 1);
+    }
+  };
+
   const StepHeader = ({ title, lead }: { title: string; lead: string }) => (
     <motion.div variants={fadeUp} initial="hidden" animate="show" transition={{ duration: 0.5 }}>
       <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
@@ -419,10 +456,12 @@ function BuildYourTrip() {
             </div>
             <div className="relative lg:col-span-5">
               <div className="overflow-hidden rounded-3xl shadow-lg shadow-slate-900/5 ring-1 ring-slate-200/60">
-                <img
+                <SmartImage
                   src={img("/Sunset Cruise Victoria Falls.jpg")}
                   alt="A sunset cruise on the Zambezi River"
-                  className="h-52 w-full object-cover sm:h-64 lg:h-80"
+                  className="h-52 w-full sm:h-64 lg:h-80"
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </div>
               <div className="absolute -bottom-3 left-5 rounded-full bg-white px-4 py-2 shadow-lg ring-1 ring-slate-100">
@@ -441,7 +480,8 @@ function BuildYourTrip() {
           <ProgressSteps step={step} canVisit={canVisit} onVisit={goTo} />
         </div>
 
-        <AnimatePresence mode="wait">
+        <div onTouchStart={onStepTouchStart} onTouchEnd={onStepTouchEnd}>
+          <AnimatePresence mode="wait">
           {step === 1 && (
             <motion.section
               key="step-1"
@@ -898,32 +938,40 @@ function BuildYourTrip() {
                       </ul>
                       <div className="border-t border-slate-100 bg-slate-50 px-5 py-4">
                         <div className="flex items-center justify-between text-sm">
-                          <span className="text-slate-500">Estimated total</span>
+                          <span className="text-slate-500">Per-person total</span>
                           <span className="font-display text-xl font-extrabold text-slate-900">
                             {formatPrice(totalPrice)}
                           </span>
                         </div>
                         <div className="mt-2 space-y-1 text-xs text-slate-500">
                           <p className="flex items-center justify-between">
-                            <span>Travel style</span>
-                            <span className="font-semibold text-slate-700">{personaLabel}</span>
+                            <span>Est. for {travelers} {travelers === 1 ? "traveler" : "travelers"}</span>
+                            <span className="font-semibold text-blue-deep">{formatPrice(totalPrice * travelers)}</span>
                           </p>
                           <p className="flex items-center justify-between">
-                            <span>Travelers</span>
-                            <span className="font-semibold text-slate-700">{travelers}</span>
+                            <span>Travel style</span>
+                            <span className="font-semibold text-slate-700">{personaLabel}</span>
                           </p>
                           <p className="flex items-center justify-between">
                             <span>Travel date</span>
                             <span className="font-semibold text-slate-700">{travelDate || "Flexible"}</span>
                           </p>
                         </div>
+                        <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
+                          Per-person estimate. Your final quote is confirmed by our team based on availability and group size.
+                        </p>
                       </div>
                     </div>
 
                     <div className="mt-4 flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500">
                       <BadgeCheck size={15} className="shrink-0 text-emerald-500" />
-                      Saved automatically. You can close this page and return anytime.
+                      Saved automatically · No payment until you confirm.
                     </div>
+
+                    <button onClick={copyTripLink} className="btn-secondary mt-3 w-full !py-3 text-xs">
+                      <Copy size={14} />
+                      Copy trip link
+                    </button>
                   </div>
                 </aside>
               </div>
@@ -952,7 +1000,8 @@ function BuildYourTrip() {
               </ActionBar>
             </motion.section>
           )}
-        </AnimatePresence>
+          </AnimatePresence>
+        </div>
       </div>
 
       <AnimatePresence>

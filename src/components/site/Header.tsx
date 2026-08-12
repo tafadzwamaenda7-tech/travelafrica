@@ -259,11 +259,19 @@ export function Header() {
                         >
                           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-deep shadow-sm">
                             <Compass size={18} />
-                            {tripItems.length > 0 && (
-                              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-deep px-1 text-[10px] font-bold text-white">
-                                {tripItems.length}
-                              </span>
-                            )}
+                            <AnimatePresence>
+                              {tripItems.length > 0 && (
+                                <motion.span
+                                  key={tripItems.length}
+                                  initial={{ scale: 1.5 }}
+                                  animate={{ scale: 1 }}
+                                  transition={{ type: "spring", stiffness: 500, damping: 18 }}
+                                  className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-deep px-1 text-[10px] font-bold text-white"
+                                >
+                                  {tripItems.length}
+                                </motion.span>
+                              )}
+                            </AnimatePresence>
                           </span>
                           <span className="flex-1">
                             <span className="block font-display text-[15px] font-semibold text-slate-900">

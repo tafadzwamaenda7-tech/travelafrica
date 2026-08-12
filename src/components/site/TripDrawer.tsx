@@ -1,16 +1,28 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Check, MapPin, MessageCircle, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { Check, Copy, MapPin, MessageCircle, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 
-import { useTrip } from "@/lib/trip";
+import { useTrip, buildTripLink } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 import { experiences } from "@/data/site";
 
 export function TripDrawer() {
-  const { tripItems, addToTrip, removeFromTrip, isTripOpen, setIsTripOpen, totalPrice, persona } = useTrip();
-  const { formatPrice } = useCurrency();
+  const {
+    tripItems,
+    addToTrip,
+    removeFromTrip,
+    isTripOpen,
+    setIsTripOpen,
+    totalPrice,
+    persona,
+    travelers,
+    travelDate,
+    notes,
+  } = useTrip();
+  const { currency, setCurrency, formatPrice } = useCurrency();
   const [addedId, setAddedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -32,6 +44,20 @@ export function TripDrawer() {
     addToTrip(item);
     setAddedId(item.id);
     setTimeout(() => setAddedId(null), 2000);
+  };
+
+  const copyTripLink = async () => {
+    const url = buildTripLink({ items: tripItems, persona, travelers, travelDate, notes });
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast("Trip link copied", {
+        description: "Anyone who opens it gets this exact itinerary.",
+        duration: 3500,
+      });
+    } catch {
+      window.prompt("Copy your trip link:", url);
+    }
   };
 
   const recommendations = experiences
@@ -124,9 +150,16 @@ export function TripDrawer() {
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h4 className="truncate font-display text-sm font-semibold text-slate-900">
-                              {item.title}
-                            </h4>
+                            <Link
+                              to="/item/$slug"
+                              params={{ slug: item.id }}
+                              onClick={() => setIsTripOpen(false)}
+                              className="block"
+                            >
+                              <h4 className="truncate font-display text-sm font-semibold text-slate-900 transition-colors hover:text-blue-deep">
+                                {item.title}
+                              </h4>
+                            </Link>
                             <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
                               <MapPin size={11} />
                               {item.city}, {item.country}
@@ -197,18 +230,53 @@ export function TripDrawer() {
               <div className="border-t border-slate-100 bg-slate-50 px-6 py-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-sm text-slate-500">Estimated total</div>
+                    <div className="text-sm text-slate-500">Per-person total</div>
                     <div className="font-display text-2xl font-bold tracking-tight text-slate-900">
                       {formatPrice(totalPrice)}
                     </div>
+                    <div className="mt-0.5 text-xs text-slate-500">
+                      Est. for {travelers} {travelers === 1 ? "traveler" : "travelers"}:{" "}
+                      <span className="font-semibold text-blue-deep">{formatPrice(totalPrice * travelers)}</span>
+                    </div>
                   </div>
-                  <button
-                    onClick={openWhatsApp}
-                    className="btn-whatsapp !px-6 !py-3"
+                  <div className="flex flex-col items-end gap-2">
+                    <button
+                      onClick={copyTripLink}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition-colors hover:border-blue-deep hover:text-blue-deep"
+                    >
+                      <Copy size={13} />
+                      Copy link
+                    </button>
+                    <button onClick={openWhatsApp} className="btn-whatsapp !px-5 !py-2.5">
+                      <MessageCircle size={16} />
+                      Get Final Quote
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                  <p className="text-[11px] leading-relaxed text-slate-400">
+                    No payment until you confirm.
+                  </p>
+                  <div
+                    className="flex shrink-0 items-center rounded-full border border-slate-200 bg-white p-0.5"
+                    role="group"
+                    aria-label="Choose currency"
                   >
-                    <MessageCircle size={18} />
-                    Get Final Quote
-                  </button>
+                    {(["USD", "ZWL"] as const).map((code) => (
+                      <button
+                        key={code}
+                        onClick={() => setCurrency(code)}
+                        aria-pressed={currency === code}
+                        className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-200 ${
+                          currency === code
+                            ? "bg-blue-deep text-white shadow-sm"
+                            : "text-slate-500 hover:text-slate-900"
+                        }`}
+                      >
+                        {code === "USD" ? "$" : "ZW$"}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}

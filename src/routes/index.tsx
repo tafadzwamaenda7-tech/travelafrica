@@ -12,9 +12,12 @@ import {
 import { useMemo, useRef } from "react";
 
 import { ExperienceCard } from "@/components/site/ExperienceCard";
+import { SmartImage } from "@/components/site/SmartImage";
 import { experiences, gallery, personas, img, type PersonaId } from "@/data/site";
 import { useTrip } from "@/lib/trip";
 import { waLink } from "@/lib/site";
+
+const HERO_IMAGE = img("/654000370_1426611416174454_8064724270255052151_n.jpg");
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +51,7 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: "/logo.jpg" },
     ],
+    links: [{ rel: "preload", as: "image", href: HERO_IMAGE, fetchPriority: "high" }],
   }),
   component: Home,
 });
@@ -142,10 +146,11 @@ function Home() {
           transition={{ duration: 12, ease: "easeOut" }}
         >
           <img
-            src={img("/654000370_1426611416174454_8064724270255052151_n.jpg")}
+            src={HERO_IMAGE}
             alt="Victoria Falls - Southern Africa Landscape"
             className="h-full w-full object-cover"
             loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
           <div className="absolute inset-0 hero-overlay" />
@@ -153,54 +158,48 @@ function Home() {
 
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="relative z-10 w-full px-4 pb-16 pt-28 sm:px-6 lg:px-8"
+          className="relative z-10 w-full px-4 pb-20 pt-28 sm:px-6 lg:px-8"
         >
-          <div className="section flex flex-col items-center text-center">
+          <div className="section flex flex-col items-center text-center lg:items-start lg:text-left">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
+              transition={{ delay: 0.25, duration: 0.7, ease: "easeOut" }}
               className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
             >
-              Discover Southern Africa
+              Discover the Wild Heart
               <span className="mt-2 block bg-gradient-to-r from-blue-sky via-blue-ocean to-blue-light bg-clip-text text-transparent">
-                Like Never Before
+                of Southern Africa
               </span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.6 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
               className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl"
             >
-              Expertly crafted journeys across Zimbabwe, Zambia, Botswana &amp; Namibia — led by
-              local guides who know the bush and the people.
+              Immersive safaris, thundering Victoria Falls and intimate cultural encounters —
+              crafted by local experts, led by guides who grew up here.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.6 }}
-              className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:items-center"
             >
-              <Link to="/explorer" className="btn-primary !px-8 !py-3.5 !text-base">
+              <Link to="/explorer" className="btn-primary group !px-8 !py-3.5 !text-base">
                 Explore Experiences
-                <ArrowRight size={18} />
+                <ArrowRight
+                  size={18}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
               </Link>
               <Link to="/build-your-trip" className="btn-light !px-8 !py-3.5 !text-base">
                 <Plus size={18} />
                 Build Your Own Journey
               </Link>
-              <a
-                href={waLink("Hi! I'd like to plan an African adventure.")}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-whatsapp !px-8 !py-3.5 !text-base"
-              >
-                <MessageCircle size={18} />
-                Get a Quote
-              </a>
             </motion.div>
           </div>
         </motion.div>

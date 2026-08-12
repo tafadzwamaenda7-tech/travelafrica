@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 
+import { SmartImage } from "@/components/site/SmartImage";
 import { useTrip } from "@/lib/trip";
 import { useCurrency } from "@/lib/currency";
 import { waLink } from "@/lib/site";
@@ -83,11 +84,12 @@ export function ExperienceCard({ item }: { item: Experience }) {
         aria-label={item.title}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/5 opacity-90" />
-        <img
+        <SmartImage
           src={item.image}
           alt={item.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full"
+          imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
           onError={onImgError}
         />
 

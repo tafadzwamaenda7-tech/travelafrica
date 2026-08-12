@@ -208,6 +208,26 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS auto-zoom when focusing inputs smaller than 16px */
+  @media (max-width: 767px) {
+    input[type="text"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
 }
 
 @utility hero-overlay {

@@ -16,6 +16,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppWidget } from "@/components/site/WhatsAppWidget";
 import { TripDrawer } from "@/components/site/TripDrawer";
+import { Toaster } from "@/components/ui/sonner";
 import { CurrencyProvider } from "@/lib/currency";
 import { TripProvider } from "@/lib/trip";
 import { LOGO } from "@/lib/site";
@@ -151,6 +152,12 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-blue-deep focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>
@@ -168,7 +175,7 @@ function RootComponent() {
           <MotionConfig reducedMotion="user">
             <div className="min-h-screen flex flex-col font-sans text-dark bg-white">
               <Header />
-              <main className="flex-1">
+              <main id="main-content" className="flex-1 scroll-mt-24">
                 {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
                 <Outlet />
               </main>
@@ -176,6 +183,7 @@ function RootComponent() {
             </div>
             <TripDrawer />
             <WhatsAppWidget />
+            <Toaster position="bottom-center" />
           </MotionConfig>
         </TripProvider>
       </CurrencyProvider>

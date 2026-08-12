@@ -33,8 +33,11 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   const formatPrice = (usd: number) => {
     const { amount, symbol } = convertPrice(usd);
-    if (currency === "ZWL" && amount >= 1000) {
-      return `${symbol}${Math.round(amount / 1000)}K`;
+    if (currency === "ZWL" && amount >= 1_000_000) {
+      return `${symbol}${(amount / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+    }
+    if (currency === "ZWL" && amount >= 1_000) {
+      return `${symbol}${Math.round(amount / 1_000)}K`;
     }
     return `${symbol}${amount.toLocaleString()}`;
   };
