@@ -264,7 +264,7 @@ function PackagePage({ item }: { item: Experience }) {
     { name: "Sarah J.", text: "The most authentic connection to nature I've ever experienced. Every detail was handled with such care.", origin: "London, UK" },
     { name: "David M.", text: "A profound experience that stays with you long after you leave the Zambezi. Simply world-class.", origin: "New York, USA" },
   ];
-  const wa = waLink(`I'm interested in the 7-Day Zimbabwe, Zambia & Botswana Safari Adventure at $1,850 per person. Please send me more details.`);
+  const wa = waLink(`I'm interested in the 7-Day Zimbabwe, Zambia & Botswana Safari Adventure at $3,500 per person. Please send me more details.`);
 
   return (
     <div className="bg-white pb-0">

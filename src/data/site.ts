@@ -13,6 +13,7 @@ export type Experience = {
   city: string;
   region: string;
   price: number;
+  priceForTwo?: number;
   rating: number;
   reviewCount: number;
   savedCount: number;
@@ -108,15 +109,15 @@ export type CountryCard = {
 
 export const experiences: Experience[] = [
  {
-  "id": "hwange-elephant-safari",
-  "title": "Hwange Elephant Safari",
-  "category": "safari",
-  "country": "zimbabwe",
-  "countryCode": "ZW",
-  "destination": "hwange",
-  "city": "Hwange",
-  "region": "Northwest",
-  "price": 85,
+   "id": "hwange-elephant-safari",
+   "title": "Hwange Full Day Safari Game Drive",
+   "category": "safari",
+   "country": "zimbabwe",
+   "countryCode": "ZW",
+   "destination": "hwange",
+   "city": "Hwange",
+   "region": "Northwest",
+   "price": 450,
   "rating": 4.9,
   "reviewCount": 127,
   "savedCount": 89,
@@ -1982,7 +1983,8 @@ export const experiences: Experience[] = [
    "destination": "multi-country",
    "city": "Victoria Falls",
    "region": "Multi-Country",
-   "price": 1850,
+   "price": 3500,
+   "priceForTwo": 6500,
    "rating": 5,
    "reviewCount": 12,
    "savedCount": 34,

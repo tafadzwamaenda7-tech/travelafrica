@@ -164,6 +164,11 @@ export function ExperienceCard({ item }: { item: Experience }) {
               </span>
               <span className="text-xs text-slate-500">{isPackage ? "pp" : "/person"}</span>
             </div>
+            {item.priceForTwo && (
+              <div className="mt-0.5 text-xs font-medium text-slate-500">
+                {formatPrice(item.priceForTwo)} for two
+              </div>
+            )}
           </div>
           <div className="flex gap-2">
             <button
