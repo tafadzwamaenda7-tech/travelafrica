@@ -13,7 +13,6 @@ export type Experience = {
   city: string;
   region: string;
   price: number;
-  priceForTwo?: number;
   rating: number;
   reviewCount: number;
   savedCount: number;
@@ -1983,8 +1982,7 @@ export const experiences: Experience[] = [
    "destination": "multi-country",
    "city": "Victoria Falls",
    "region": "Multi-Country",
-   "price": 3500,
-   "priceForTwo": 6500,
+   "price": 4300,
    "rating": 5,
    "reviewCount": 12,
    "savedCount": 34,
