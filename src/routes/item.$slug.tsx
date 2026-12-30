@@ -12,6 +12,7 @@ import {
   Footprints,
   Globe,
   Helicopter,
+  Info,
   MapPin,
   MessageCircle,
   PawPrint,
@@ -20,6 +21,7 @@ import {
   Quote,
   ShieldCheck,
   Ship,
+  Sparkles,
   Star,
   Sun,
   Target,
@@ -115,13 +117,27 @@ const journals: Journal[] = [
     ],
   },
   {
-    match: ["Pure Africa Sunset Cruise", "Pure Africa Lunch Cruise", "Pure Africa Dinner Cruise"],
+    match: ["Pure Africa Sunset Cruise", "Pure Africa Lunch Cruise"],
     cols: 2,
     images: [
       { src: "/486684033_1096531555849110_8581358281701403874_n.jpg", alt: "Pure Africa cruise experience", aspect: "aspect-[4/5]" },
       { src: "/486480074_1096793549156244_4467759046054382072_n.jpg", alt: "Pure Africa dining", aspect: "aspect-square" },
       { src: "/487548085_1100956965406569_3903795294616124303_n.jpg", alt: "Pure Africa sunset", aspect: "aspect-[4/5]" },
       { src: "/487980286_1102174441951488_6871428034751282196_n.jpg", alt: "Pure Africa premium experience", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Dinner Cruise on the Zambezi River"],
+    cols: 2,
+    images: [
+      { src: "/vicfall1.jpeg", alt: "Zambezi River dinner cruise at dusk", aspect: "aspect-[4/5]" },
+      { src: "/vicfall3.jpeg", alt: "Four-course dinner served on board", aspect: "aspect-square" },
+      { src: "/vicfalls2.jpeg", alt: "Sunset over the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/vicfalls3.jpeg", alt: "Victoria Falls river views", aspect: "aspect-square" },
+      { src: "/vicfalls4.jpeg", alt: "Dinner cruise dining experience", aspect: "aspect-[4/5]" },
+      { src: "/vicfalls7.jpeg", alt: "Wildlife along the Zambezi River", aspect: "aspect-square" },
+      { src: "/vicfalls5.jpeg", alt: "Zambezi sunset cruise atmosphere", aspect: "aspect-[4/5]" },
+      { src: "/vicfalls6.jpeg", alt: "Evening on the Zambezi River", aspect: "aspect-square" },
     ],
   },
   {
@@ -1170,7 +1186,7 @@ function StandardDetail() {
               transition={{ duration: 0.6 }}
             >
               <span className="eyebrow text-blue-deep">The Experience</span>
-              <p className="mt-5 font-display text-lg leading-relaxed text-slate-700">
+              <p className="mt-5 whitespace-pre-line font-display text-lg leading-relaxed text-slate-700">
                 <span className="float-left mr-3 font-display text-5xl font-extrabold leading-[0.9] text-blue-deep">
                   {item.longDescription.charAt(0)}
                 </span>
@@ -1182,6 +1198,29 @@ function StandardDetail() {
                 that respects both the environment and the local heritage.
               </p>
             </motion.div>
+
+            {item.highlightsList && item.highlightsList.length > 0 && (
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+              >
+                <h3 className="mb-5 flex items-center gap-2.5 font-display text-base font-bold text-slate-900">
+                  <span className="h-6 w-1 rounded-full bg-blue-deep" />
+                  Highlights
+                </h3>
+                <ul className="space-y-3">
+                  {item.highlightsList.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-slate-600">
+                      <Sparkles size={15} className="mt-0.5 shrink-0 text-blue-deep" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
 
             <motion.div
               initial="hidden"
@@ -1220,6 +1259,30 @@ function StandardDetail() {
                 </ul>
               </div>
             </motion.div>
+
+            {item.knowBeforeYouGo && item.knowBeforeYouGo.length > 0 && (
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ duration: 0.6 }}
+                className="rounded-2xl border border-amber-100 bg-amber-50/60 p-6"
+              >
+                <h3 className="flex items-center gap-2.5 font-display text-base font-bold text-slate-900">
+                  <Info size={18} className="shrink-0 text-amber-600" />
+                  Important Information — Know Before You Go
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {item.knowBeforeYouGo.map((note) => (
+                    <li key={note} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
 
             {journal && (
               <motion.div

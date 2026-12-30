@@ -36,6 +36,8 @@ export type Experience = {
   itinerary?: ItineraryDay[];
   countryHighlights?: CountryHighlight[];
   highlights?: Highlight[];
+  highlightsList?: string[];
+  knowBeforeYouGo?: string[];
   faqs?: Faq[];
   groupSize?: string;
 };
@@ -451,42 +453,55 @@ export const experiences: Experience[] = [
  },
  {
   "id": "pure-africa-dinner-cruise",
-  "title": "Pure Africa Dinner Cruise",
+  "title": "Victoria Falls: Dinner Cruise on the Zambezi River",
   "category": "cruise",
   "country": "zimbabwe",
   "countryCode": "ZW",
   "destination": "victoria-falls",
   "city": "Victoria Falls",
   "region": "Northwest",
-  "price": 95,
+  "price": 110,
   "rating": 4.95,
   "reviewCount": 234,
   "savedCount": 156,
   "popularity": "premium",
   "duration": "3 hours",
-  "image": "/sherwater-riversong-cruise.jpeg",
-  "description": "Elegant dinner cruise on the Zambezi. 3-course meal with wine pairing and live entertainment.",
-  "longDescription": "Indulge in Pure Africa's signature dinner cruise featuring a gourmet 3-course meal with wine pairing, live entertainment, and stunning river views under the stars.",
+  "image": "/vicfall1.jpeg",
+  "description": "Sunset cruise and freshly prepared four-course dinner on the Zambezi River, with beverages included and wildlife views from your table.",
+  "longDescription": "Board this dinner cruise and delight in the magical colours of the Zambezi River at dusk and enjoy a truly unique four-course dinner. This journey is ideal for food and nature lovers wanting it all.\n\nSavour the splendour of the setting sun as you embark from the Pure Africa Waterfront and head off into the evening. After your favourite drink is poured, you’ll be ushered to your set table, where a delectable series of dishes freshly prepared on the boat is served, with beverages included. Silhouettes of elephants against the sunset and hippos noisily grunting in the distance will most certainly add to the ambience.",
+  "highlightsList": [
+   "Combine two unforgettable moments in one with a sunset cruise and dinner",
+   "Choose a unique, freshly prepared four-course dinner served on board",
+   "Admire spectacular sunset views over the Zambezi River in golden evening light",
+   "Watch wildlife from the comfort of your table as the river comes alive",
+   "Sip beverages and enjoy attentive on-board service"
+  ],
   "includes": [
-   "3-course dinner",
-   "Wine pairing",
-   "Live entertainment",
-   "Hotel pickup/dropoff"
+   "Sunset cruise on the Zambezi River",
+   "Freshly prepared four-course dinner served on board",
+   "Beverages included",
+   "Attentive on-board service",
+   "Complimentary pick-up for Victoria Falls Town lodges/hotels within 5km"
   ],
   "excludes": [
-   "National Park fees ($12)",
-   "Additional drinks",
-   "Tips"
+   "Pick-up from Livingstone hotels (Zambia)",
+   "Dietary requests not communicated in advance",
+   "Gratuities"
+  ],
+  "knowBeforeYouGo": [
+   "Complimentary pick-up is only offered for guests staying in Victoria Falls Town’s Lodges/Hotels Zimbabwe within a 5km radius. We do not pick up guests staying in Livingstone Hotels Zambia",
+   "Please inform us of any dietary requirements at the time of booking under special requests or at least 24 hours before the activity via the WhatsApp number on this voucher. Dietary requests not communicated in advance cannot be guaranteed"
   ],
   "bestMonths": [
    "All year"
   ],
   "tags": [
    "dinner",
-   "premium",
-   "romantic",
-   "fine-dining",
-   "entertainment"
+   "sunset",
+   "cruise",
+   "four-course",
+   "wildlife",
+   "romantic"
   ],
   "personaAvailability": [
    "tourist",
