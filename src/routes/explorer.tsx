@@ -8,6 +8,22 @@ import { activities, countries, experiences, img } from "@/data/site";
 import { useCurrency } from "@/lib/currency";
 import { waLink } from "@/lib/site";
 
+const explorerIds = new Set([
+  "pure-africa-dinner-cruise",
+  "luxury-zambezi-sunset-cruise",
+  "private-sunset-cruise-kalunda",
+  "victoria-falls-bridge-zip-line",
+  "victoria-falls-jetboat-adventure",
+  "victoria-falls-bridge-bungee-jump",
+  "livingstone-zambezi-quarter-day-rafting",
+  "victoria-falls-theatre-simunye",
+  "victoria-falls-flight-of-angels-helicopter",
+  "victoria-falls-zipline-with-transfers",
+  "victoria-falls-dinner-cruise-zambezi",
+]);
+
+const explorerExperiences = experiences.filter((e) => explorerIds.has(e.id));
+
 export const Route = createFileRoute("/explorer")({
   head: () => ({
     meta: [
@@ -37,7 +53,7 @@ function Explorer() {
 
   const results = useMemo(() => {
     const q = query.toLowerCase();
-    const filtered = experiences.filter((e) => {
+    const filtered = explorerExperiences.filter((e) => {
       const countryOk = country === "all" || e.country === country || (e.countries?.includes(country) ?? false);
       const activityOk = activity === "all" || e.category === activity;
       const typeOk = type === "all" || (type === "package" ? e.kind === "package" : e.kind !== "package");
