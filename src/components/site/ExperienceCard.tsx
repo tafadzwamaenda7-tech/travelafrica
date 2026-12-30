@@ -158,12 +158,21 @@ export function ExperienceCard({ item }: { item: Experience }) {
             <div className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
               {isPackage ? "From, per person sharing" : "Starting from"}
             </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-display text-2xl font-bold text-slate-900">
-                {formatPrice(item.price)}
-              </span>
-              <span className="text-xs text-slate-500">{isPackage ? "pp" : "/person"}</span>
-            </div>
+            {item.priceNote ? (
+              <div className="font-display text-lg font-bold text-slate-900">{item.priceNote}</div>
+            ) : (
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-2xl font-bold text-slate-900">
+                  {formatPrice(item.price)}
+                </span>
+                {item.originalPrice && (
+                  <span className="text-sm font-medium text-slate-400 line-through">
+                    {formatPrice(item.originalPrice)}
+                  </span>
+                )}
+                <span className="text-xs text-slate-500">{isPackage ? "pp" : "/person"}</span>
+              </div>
+            )}
           </div>
           <div className="flex gap-2">
             <button

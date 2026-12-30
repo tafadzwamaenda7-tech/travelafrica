@@ -13,6 +13,12 @@ export type Experience = {
   city: string;
   region: string;
   price: number;
+  originalPrice?: number;
+  priceNote?: string;
+  bookingPerks?: string[];
+  notSuitableFor?: string[];
+  whatToBring?: string[];
+  guestReview?: { name: string; text: string; origin: string };
   rating: number;
   reviewCount: number;
   savedCount: number;
@@ -453,6 +459,649 @@ export const experiences: Experience[] = [
  },
  {
   "id": "pure-africa-dinner-cruise",
+  "title": "Victoria Falls: Sunset Cruise and Dinner at The Eatery",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 110,
+  "rating": 4.95,
+  "reviewCount": 234,
+  "savedCount": 156,
+  "popularity": "premium",
+  "duration": "3 hours",
+  "image": "/sunset1.jpeg",
+  "description": "Zambezi Explorer sunset cruise with Luxury or Signature Deck options, followed by a three-course riverside dinner at The Eatery.",
+  "longDescription": "Combine two of Pure Africa's most memorable Zambezi experiences with a breathtaking Sunset Cruise aboard the Zambezi Explorer, followed by a delicious three-course dinner at The Eatery on the banks of the iconic Zambezi River.\n\nCruise through the river's wilderness as the sun sets, with comfortable lounge seating, refreshing beverages and stunning views surrounding you. Guests can choose between the relaxed comfort of the Luxury Decks or upgrade to the exclusive Signature Deck on the vessel's uppermost level, offering elevated views, gourmet canapés, premium beverages and dedicated mixologist service.\n\nAfter your cruise, follow the glow of lantern light back to The Eatery, where a memorable riverside dinner awaits beneath the African night sky. Enjoy freshly prepared cuisine featuring quality local ingredients and warm Pure Africa hospitality",
+  "highlightsList": [
+   "Experience a Zambezi Explorer Sunset Cruise and Riverside Dinner at The Eatery",
+   "Cruise aboard the Zambezi Explorer with Luxury Deck or Signature Deck options",
+   "Enjoy a delicious three-course dinner at The Eatery beside the Zambezi River",
+   "Spot wildlife and soak in unforgettable sunset views over the African wilderness",
+   "Relax with warm hospitality, scenic views and a memorable evening experience"
+  ],
+  "includes": [
+   "Zambezi Explorer Sunset Cruise",
+   "Luxury Deck or Signature Deck options",
+   "Refreshing beverages and comfortable lounge seating on board",
+   "Three-course riverside dinner at The Eatery",
+   "Complimentary pick-up for Victoria Falls Town lodges/hotels within 5km"
+  ],
+  "excludes": [
+   "Signature Deck upgrade (unless selected)",
+   "Pick-up from Livingstone hotels (Zambia)",
+   "Gratuities"
+  ],
+  "knowBeforeYouGo": [
+   "Complimentary pick-up is only offered for guests staying in Victoria Falls Town’s Lodges/Hotels Zimbabwe within a 5-km radius. We do not pick up guests staying in Livingstone Hotels Zambia",
+   "Please inform us of any dietary requirements at the time of booking under special requests or at least 24 hours before the activity via the WhatsApp number on this voucher. Dietary requests not communicated in advance cannot be guaranteed"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "sunset",
+   "cruise",
+   "dinner",
+   "three-course",
+   "riverside",
+   "wildlife",
+   "romantic"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "luxury-zambezi-sunset-cruise",
+  "title": "Victoria Falls: 2-Hour Luxury Zambezi River Sunset Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 60,
+  "rating": 4.9,
+  "reviewCount": 180,
+  "savedCount": 120,
+  "popularity": "popular",
+  "duration": "2 hours",
+  "image": "/lux1.jpeg",
+  "description": "Two-hour luxury sunset cruise aboard the Zambezi Explorer with Luxury or Signature Deck options, canapés, beverages and hotel transfers.",
+  "longDescription": "Enjoy pick-up from your Victoria Falls hotel/lodge, then head to the vibrant Zambezi River waterfront, where the Zambezi Explorer awaits you for the evening. There are three decks on board. The \"Signature Deck\" on the uppermost level is pure extravagance, with premium canapés and premium beverages served by a dedicated mixologist. The two lower \"Luxury Decks\" offer inviting lounge seating and a range of beverages and mocktails, as well as delicious snacks to savour while relaxing into the setting and service.\n\nThe tour begins with a friendly greeting from the staff and a welcome drink as you find your seats on the deck that you booked. The cruise then sets sail upstream along the mighty Zambezi River, the fourth longest river in Africa. From the boat, admire the wildlife along the river, from crocodiles lazing in the water and hippos submerging here and there to, if you’re lucky, elephants bathing.\n\nAs the sun begins to set, watch as the surrounding landscape is transformed by the colours of the sky, and soak up the incredible atmosphere of the river. Next, head back towards the imposing Victoria Falls and see its spray in the distance. After 2 hours of sailing and an unforgettable sunset, arrive back at the waterfront for transfer to your hotel.",
+  "highlightsList": [
+   "Enjoy complimentary pick-up from your Victoria Falls hotel/lodge and transfer to the Zambezi Explorer waterfront",
+   "Choose the exclusive Signature Deck with premium canapés, premium beverages and a dedicated mixologist, or relax on a Luxury Deck",
+   "Sail upstream along the Zambezi River spotting crocodiles, hippos and, if you’re lucky, elephants bathing",
+   "Watch the sunset transform the landscape, with views of the spray of Victoria Falls in the distance",
+   "Includes a 2-hour cruise, canapés and beverages, plus return hotel transfer"
+  ],
+  "includes": [
+   "Complimentary transfers to and from hotel/lodge in Victoria Falls, Zimbabwe only",
+   "Canapés and beverages on Luxury Decks",
+   "Premium canapés and premium beverages on Signature Deck",
+   "2-hour cruise",
+   "National Park Fees (USD 12 per person, payable at check-in)"
+  ],
+  "excludes": [
+   "Pick-up from Livingstone",
+   "Gratuities"
+  ],
+  "knowBeforeYouGo": [
+   "Complimentary pick-up is only offered for guests staying in Victoria Falls Town’s Lodges/Hotels Zimbabwe within a 5km radius. We do not pick up guests staying in Livingstone",
+   "National Park Fees (USD 12 per person) are payable at check-in"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "sunset",
+   "cruise",
+   "luxury",
+   "signature-deck",
+   "canapes",
+   "wildlife"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "private-sunset-cruise-kalunda",
+  "title": "Victoria Falls: Private Sunset Cruise on the Zambezi River with Kalunda",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 113,
+  "rating": 4.95,
+  "reviewCount": 96,
+  "savedCount": 70,
+  "popularity": "premium",
+  "duration": "2 hours",
+  "image": "/pri1.jpeg",
+  "description": "Escape into the sunset and spend an intimate couple of hours as a family or couple aboard Kalunda on a private cruise along the Zambezi River.",
+  "longDescription": "An escape into the sunset is the ideal way to spend an intimate couple of hours as a family or small group with Kalunda, the ultimate choice for your indulgent, hosted Private Sunset Cruise. Small and charming with a distinct personality, Kalunda allows guests to peacefully and intimately explore the Zambezi River's navigable channels as it idles quietly up and downstream. Whatever the occasion, enjoy exclusive use with decadent canapés and premium beverages served by attentive staff. As the sun sets, toast the orange-tinged sky, the lull of the waters and each other.",
+  "highlightsList": [
+   "Enjoy an intimate private sunset cruise aboard Kalunda on the Zambezi River",
+   "Enjoy exclusive use of a charming boat perfect for couples and small families",
+   "Explore the peaceful river channels away from the crowds",
+   "Indulge in decadent canapés and premium beverages served on board",
+   "Enjoy a personalised and memorable experience with attentive service"
+  ],
+  "includes": [
+   "Complimentary transfers to/from hotel/lodge in Victoria Falls, Zimbabwe only",
+   "Canapés",
+   "Beverages",
+   "Exclusive private use of Kalunda",
+   "National Park Fees (USD 12 per person, payable directly at check-in)"
+  ],
+  "excludes": [
+   "Pick-up from Livingstone",
+   "Gratuities"
+  ],
+  "knowBeforeYouGo": [
+   "Complimentary pick-up is only offered for guests staying in Victoria Falls Town’s lodges/hotels in Zimbabwe within a 5-km radius. We do not pick up guests staying in Livingstone",
+   "National Park Fees (USD 12 per person) are payable directly at check-in"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "private",
+   "sunset",
+   "cruise",
+   "canapes",
+   "romantic",
+   "small-group"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-bridge-zip-line",
+  "title": "From Victoria Falls: Zip Line from the Victoria Falls Bridge",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 58,
+  "priceNote": "US$58 solo | $82 tandem",
+  "rating": 4.9,
+  "reviewCount": 380,
+  "savedCount": 250,
+  "popularity": "popular",
+  "duration": "On request",
+  "image": "/jum1.jpeg",
+  "description": "Zip across the Batoka Gorge from the Victoria Falls Bridge at up to 106 km/h, 120 metres above the Zambezi River, with expert guides.",
+  "longDescription": "Feel the thrill: zip across the gorge at 106 km/h, 120 metres above the breathtaking beauty of the Zambezi water below. Expert guides ensure a safe adventure.\n\nThe Bridge Slide is exciting and mildly adventurous, but friendly for all ages from six years and up. Start from a platform on the Zambian edge with incomparable views of Victoria Falls before gently coming to rest on the Zimbabwean side of the bridge.\n\nThe zip line runs 120 metres above the Batoka Gorge, spanning 425 metres from one side of the Zambezi to the other. On the zip-line ride, experience a real adrenaline high, as you are harnessed and then launched into the deep gorge, rushing across the scenic chasm at speeds of up to 106 km/h on a pulley. This is the longest zip line in the world and is suitable for ages six and up.\n\nExperienced guides will make you feel at ease, as you take a leap of faith knowing that they are backed up with a 100% safety record, 17 years of experience under their belt and a team willing to make this adrenaline kick a breeze.",
+  "highlightsList": [
+   "Glide over the Zambezi River from a height of 100 metres",
+   "Experience Africa’s biggest adrenaline rush",
+   "Experience the longest zip line in Victoria Falls"
+  ],
+  "includes": [
+   "All safety equipment",
+   "Food and drinks",
+   "Expert guides"
+  ],
+  "excludes": [
+   "Tips",
+   "Transfers (available for an extra charge of US$12 for a return transfer; minimum 2 participants)"
+  ],
+  "knowBeforeYouGo": [
+   "Suitable for ages six and up",
+   "Transfers are available for an extra charge of US$12 for a return transfer (minimum 2 participants)"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "zip-line",
+   "adrenaline",
+   "bridge",
+   "gorge",
+   "victoria-falls"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-jetboat-adventure",
+  "title": "Victoria Falls: Jetboat Adventure Experience",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 141,
+  "rating": 4.9,
+  "reviewCount": 220,
+  "savedCount": 140,
+  "popularity": "premium",
+  "duration": "2 hours 30 minutes",
+  "image": "/jet1.jpeg",
+  "description": "Experience the rush as our Adventure Jetboat takes you beneath Victoria Falls, through rapids and into the heart of the Boiling Pot. Feel the spray on your face and hear the roar of the Falls.",
+  "longDescription": "Experience the rush as our Adventure Jetboat takes you beneath Victoria Falls, through rapids and into the heart of the Boiling Pot. Feel the spray on your face and hear the roar of the Falls.\n\nReady to embrace the rush of adrenaline as our Adventure Jetboat captains navigate the Zambezi’s tumultuous waters? Our specially crafted Adventure Jetboat, boasting 435 horsepower, is primed to lead you through the rapids, bringing you up close to the thundering might of Victoria Falls, right into the heart of the Boiling Pot. Experience the sheer power and intensity of the Falls from below, enveloped in their misty embrace.\n\nFollowing your exploration of the Boiling Pot, get ready for an exhilarating journey as we speed through the Batoka Gorge, manoeuvring up and down the rapids for an adrenaline-fuelled thrill ride. Safety remains our top priority, with our Jetboat meticulously designed for the Zambezi’s challenges, and our captains undergoing rigorous training to ensure your safety throughout the adventure. Life jackets and helmets are provided for your safety and must be worn at all times.\n\nYour journey with us spans approximately 35 to 45 minutes on the water, but the overall experience lasts around 2 hours 30 minutes. Capture the memories with optional photo and video packages available for purchase. Remember to pack sunscreen, clothing suitable for getting wet, a hat and a waterproof camera. Comfortable shoes are a must for navigating the gorge’s steep terrain. Ensure any valuables or items susceptible to water are secured, and be prepared for moderate physical exertion, as you’ll need to climb in and out of the gorge.",
+  "highlightsList": [
+   "Feel the rush of adrenaline as the Jetboat expertly navigates the roaring rapids",
+   "Feel the power & intensity of the Victoria Falls as you get up close & personal",
+   "Soak up the incredible scenery of the Gorge, surrounded by cliffs & lush flora",
+   "See the power & beauty of the Falls from a unique perspective in the Boiling Pot"
+  ],
+  "includes": [
+   "Bus transfers to and from Victoria Falls Town",
+   "Refreshments (water for the hike into the gorge and boat ride, soft drinks on completion of the trip)",
+   "All safety equipment",
+   "Life jackets and helmets (must be worn at all times)"
+  ],
+  "excludes": [
+   "National Park Fees (Internationals US$12pp, Local adults US$5pp)",
+   "Videos and photos (available for viewing and purchase)",
+   "Gratuities"
+  ],
+  "bookingPerks": [
+   "Free cancellation — cancel up to 24 hours in advance for a full refund",
+   "Reserve now and pay later — keep your travel plans flexible, book your spot and pay nothing today"
+  ],
+  "notSuitableFor": [
+   "People with respiratory issues",
+   "Pregnant women",
+   "People with back problems",
+   "People with epilepsy",
+   "Wheelchair users",
+   "People with mobility impairments",
+   "People with recent surgeries",
+   "Children under 10 years"
+  ],
+  "knowBeforeYouGo": [
+   "Approximately 35 to 45 minutes on the water; around 2 hours 30 minutes overall",
+   "National Park Fees: Internationals US$12pp, Local adults US$5pp",
+   "Pack sunscreen, clothing suitable for getting wet, a hat, a waterproof camera and comfortable shoes",
+   "Be prepared for moderate physical exertion, climbing in and out of the gorge, and secure any valuables or items susceptible to water"
+  ],
+  "guestReview": {
+   "name": "Verified Guest",
+   "text": "Amazing experience to see the falls from a very different perspective. The Jet Boat is awesome. The walk down is very steep with some steel ladder sections with inclines around 60 degrees+.",
+   "origin": "Victoria Falls"
+  },
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "jetboat",
+   "adrenaline",
+   "rapids",
+   "boiling-pot",
+   "victoria-falls"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-bridge-bungee-jump",
+  "title": "Victoria Falls Bridge Bungee Jump",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 160,
+  "originalPrice": 194,
+  "rating": 4.9,
+  "reviewCount": 540,
+  "savedCount": 320,
+  "popularity": "premium",
+  "duration": "On request",
+  "image": "/bun1.jpeg",
+  "description": "Jump into the rainbow at the world's greatest bungee jump, the famous original Victoria Falls Bridge. Feel four seconds of freefall and 111 metres of pure adrenaline.",
+  "longDescription": "Jump into the rainbow at the world's greatest bungee jump, the famous original Victoria Falls Bridge. Feel four seconds of freefall and 111 metres of pure adrenaline.\n\nTake a death-defying leap into the gorge off the Victoria Falls Bridge, between the Zimbabwean and Zambian border posts. The bridge is 111 metres from the water level and is one of the highest jumps in the world. For the more experienced jumpers, speak to your jumpmaster and make it more adventurous by doing an ankle-tied backflip or star elevator.\n\nYou are issued with a gate pass at the border, so you must remember your passport. Allow an hour before your jump for customs formalities and walking time. Before jumping, there is a safety talk and you will learn how the harness system works, what to expect, and the recovery procedure.\n\nThe cords are safe and the ankle harness has two components. There is also a waist harness with a separate attachment to the cord as a backup system. There have been over 500,000 jumps worldwide with this system without any incidents of slipping or coming undone. Jumpers are hoisted back up to the catwalk below the bridge after the jump, assisted by the crew.",
+  "highlightsList": [
+   "Jump into 111 metres of pure African air",
+   "Experience the only bungee in Victoria Falls",
+   "Feel four seconds of free fall"
+  ],
+  "includes": [
+   "Bungee certificate",
+   "Transfers to and from the activity",
+   "Safety talk and harness system briefing",
+   "Recovery assistance back to the catwalk below the bridge"
+  ],
+  "excludes": [
+   "Gratuities"
+  ],
+  "notSuitableFor": [
+   "People with back problems",
+   "People with heart problems",
+   "People afraid of heights",
+   "People with high blood pressure",
+   "People under 88 lbs (40 kg)",
+   "People over 264 lbs (120 kg)"
+  ],
+  "whatToBring": [
+   "Passport"
+  ],
+  "knowBeforeYouGo": [
+   "You must bring your passport",
+   "You must be at least 14 years old and if you are under 18 years old you need parental written consent",
+   "Please note that everyone is screened by the crew for fitness",
+   "You must advise us of any medical problems",
+   "The minimum weight is 40 kilograms and the maximum weight is 120 kilograms",
+   "The site operates daily from 9:00 a.m. but is subject to spray and rain"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "bungee",
+   "adrenaline",
+   "bridge",
+   "gorge",
+   "victoria-falls"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "livingstone-zambezi-quarter-day-rafting",
+  "title": "Livingstone: Zambezi River Quarter-Day Rafting Adventure",
+  "category": "adventure",
+  "country": "zambia",
+  "countryCode": "ZM",
+  "destination": "livingstone",
+  "city": "Livingstone",
+  "region": "South",
+  "price": 173,
+  "priceNote": "US$173 Low Water | US$161 High Water",
+  "rating": 4.9,
+  "reviewCount": 310,
+  "savedCount": 190,
+  "popularity": "popular",
+  "duration": "4 hours",
+  "image": "/water1.jpeg",
+  "description": "Experience the thrill of rafting on the Zambezi River with a professional guide. Choose between a big water thrill or a family-friendly adventure.",
+  "longDescription": "Take on the legendary Zambezi River in a quarter-day rafting adventure designed for both thrill-seekers and families.\n\nAfter pick-up from your hotel in Livingstone or Victoria Falls, you’ll head to the Batoka Gorge, where professional guides prepare you with safety gear and a full orientation.\n\nChoose your adventure:\n• Big Water Thrill (Rapids 1–7): Start just below Victoria Falls in the “Boiling Pot” and paddle through some of the most famous Grade IV–V rapids in the world.\n• Family & Easy Adventure (Rapids 7–14): A gentler section with fun waves and calm stretches, suitable for families and children aged 12 and over.\n\nFinish with a climb out of the gorge, light snacks and cold water before returning to your hotel.",
+  "highlightsList": [
+   "Feel the thrill of rafting on the Zambezi River with a professional guide",
+   "Choose between a big-water thrill or a family-friendly adventure",
+   "Enjoy a scenic drive to the Batoka Gorge and a full safety orientation",
+   "Relax with hotel pickup and drop-off in Livingstone or Victoria Falls"
+  ],
+  "includes": [
+   "Hotel pickup and drop-off in Livingstone",
+   "If staying in Victoria Falls town, pickups are from the Victoria Falls border exit gate towards Zambia",
+   "Professional guide",
+   "Safety gear",
+   "Swimming under the falls from August to January",
+   "Orientation",
+   "Light snacks",
+   "Cold water"
+  ],
+  "excludes": [
+   "Gratuities"
+  ],
+  "bookingPerks": [
+   "Free cancellation — cancel up to 24 hours in advance for a full refund",
+   "Reserve now and pay later — keep your travel plans flexible, book your spot and pay nothing today"
+  ],
+  "notSuitableFor": [
+   "Pregnant women",
+   "People with back problems",
+   "People with mobility impairments",
+   "People with heart problems",
+   "People with epilepsy",
+   "Children under 12 years"
+  ],
+  "knowBeforeYouGo": [
+   "The hike down to the river is steep and rocky, and the climb back up at the end is higher and more strenuous",
+   "Swimming under the falls is available from August to January",
+   "The Family & Easy Adventure is suitable for families and children aged 12 and over"
+  ],
+  "guestReview": {
+   "name": "Verified Guest",
+   "text": "The rafting was great fun and exciting. Andrew, Moses and the rest of team took great care of us. Be warned, the hike down to river is steep and rocky. The climb back up at the end of trip is even higher and more strenuous. We’re 65 and 67 years old and in decent shape but is a tough climb. Andrew and the team were very patient and helpful the whole time. Overall, we are happy we did it!",
+   "origin": "Livingstone"
+  },
+  "bestMonths": [
+   "All year",
+   "August-January for swimming under the falls"
+  ],
+  "tags": [
+   "rafting",
+   "zambezi",
+   "batoka-gorge",
+   "adrenaline",
+   "family-friendly"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-theatre-simunye",
+  "title": "Victoria Falls: Theatre Simunye The Spirit of Africa, Zimbabwe",
+  "category": "event",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 58,
+  "priceNote": "US$58 Adults | US$29 Children (under 12)",
+  "rating": 5,
+  "reviewCount": 92,
+  "savedCount": 64,
+  "popularity": "popular",
+  "duration": "1 hour",
+  "image": "/spi1.jpeg",
+  "description": "A captivating adventure, SIMUNYE: The Spirit of Africa! Join Bomani on his quest for belonging with his loyal elephant friend, Ndlovu, with stunning visuals, music, puppetry, dance, love & community.",
+  "longDescription": "Join us on a captivating adventure with SIMUNYE: The Spirit of Africa. Follow Bomani, brother of Chief Ekanjo, as he searches for a home alongside his loyal elephant friend, Ndlovu.\n\nPresented by Victoria Falls Theatre Company, this production intertwines breathtaking visuals, soul-stirring music, captivating puppetry and mesmerising dance performances.\n\nDirected by acclaimed handspring puppeteer Mongiwekhaya, the show features talented local artists in an intimate 195-seater open-air theatre. SIMUNYE delivers a profound message of love and community.\n\nThe award-winning theatre production is 1 hour long. We would advise guests to arrive at least 20 minutes before the show's starting time of 8 pm. There is an opportunity to purchase drinks which can be taken into the theatre when the show starts. After the show, there is an opportunity for all guests to get on stage and take photos with the cast, which takes approximately 20–30 minutes depending on how many guests wish to take photos. The theatre has wheelchair and pushchair access so everyone can enjoy the show. Taxis are available to and from the theatre, which is in the centre of Victoria Falls.\n\nJoin Bomani and Ndlovu on their quest and immerse yourself in the rich tapestry of African culture and unity.",
+  "highlightsList": [
+   "The Victoria Falls Theatre is the only theatre in Victoria Falls",
+   "Enjoy a powerful message of love, belonging, strength of community & unity",
+   "Awesome soul-stirring music, captivating puppetry & gripping dance performances",
+   "The Victoria Falls Theatre supports the training of local dancers & performers"
+  ],
+  "includes": [
+   "Entry ticket to Simunye – The Spirit of Africa show",
+   "Photo opportunity with the cast after the show"
+  ],
+  "excludes": [
+   "Drinks (available to purchase)",
+   "Taxis to and from the theatre"
+  ],
+  "bookingPerks": [
+   "Free cancellation — cancel up to 24 hours in advance for a full refund",
+   "Reserve now and pay later — keep your travel plans flexible, book your spot and pay nothing today"
+  ],
+  "knowBeforeYouGo": [
+   "Show starts at 8 pm; arrive at least 20 minutes before the show",
+   "Check availability to see starting times",
+   "Post-show cast photos take approximately 20–30 minutes",
+   "English host or greeter; wheelchair and pushchair accessible",
+   "Taxis are available to and from the theatre in the centre of Victoria Falls"
+  ],
+  "guestReview": {
+   "name": "Juan",
+   "text": "Better than I expected. This is on par with Hollywood and New York broadway theater.",
+   "origin": "United States"
+  },
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "theatre",
+   "culture",
+   "puppetry",
+   "dance",
+   "family-friendly"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora",
+   "school",
+   "wedding"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-flight-of-angels-helicopter",
+  "title": "Victoria Falls: Flight of Angels Helicopter Experience",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 173,
+  "rating": 4.95,
+  "reviewCount": 410,
+  "savedCount": 260,
+  "popularity": "premium",
+  "duration": "12 minutes",
+  "image": "/fli1.jpeg",
+  "description": "The \"Flight of Angels\" is an amazing journey over the 1,700m vast curtain of water known locally as the \"Mosi oa Tunya\" (the smoke that thunders), along the Zambezi River and the Zambezi National Park.",
+  "longDescription": "The \"Flight of Angels\" is an amazing journey over the 1,700m vast curtain of water known locally as the \"Mosi oa Tunya\" (the smoke that thunders), along the Zambezi River and the Zambezi National Park.\n\nThis \"Flight of Angels\" adventure is all about views and perspectives as envisioned in David Livingstone's famous quote – “Scenes so lovely, must have been gazed upon by Angels in their Flight”.\n\nBe picked up from your accommodation in Victoria Falls about 30 minutes before your flight time. On this flight, everyone has a window seat – no \"piggy in the middle\" – for clear, uninterrupted views. The helicopters are equipped with famous bubble windows to ensure a maximum 360-degree effect. On this spectacular 12-minute helicopter ride, take in the views you never could have imagined. See the beauty of the falls, the Zambezi River and the National Park from a unique, heavenly perspective.",
+  "highlightsList": [
+   "Experience an unforgettable helicopter journey comprising 4 circuits",
+   "Get unrivalled views and amazing opportunities for photos and filming",
+   "See the mighty Victoria Falls from all sides"
+  ],
+  "includes": [
+   "Helicopter experience (4 circuits)",
+   "Hotel pick-up and drop-off",
+   "Window seat for every guest with bubble windows"
+  ],
+  "excludes": [
+   "US$37 per person government fees and fuel surcharge (paid at check-in)",
+   "Visa fees and related costs"
+  ],
+  "knowBeforeYouGo": [
+   "Be picked up from your accommodation in Victoria Falls about 30 minutes before your flight time",
+   "US$37 per person government fees and fuel surcharge are payable at check-in",
+   "Everyone has a window seat with bubble windows for a 360-degree view"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "helicopter",
+   "flight-of-angels",
+   "aerial",
+   "victoria-falls",
+   "scenic"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-zipline-with-transfers",
+  "title": "Victoria Falls: Zipline Experience with Transfers",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 0,
+  "priceNote": "Price on request",
+  "rating": 4.9,
+  "reviewCount": 120,
+  "savedCount": 80,
+  "popularity": "popular",
+  "duration": "On request",
+  "image": "/zip1.jpeg",
+  "description": "Experience the thrill of a zipline ride over the Batoka Gorge in Victoria Falls. Feel the adrenaline rush as you fly over the Zambezi River at speeds of up to 106 km/h.",
+  "longDescription": "Experience the thrill of a zipline ride over the Batoka Gorge in Victoria Falls. Feel the adrenaline rush as you fly over the Zambezi River at speeds of up to 106 km/h.\n\nExperience the thrill of a zipline adventure in Zimbabwe. Travel at a speed of 106 km/h, hurtling 425 m across the gorge, while suspended 120 m above the breathtaking beauty of the Zambezi water below.\n\nAs the river zigzags down the Batoka Gorges, your cable is suspended across from one side to the other. Be harnessed and attached to a pulley, then launched over the edge, picking up speed as you descend over the water and reaching a speed of 106 km/h.\n\nEnjoy the convenience of scheduled transfers from Victoria Falls Town or your hotel. Pay the park fees and get ready for an unforgettable adventure.",
+  "highlightsList": [
+   "Feel the adrenaline rush as you zip across the Batoka Gorge at 106 km/h",
+   "Enjoy the thrill of flying over the Zambezi River from a height of 120 metres",
+   "Take in the breathtaking views of the river and the surrounding landscape",
+   "Feel secure with a harness and pulley system that keeps you safe at all times",
+   "Benefit from return transfers from your hotel in Victoria Falls"
+  ],
+  "includes": [
+   "Zip line",
+   "Scheduled transfers from/to Victoria Falls Town/hotels",
+   "Park fees of $3.00"
+  ],
+  "excludes": [
+   "Items of a personal nature",
+   "Transfers outside Victoria Falls, Zimbabwe"
+  ],
+  "notSuitableFor": [
+   "People afraid of heights",
+   "Children under 16 years"
+  ],
+  "whatToBring": [
+   "Sunscreen",
+   "Comfortable clothes",
+   "Hair tie"
+  ],
+  "knowBeforeYouGo": [
+   "Parents or guardians of any child under 16 must be present and available to sign an indemnity on the child's behalf. Management retains the right to turn a child away at its own discretion should it feel that the child is not able to cope with the experience in any way",
+   "There is no maximum age limit",
+   "Valuables are not allowed",
+   "Park fees are payable before the adventure"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "zip-line",
+   "batoka-gorge",
+   "adrenaline",
+   "transfers",
+   "victoria-falls"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-dinner-cruise-zambezi",
   "title": "Victoria Falls: Dinner Cruise on the Zambezi River",
   "category": "cruise",
   "country": "zimbabwe",

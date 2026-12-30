@@ -127,6 +127,155 @@ const journals: Journal[] = [
     ],
   },
   {
+    match: ["Victoria Falls: Sunset Cruise and Dinner at The Eatery"],
+    cols: 3,
+    images: [
+      { src: "/sunset1.jpeg", alt: "Zambezi Explorer sunset cruise", aspect: "aspect-[4/5]" },
+      { src: "/sunset2.jpeg", alt: "Sunset views over the Zambezi River", aspect: "aspect-square" },
+      { src: "/sunset3.jpeg", alt: "Luxury and Signature Deck on the Zambezi Explorer", aspect: "aspect-[4/5]" },
+      { src: "/sunset4.jpeg", alt: "Wildlife viewing from the river", aspect: "aspect-square" },
+      { src: "/sunset5.jpeg", alt: "Refreshing beverages on board", aspect: "aspect-[4/5]" },
+      { src: "/sunset6.jpeg", alt: "Signature Deck gourmet canapés", aspect: "aspect-square" },
+      { src: "/sunset7.jpeg", alt: "Lantern-lit riverside dinner at The Eatery", aspect: "aspect-[4/5]" },
+      { src: "/sunset8.jpeg", alt: "Three-course dinner beside the Zambezi", aspect: "aspect-square" },
+      { src: "/sunset9.jpeg", alt: "Evening hospitality at The Eatery", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: 2-Hour Luxury Zambezi River Sunset Cruise"],
+    cols: 3,
+    images: [
+      { src: "/lux1.jpeg", alt: "Zambezi Explorer luxury sunset cruise", aspect: "aspect-[4/5]" },
+      { src: "/lux2.jpeg", alt: "Sunset over the Zambezi River", aspect: "aspect-square" },
+      { src: "/lux3.jpeg", alt: "Signature Deck premium service", aspect: "aspect-[4/5]" },
+      { src: "/lux4.jpeg", alt: "Luxury Deck lounge seating", aspect: "aspect-square" },
+      { src: "/lux5.jpeg", alt: "Wildlife along the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/lux6.jpeg", alt: "Canapés and beverages on board", aspect: "aspect-square" },
+      { src: "/lux7.jpeg", alt: "Victoria Falls spray in the distance", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Private Sunset Cruise on the Zambezi River with Kalunda"],
+    cols: 3,
+    images: [
+      { src: "/pri1.jpeg", alt: "Private sunset cruise aboard Kalunda", aspect: "aspect-[4/5]" },
+      { src: "/pri2.jpeg", alt: "Kalunda cruising the Zambezi River", aspect: "aspect-square" },
+      { src: "/pri3.jpeg", alt: "Peaceful river channels away from the crowds", aspect: "aspect-[4/5]" },
+      { src: "/pri4.jpeg", alt: "Canapés and premium beverages on board", aspect: "aspect-square" },
+      { src: "/pri5.jpeg", alt: "Orange-tinged sunset over the Zambezi", aspect: "aspect-[4/5]" },
+      { src: "/pri6.jpeg", alt: "Attentive private service on Kalunda", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["From Victoria Falls: Zip Line from the Victoria Falls Bridge"],
+    cols: 3,
+    images: [
+      { src: "/jum1.jpeg", alt: "Zip line from the Victoria Falls Bridge", aspect: "aspect-[4/5]" },
+      { src: "/jum2.jpeg", alt: "Launching into the Batoka Gorge", aspect: "aspect-square" },
+      { src: "/jum3.jpeg", alt: "Zambezi River far below the bridge", aspect: "aspect-[4/5]" },
+      { src: "/jum4.jpeg", alt: "Harnessed and ready to zip across", aspect: "aspect-square" },
+      { src: "/jum5.jpeg", alt: "Victoria Falls Bridge zip line experience", aspect: "aspect-[4/5]" },
+      { src: "/jum6.jpeg", alt: "Sights over the Zambezi gorge", aspect: "aspect-square" },
+      { src: "/jum7.jpeg", alt: "Adrenaline rush across the chasm", aspect: "aspect-[4/5]" },
+      { src: "/jum8.jpeg", alt: "Expert zip line guides", aspect: "aspect-square" },
+      { src: "/jum9.jpeg", alt: "Arriving on the Zimbabwean side of the bridge", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Jetboat Adventure Experience"],
+    cols: 3,
+    images: [
+      { src: "/jet1.jpeg", alt: "Adventure Jetboat beneath Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/jet2.jpeg", alt: "Approaching the Boiling Pot", aspect: "aspect-square" },
+      { src: "/jet3.jpeg", alt: "Spray and mist from Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/jet4.jpeg", alt: "Jetboat navigating the rapids", aspect: "aspect-square" },
+      { src: "/jet5.jpeg", alt: "Batoka Gorge cliffs and lush flora", aspect: "aspect-[4/5]" },
+      { src: "/jet6.jpeg", alt: "435-horsepower Adventure Jetboat", aspect: "aspect-square" },
+      { src: "/jet7.jpeg", alt: "Thundering might of Victoria Falls from below", aspect: "aspect-[4/5]" },
+      { src: "/jet8.jpeg", alt: "Life jackets and helmets on board", aspect: "aspect-square" },
+      { src: "/jet9.jpeg", alt: "Speeding through the Batoka Gorge", aspect: "aspect-[4/5]" },
+      { src: "/jet10.jpeg", alt: "Up close to the Falls", aspect: "aspect-square" },
+      { src: "/jet11.jpeg", alt: "Adrenaline-fuelled jetboat ride", aspect: "aspect-[4/5]" },
+      { src: "/jet12.jpeg", alt: "Zambezi rapids and spray", aspect: "aspect-square" },
+      { src: "/jet13.jpeg", alt: "Victoria Falls Jetboat Adventure Experience", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls Bridge Bungee Jump"],
+    cols: 3,
+    images: [
+      { src: "/bun1.jpeg", alt: "Bungee jump off the Victoria Falls Bridge", aspect: "aspect-[4/5]" },
+      { src: "/bun2.jpeg", alt: "Four seconds of freefall into the gorge", aspect: "aspect-square" },
+      { src: "/bun3.jpeg", alt: "111 metres above the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/bun4.jpeg", alt: "Harness and jumpmaster safety briefing", aspect: "aspect-square" },
+      { src: "/bun5.jpeg", alt: "Leaping from the bridge catwalk", aspect: "aspect-[4/5]" },
+      { src: "/bun6.jpeg", alt: "Victoria Falls Bridge bungee cord", aspect: "aspect-square" },
+      { src: "/bun7.jpeg", alt: "The Batoka Gorge below the bridge", aspect: "aspect-[4/5]" },
+      { src: "/bun8.jpeg", alt: "Bungee certificate moment", aspect: "aspect-square" },
+      { src: "/bun9.jpeg", alt: "Hoisted back up to the catwalk", aspect: "aspect-[4/5]" },
+      { src: "/bun10.jpeg", alt: "Victoria Falls Bridge bungee experience", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["Livingstone: Zambezi River Quarter-Day Rafting Adventure"],
+    cols: 3,
+    images: [
+      { src: "/water1.jpeg", alt: "Rafting on the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/water2.jpeg", alt: "Big Water Thrill through Grade IV–V rapids", aspect: "aspect-square" },
+      { src: "/water3.jpeg", alt: "Batoka Gorge rafting adventure", aspect: "aspect-[4/5]" },
+      { src: "/water4.jpeg", alt: "Professional rafting guides and safety orientation", aspect: "aspect-square" },
+      { src: "/water5.jpeg", alt: "Paddling the Boiling Pot below Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/water6.jpeg", alt: "Family-friendly rapids on the Zambezi", aspect: "aspect-square" },
+      { src: "/water7.jpeg", alt: "Waves and spray in the gorge", aspect: "aspect-[4/5]" },
+      { src: "/water8.jpeg", alt: "Rafting safety gear", aspect: "aspect-square" },
+      { src: "/water9.jpeg", alt: "Swimming under Victoria Falls", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Theatre Simunye The Spirit of Africa, Zimbabwe"],
+    cols: 3,
+    images: [
+      { src: "/spi1.jpeg", alt: "Simunye: The Spirit of Africa theatre production", aspect: "aspect-[4/5]" },
+      { src: "/spi2.jpeg", alt: "Bomani and Ndlovu on stage", aspect: "aspect-square" },
+      { src: "/spi3.jpeg", alt: "Captivating puppetry at Victoria Falls Theatre", aspect: "aspect-[4/5]" },
+      { src: "/spi4.jpeg", alt: "Local dancers performing", aspect: "aspect-square" },
+      { src: "/spi5.jpeg", alt: "Soul-stirring live music", aspect: "aspect-[4/5]" },
+      { src: "/spi6.jpeg", alt: "Open-air theatre in Victoria Falls", aspect: "aspect-square" },
+      { src: "/spi7.jpeg", alt: "Costumes and staging from Simunye", aspect: "aspect-[4/5]" },
+      { src: "/spi8.jpeg", alt: "Mesmerising dance performance", aspect: "aspect-square" },
+      { src: "/spi9.jpeg", alt: "Cast of Simunye: The Spirit of Africa", aspect: "aspect-[4/5]" },
+      { src: "/spi10.jpeg", alt: "Theatre visuals and lighting", aspect: "aspect-square" },
+      { src: "/spi11.jpeg", alt: "African culture and unity on stage", aspect: "aspect-[4/5]" },
+      { src: "/spi12.jpeg", alt: "Post-show photo opportunity with the cast", aspect: "aspect-square" },
+      { src: "/spi13.jpeg", alt: "Victoria Falls Theatre experience", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Flight of Angels Helicopter Experience"],
+    cols: 3,
+    images: [
+      { src: "/fli1.jpeg", alt: "Flight of Angels helicopter over Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/fli2.jpeg", alt: "Aerial view of Mosi oa Tunya", aspect: "aspect-square" },
+      { src: "/fli3.jpeg", alt: "Zambezi River from the air", aspect: "aspect-[4/5]" },
+      { src: "/fli4.jpeg", alt: "Bubble window helicopter views", aspect: "aspect-square" },
+      { src: "/fli5.jpeg", alt: "Victoria Falls curtain of water", aspect: "aspect-[4/5]" },
+      { src: "/fli6.jpeg", alt: "Zambezi National Park from above", aspect: "aspect-square" },
+      { src: "/fli7.jpeg", alt: "Helicopter flight four circuits", aspect: "aspect-[4/5]" },
+      { src: "/fli8.jpeg", alt: "Scenes so lovely, gazed upon by angels", aspect: "aspect-square" },
+      { src: "/fli9.jpeg", alt: "Panoramic views of the Falls", aspect: "aspect-[4/5]" },
+      { src: "/fli10.jpeg", alt: "Flight of Angels experience", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Zipline Experience with Transfers"],
+    cols: 3,
+    images: [
+      { src: "/zip1.jpeg", alt: "Zipline across the Batoka Gorge", aspect: "aspect-[4/5]" },
+      { src: "/zip2.jpeg", alt: "Flying 120 metres above the Zambezi River", aspect: "aspect-square" },
+      { src: "/zip3.jpeg", alt: "Harness and pulley zipline adventure", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
     match: ["Victoria Falls: Dinner Cruise on the Zambezi River"],
     cols: 2,
     images: [
@@ -1100,10 +1249,12 @@ function StandardDetail() {
     .slice(0, 3);
   const journal = journalFor(item.title);
 
-  const testimonials = [
-    { name: "Sarah J.", text: "The most authentic connection to nature I've ever experienced. Every detail was handled with such care.", origin: "London, UK" },
-    { name: "David M.", text: "A profound experience that stays with you long after you leave the Zambezi. Simply world-class.", origin: "New York, USA" },
-  ];
+  const testimonials = item.guestReview
+    ? [item.guestReview]
+    : [
+        { name: "Sarah J.", text: "The most authentic connection to nature I've ever experienced. Every detail was handled with such care.", origin: "London, UK" },
+        { name: "David M.", text: "A profound experience that stays with you long after you leave the Zambezi. Simply world-class.", origin: "New York, USA" },
+      ];
 
   return (
     <div className="bg-white">
@@ -1161,7 +1312,20 @@ function StandardDetail() {
                 </div>
                 <div>
                   <div className="text-xs font-medium uppercase tracking-wide text-white/50">From</div>
-                  <div className="mt-1 text-lg font-semibold text-white">{formatPrice(item.price)}</div>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    {item.priceNote ? (
+                      <span className="text-lg font-semibold text-white">{item.priceNote}</span>
+                    ) : (
+                      <>
+                        <span className="text-lg font-semibold text-white">{formatPrice(item.price)}</span>
+                        {item.originalPrice && (
+                          <span className="text-sm font-medium text-white/50 line-through">
+                            {formatPrice(item.originalPrice)}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <div className="text-xs font-medium uppercase tracking-wide text-white/50">Per</div>
@@ -1260,7 +1424,7 @@ function StandardDetail() {
               </div>
             </motion.div>
 
-            {item.knowBeforeYouGo && item.knowBeforeYouGo.length > 0 && (
+            {(item.knowBeforeYouGo?.length || item.notSuitableFor?.length || item.whatToBring?.length) ? (
               <motion.div
                 initial="hidden"
                 whileInView="show"
@@ -1273,16 +1437,44 @@ function StandardDetail() {
                   <Info size={18} className="shrink-0 text-amber-600" />
                   Important Information — Know Before You Go
                 </h3>
-                <ul className="mt-4 space-y-3">
-                  {item.knowBeforeYouGo.map((note) => (
-                    <li key={note} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                      {note}
-                    </li>
-                  ))}
-                </ul>
+                {item.knowBeforeYouGo && item.knowBeforeYouGo.length > 0 && (
+                  <ul className="mt-4 space-y-3">
+                    {item.knowBeforeYouGo.map((note) => (
+                      <li key={note} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                        {note}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {item.notSuitableFor && item.notSuitableFor.length > 0 && (
+                  <div className="mt-5 border-t border-amber-200/70 pt-4">
+                    <h4 className="font-display text-sm font-bold text-slate-900">Not suitable for</h4>
+                    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {item.notSuitableFor.map((note) => (
+                        <li key={note} className="flex items-start gap-2 text-sm text-slate-700">
+                          <X size={14} className="mt-0.5 shrink-0 text-amber-600" />
+                          {note}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {item.whatToBring && item.whatToBring.length > 0 && (
+                  <div className="mt-5 border-t border-amber-200/70 pt-4">
+                    <h4 className="font-display text-sm font-bold text-slate-900">What to bring</h4>
+                    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                      {item.whatToBring.map((note) => (
+                        <li key={note} className="flex items-start gap-2 text-sm text-slate-700">
+                          <Check size={14} className="mt-0.5 shrink-0 text-amber-600" />
+                          {note}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </motion.div>
-            )}
+            ) : null}
 
             {journal && (
               <motion.div
@@ -1384,18 +1576,44 @@ function StandardDetail() {
                     <div className="text-xs font-medium uppercase tracking-wide text-slate-500">
                       Starting from
                     </div>
-                    <div className="mt-1 font-display text-4xl font-extrabold tracking-tight text-slate-900">
-                      {formatPrice(item.price)}
-                    </div>
-                    <div className="mt-0.5 text-sm text-slate-500">
-                      per {item.priceRange?.per || "person"}
-                    </div>
+                    {item.priceNote ? (
+                      <div className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                        {item.priceNote}
+                      </div>
+                    ) : (
+                      <>
+                        <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                          <span className="font-display text-4xl font-extrabold tracking-tight text-slate-900">
+                            {formatPrice(item.price)}
+                          </span>
+                          {item.originalPrice && (
+                            <span className="text-lg font-medium text-slate-400 line-through">
+                              {formatPrice(item.originalPrice)}
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-0.5 text-sm text-slate-500">
+                          per {item.priceRange?.per || "person"}
+                        </div>
+                      </>
+                    )}
                   </div>
                   <span className="chip bg-blue-bg text-blue-deep">
-                    <ShieldCheck size={12} />
-                    Verified
+                    {item.originalPrice ? "Promo" : <ShieldCheck size={12} />}
+                    {item.originalPrice ? "Price" : "Verified"}
                   </span>
                 </div>
+
+                {item.bookingPerks && item.bookingPerks.length > 0 && (
+                  <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                    {item.bookingPerks.map((perk) => (
+                      <li key={perk} className="flex items-start gap-2 text-xs leading-relaxed text-slate-600">
+                        <Check size={14} className="mt-0.5 shrink-0 text-emerald-500" />
+                        {perk}
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="mt-6 space-y-3">
                   <button
