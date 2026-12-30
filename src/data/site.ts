@@ -1161,6 +1161,184 @@ export const experiences: Experience[] = [
   "bookable": true
  },
  {
+  "id": "victoria-falls-chobe-national-park-day-trip",
+  "title": "Victoria Falls: Chobe National Park Day Trip with Lunch",
+  "category": "safari",
+  "country": "botswana",
+  "countryCode": "BW",
+  "destination": "chobe",
+  "city": "Kasane",
+  "region": "North",
+  "price": 229,
+  "rating": 4.9,
+  "reviewCount": 310,
+  "savedCount": 210,
+  "popularity": "premium",
+  "duration": "Full day",
+  "image": "/cho1.jpeg",
+  "description": "Explore Chobe National Park, Botswana, with a Chobe River game cruise, an open 4x4 Big 5 game drive and buffet lunch, departing from Victoria Falls or Livingstone.",
+  "longDescription": "Explore Chobe National Park, one of Africa's top safari destinations and a must-do wildlife experience when travelling to Botswana. Renowned for its exceptional game viewing, Chobe is famous for hosting some of the largest elephant herds in Africa, often seen along the iconic Chobe River, alongside lions, buffalo, giraffes, hippos, crocodiles and diverse birdlife.\n\nThis full-day Chobe safari tour departs daily from Victoria Falls (Zimbabwe) and Livingstone (Zambia). After hotel pickup, travel approximately one hour to the Kazungula Border, where your guide assists with Botswana immigration formalities. Begin your adventure with a Chobe River game cruise, offering incredible close-up sightings of aquatic wildlife and animals gathering along the riverbanks.\n\nIn the afternoon, enjoy a delicious buffet lunch @ Cresta Mowana Resort or Kumuzi Boma Restaurant before heading out on an exciting open 4x4 game drive in Chobe National Park. This land safari provides excellent opportunities to spot the Big Five and experience Botswana's rich wildlife up close. Depending on animal movement and guide expertise, the itinerary may alternate between the boat cruise and game drive.\n\nIdeal for nature lovers, photographers and safari enthusiasts, this Chobe National Park day trip from Victoria Falls or Livingstone delivers a complete and unforgettable African safari experience.",
+  "highlightsList": [
+   "View the Quadripoint from afar, the geographic point where 4 countries meet",
+   "Cruise the Chobe River spotting game on a guided day trip from Victoria Falls",
+   "Explore Chobe National Park, Botswana, on an exciting afternoon Big 5 game drive",
+   "See the new Kazungula Bridge between Zambia and Botswana",
+   "Enjoy a buffet lunch @ Cresta Mowana Resort/Kumuzi Boma Restaurant"
+  ],
+  "includes": [
+   "Hotel and lodge pick-up and drop-off within 7 km of Victoria Falls town and within 12 km of Livingstone town",
+   "Transport in an air-conditioned vehicle",
+   "Game cruise along the Chobe River",
+   "Afternoon game drive in a 4x4 open-top vehicle",
+   "Local tour guide",
+   "Buffet lunch @ Cresta Mowana Resort/Kumuzi Boma Restaurant",
+   "Soft drinks and water"
+  ],
+  "excludes": [
+   "National park fees (USD 25 per person)",
+   "Gratuities/Tip",
+   "Visa fees"
+  ],
+  "knowBeforeYouGo": [
+   "Departs daily from Victoria Falls (Zimbabwe) and Livingstone (Zambia); approximately one hour to the Kazungula Border for Botswana immigration formalities",
+   "National park fees (USD 25 per person) and visa fees are not included",
+   "Depending on animal movement and guide expertise, the itinerary may alternate between the boat cruise and game drive"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "chobe",
+   "safari",
+   "botswana",
+   "game-drive",
+   "river-cruise",
+   "big-5"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "zimbabwe-zambia-guided-tour-falls-both-sides",
+  "title": "Zimbabwe & Zambia: Guided Tour of the Falls from Both Sides",
+  "category": "safari",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 48,
+  "rating": 4.9,
+  "reviewCount": 210,
+  "savedCount": 130,
+  "popularity": "popular",
+  "duration": "On request",
+  "image": "/zz1.jpeg",
+  "description": "See Victoria Falls from both the Zimbabwean and Zambian sides with expert local guides, historic bridge views, a local market stop and hotel pick-up.",
+  "longDescription": "Get to experience the very best that Victoria Falls has to offer on a guided tour that takes you to see the falls from both the Zimbabwean and Zambian sides. Enjoy a convenient hotel pick-up from Livingstone or Victoria Falls, visit different viewpoints and stop at a local market to buy souvenirs.\n\nStart your tour of one of the world’s most dramatic waterfalls with a pick-up from your hotel. Then, drive out to view this magnificent natural wonder from both sides of the border.\n\nVictoria Falls are part of the Zambezi River, which runs for 2,574 kilometres. The waterfall lies almost exactly halfway along the river, with the Zambezi continuing beyond the falls and flowing into the Indian Ocean.\n\nJoin your guide as you travel to a scenic lookout and learn other interesting facts about Victoria Falls. Feel the power of the water flowing from the river above and discover why locals refer to this waterfall as the smoke that thunders.\n\nTake a guided tour of Victoria Falls from either the Zambian or Zimbabwean side (cost not included) and learn about the history of this important natural wonder.\n\nRound off your tour with a stop at a local market and pick out the perfect souvenir from one of the vendors. End your tour with a comfortable ride back to your accommodation.",
+  "highlightsList": [
+   "Walk rainforest trails and feel the mist & roar of the world’s largest waterfall",
+   "Visit a local market for souvenirs and take home a memento of your day",
+   "Admire breathtaking views of Victoria Falls from Zimbabwean & Zambian lookouts",
+   "Cross the historic Victoria Falls Bridge with panoramic views",
+   "Learn history, geology & culture from expert local guides"
+  ],
+  "includes": [
+   "Live guides on both the Zambian and Zimbabwean sides",
+   "Bottled water",
+   "Hotel pick-up and drop-off included in the tour price",
+   "Raincoats provided – ideal during high spray/flood season"
+  ],
+  "excludes": [
+   "Food and drinks",
+   "Entrance fee on the Zambian side ($20)",
+   "Entrance fee on the Zimbabwean side ($58)"
+  ],
+  "knowBeforeYouGo": [
+   "Hotel pick-up available from Livingstone or Victoria Falls",
+   "Entrance fees are not included: Zambian side $20, Zimbabwean side $58",
+   "Raincoats are provided, ideal during high spray/flood season"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "victoria-falls",
+   "guided-tour",
+   "zimbabwe",
+   "zambia",
+   "bridge",
+   "market"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "from-victoria-falls-livingstone-island-devils-pool",
+  "title": "From Victoria Falls: Livingstone Island Tour & Devil’s Pool",
+  "category": "adventure",
+  "country": "zambia",
+  "countryCode": "ZM",
+  "destination": "livingstone",
+  "city": "Livingstone",
+  "region": "South",
+  "price": 249,
+  "rating": 4.95,
+  "reviewCount": 280,
+  "savedCount": 175,
+  "popularity": "premium",
+  "duration": "On request",
+  "image": "/pool.jpeg",
+  "description": "Visit Livingstone Island, tour the falls from the Zambian edge and swim in Devil's Pool or another edge pool depending on water levels, with breakfast included.",
+  "longDescription": "Relax as you are taken by minibus across the border into Zambia to the Royal Livingstone Hotel for a detailed safety briefing before a 5-minute boat ride to Livingstone Island. Your guide will navigate through the Zambezi River current heading towards the column of spray rising from the Falls.\n\nOnce you get to rocky Livingstone Island, the staff will welcome you with a traditional African energy drink. Your guide will take you first to the eastern side of the island to view Rainbow Falls and the Horseshoe.\n\nDiscover the island’s western side to see the Main Falls, where you’ll enjoy the magnificent torrent of water cascading over the basalt edge of the falls.\n\nThis unique view of Victoria Falls offers a perspective completely different from that of the Zimbabwean side of the canyon. As the morning sun hits the mist rising from the falls, expect to see stunning rainbows.\n\nDepending on the water level, have the chance to swim in one of the following pools at the edge of Victoria Falls: Devil’s Pool, Rocky Pool, Angel’s Pool or Devil’s Cataract Pool – a once-in-a-lifetime experience. Your guide will lead you as you swim upstream in a slow current. Sit at the edge of the falls, gazing at Victoria Falls as immense water torrents flow just feet away.\n\nWhen you return to the island, fill up on breakfast before your journey back to your hotel.",
+  "highlightsList": [
+   "Swim in famous pools at the edge of the mighty Victoria Falls",
+   "Explore Livingstone Island and enjoy a specially prepared breakfast",
+   "Peer over the basalt edge and see the magnificent torrent of water cascading over",
+   "Take pictures of the stunning views as the morning sun hits the water"
+  ],
+  "includes": [
+   "Qualified guides",
+   "Round-trip boat trip to Livingstone Island",
+   "Guided swimming in Devil’s Pool or Devil’s Cataract Pool",
+   "Tour of Livingstone Island",
+   "Breakfast"
+  ],
+  "excludes": [
+   "Visa fees and applications",
+   "All transfers to the activity and back are charged $20 per person if you are in Victoria Falls or Livingstone town area",
+   "Transfers outside Victoria Falls town area attract an additional charge from $20 depending on the pick-up location",
+   "Transfers must be paid only in cash to the driver"
+  ],
+  "knowBeforeYouGo": [
+   "A detailed safety briefing takes place at the Royal Livingstone Hotel before the 5-minute boat ride to Livingstone Island",
+   "Depending on the water level, you may swim in Devil’s Pool, Rocky Pool, Angel’s Pool or Devil’s Cataract Pool",
+   "Transfers are charged $20 per person in the Victoria Falls or Livingstone town area and must be paid in cash to the driver; transfers outside town attract an additional charge from $20 depending on pick-up location"
+  ],
+  "bestMonths": [
+   "Low water season for Devil's Pool"
+  ],
+  "tags": [
+   "livingstone-island",
+   "devils-pool",
+   "victoria-falls",
+   "zambia",
+   "swimming"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
   "id": "pure-africa-lunch-cruise",
   "title": "Pure Africa Lunch Cruise",
   "category": "cruise",

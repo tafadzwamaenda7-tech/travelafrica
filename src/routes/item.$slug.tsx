@@ -290,6 +290,36 @@ const journals: Journal[] = [
     ],
   },
   {
+    match: ["Victoria Falls: Chobe National Park Day Trip with Lunch"],
+    cols: 3,
+    images: [
+      { src: "/cho1.jpeg", alt: "Chobe National Park game viewing", aspect: "aspect-[4/5]" },
+      { src: "/cho2.jpeg", alt: "Chobe River game cruise", aspect: "aspect-square" },
+      { src: "/cho3.jpeg", alt: "Elephant herds along the Chobe River", aspect: "aspect-[4/5]" },
+      { src: "/cho4.jpeg", alt: "Open 4x4 Big 5 game drive", aspect: "aspect-square" },
+      { src: "/cho5.jpeg", alt: "Buffet lunch at Cresta Mowana Resort", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Zimbabwe & Zambia: Guided Tour of the Falls from Both Sides"],
+    cols: 3,
+    images: [
+      { src: "/zz1.jpeg", alt: "Victoria Falls from the Zimbabwean and Zambian sides", aspect: "aspect-[4/5]" },
+      { src: "/zz2.jpeg", alt: "Rainforest trails and mist at Victoria Falls", aspect: "aspect-square" },
+      { src: "/zz3.jpeg", alt: "Crossing the historic Victoria Falls Bridge", aspect: "aspect-[4/5]" },
+      { src: "/zz4.jpeg", alt: "Scenic lookouts over the Zambezi River", aspect: "aspect-square" },
+      { src: "/zz5.jpeg", alt: "Local market souvenir stop", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["From Victoria Falls: Livingstone Island Tour & Devil’s Pool"],
+    cols: 2,
+    images: [
+      { src: "/pool.jpeg", alt: "Livingstone Island and Devil’s Pool at Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/pool2.jpeg", alt: "Swimming at the edge of Victoria Falls", aspect: "aspect-square" },
+    ],
+  },
+  {
     match: ["Chobe National Park Safari"],
     cols: 3,
     images: [
