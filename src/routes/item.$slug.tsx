@@ -320,6 +320,59 @@ const journals: Journal[] = [
     ],
   },
   {
+    match: ["Riversong Sunset Luxury Zambezi Cruise"],
+    cols: 2,
+    images: [
+      { src: "/set1.jpeg", alt: "Luxury Zambezi sunset cruise", aspect: "aspect-[4/5]" },
+      { src: "/set2.jpeg", alt: "Hors d’oeuvres and cocktails on board", aspect: "aspect-square" },
+      { src: "/set3.jpeg", alt: "African sunset over the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/set4.jpeg", alt: "Wildlife along the Zambezi riverbanks", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["Riversong Early Morning Birdwatching Cruise"],
+    cols: 1,
+    images: [
+      { src: "/song.jpeg", alt: "Sunrise birdwatching cruise on the Zambezi River", aspect: "aspect-[4/5]" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Sunset Cruise with 2 Shearwater Activities"],
+    cols: 2,
+    images: [
+      { src: "/sun1.jpeg", alt: "Zambezi River sunset cruise", aspect: "aspect-[4/5]" },
+      { src: "/sun2.jpeg", alt: "Shearwater sunset cruise experience", aspect: "aspect-square" },
+      { src: "/sun3.jpeg", alt: "Sunset over the Zambezi River", aspect: "aspect-[4/5]" },
+      { src: "/sun4.jpeg", alt: "Adventure add-on activities at Victoria Falls", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["Victoria Falls: Boma Dinner & Drum Show Dining Experience"],
+    cols: 2,
+    images: [
+      { src: "/boma1.jpeg", alt: "Boma Dinner and Drum Show dining experience", aspect: "aspect-[4/5]" },
+      { src: "/boma2.jpeg", alt: "Traditional Zimbabwean buffet cuisine", aspect: "aspect-square" },
+      { src: "/boma3.jpeg", alt: "Interactive drum-beating session", aspect: "aspect-[4/5]" },
+      { src: "/boma4.jpeg", alt: "Cultural dance performances at the Boma", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["FLIGHT OF ANGELS"],
+    cols: 2,
+    images: [
+      { src: "/flight1.jpeg", alt: "Flight of Angels helicopter over Victoria Falls", aspect: "aspect-[4/5]" },
+      { src: "/flight2.jpeg", alt: "Figure-eight flight over the Falls", aspect: "aspect-square" },
+    ],
+  },
+  {
+    match: ["ZAMBEZI SPECTACULAR"],
+    cols: 2,
+    images: [
+      { src: "/flight3.jpeg", alt: "Zambezi Spectacular 25-minute helicopter flight", aspect: "aspect-[4/5]" },
+      { src: "/flight4.jpeg", alt: "Aerial views of the Falls and Batoka Gorge", aspect: "aspect-square" },
+    ],
+  },
+  {
     match: ["Chobe National Park Safari"],
     cols: 3,
     images: [

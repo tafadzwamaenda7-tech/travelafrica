@@ -23,6 +23,12 @@ const explorerIds = new Set([
   "victoria-falls-chobe-national-park-day-trip",
   "zimbabwe-zambia-guided-tour-falls-both-sides",
   "from-victoria-falls-livingstone-island-devils-pool",
+  "riversong-sunset-luxury-zambezi-cruise",
+  "riversong-early-morning-birdwatching-cruise",
+  "victoria-falls-sunset-cruise-two-shearwater-activities",
+  "victoria-falls-boma-dinner-drum-show",
+  "flight-of-angels",
+  "zambezi-spectacular",
 ]);
 
 const explorerExperiences = experiences.filter((e) => explorerIds.has(e.id));

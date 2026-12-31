@@ -1339,6 +1339,377 @@ export const experiences: Experience[] = [
   "bookable": true
  },
  {
+  "id": "riversong-sunset-luxury-zambezi-cruise",
+  "title": "Riversong Sunset Luxury Zambezi Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 100,
+  "rating": 4.9,
+  "reviewCount": 195,
+  "savedCount": 120,
+  "popularity": "premium",
+  "duration": "2 hours",
+  "image": "/set1.jpeg",
+  "description": "Embark on a luxurious Zambezi sunset cruise, indulging in hors d'oeuvres & cocktails as vibrant oranges, reds & soft pinks/purples are reflected by tranquil waters & the calls of wildlife fill the air.",
+  "longDescription": "Embark on a luxurious Zambezi sunset cruise, indulging in hors d'oeuvres & cocktails as vibrant oranges, reds & soft pinks/purples are reflected by tranquil waters & the calls of wildlife fill the air.\n\nStep aboard our Zambezi Luxury Sunset Boat Cruise for an evening of unparalleled elegance and relaxation. As the sun dips below the horizon, casting a golden glow over the river, indulge in a sumptuous selection of hors d'oeuvres, perfectly complemented by a variety of cocktails, premium drinks, beers, juice, water and soft drinks.\n\nPicture yourself reclining on plush seating, a chilled cocktail in hand, as you glide effortlessly along the tranquil waters of the Zambezi. The soft rustle of the breeze, the gentle lapping of the waves against the boat and the distant calls of wildlife create an atmosphere of pure serenity.\n\nThroughout the cruise, our attentive staff will ensure your every need is met, providing impeccable service and hospitality. Whether you're mingling with fellow guests, savouring the delectable hors d'oeuvres or simply soaking in the breathtaking scenery, every moment promises to be a delight for the senses.\n\nAs the sky transforms into a canvas of vibrant hues – from fiery oranges to soft pinks and purples – you'll find yourself captivated by the beauty of the African sunset. Snap photos to treasure forever or simply bask in the magical moment, knowing that you're experiencing something truly special.\n\nIn addition to the culinary delights and stunning views, our Zambezi Luxury Sunset Boat Cruise offers an opportunity to marvel at the wildlife sightings along the riverbanks. From spotting majestic elephants grazing peacefully to observing playful hippos and crocodiles basking in the fading sunlight, there's a wealth of wildlife to discover as you cruise into the evening.\n\nWhether you're an avid nature enthusiast, simply seeking a tranquil escape, or celebrating a special occasion with loved ones, the chance to encounter Africa's iconic wildlife adds an extra layer of magic to your sunset experience. So sit back, relax and let the beauty of the Zambezi River and its inhabitants captivate your senses as you embark on this unforgettable journey into the heart of nature.",
+  "highlightsList": [
+   "See a breathtaking spectacle of nature’s artistry on a luxury sunset cruise",
+   "Encounter an array of wildlife such as elephants, hippos, crocodiles & birds",
+   "Return transfers are included from any accommodation in the Victoria Falls area"
+  ],
+  "includes": [
+   "2 hours on the water",
+   "Hors d’oeuvres, as well as a selection of cocktails, premium drinks, beers, juice, water and soft drinks, are served on the cruise",
+   "Your return transfer from hotels in Victoria Falls"
+  ],
+  "excludes": [
+   "National Park Fees: Sunset Cruise – Internationals US$12pp, Local adults US$5pp"
+  ],
+  "whatToBring": [
+   "Personal medication",
+   "Insect repellent",
+   "Weather-appropriate clothing",
+   "Camera",
+   "Binoculars",
+   "Sunscreen"
+  ],
+  "knowBeforeYouGo": [
+   "We recommend smart casual dress and warm clothing in winter",
+   "All ages are welcomed",
+   "Children are welcome on river cruises but must be accompanied by adults",
+   "National Park Fees: Sunset Cruise – Internationals US$12pp, Local adults US$5pp",
+   "Unaccompanied minors are not allowed"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "sunset",
+   "cruise",
+   "luxury",
+   "zambezi",
+   "wildlife",
+   "cocktails"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "riversong-early-morning-birdwatching-cruise",
+  "title": "Riversong Early Morning Birdwatching Cruise",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 100,
+  "rating": 4.9,
+  "reviewCount": 110,
+  "savedCount": 70,
+  "popularity": "popular",
+  "duration": "On request",
+  "image": "/song.jpeg",
+  "description": "At sunrise, the water is at its stillest and the tranquillity is only broken by bird song. Away from all the crowds, the noise & the crashing waterfalls, this cruise allows you to enjoy the peaceful side of the Zambezi.",
+  "longDescription": "At sunrise, the water is at its stillest and the tranquillity is only broken by bird song. Away from all the crowds, the noise & the crashing waterfalls, this cruise allows you to enjoy the peaceful side of the Zambezi.\n\nWatching the river come to life as the sun rises over the Victoria Falls is a magical experience that’s popular with guests on their last day at the Falls as a farewell to Zimbabwe and the majestic Zambezi. Tea, coffee, juice, water, and muffins are served on the cruise, but you’ll be back at your hotel in time to enjoy the hotel breakfast too.",
+  "includes": [
+   "Tea, coffee, juice, water and muffins served on the cruise"
+  ],
+  "excludes": [
+   "Hotel breakfast",
+   "Gratuities"
+  ],
+  "knowBeforeYouGo": [
+   "You’ll be back at your hotel in time to enjoy the hotel breakfast too",
+   "Popular with guests on their last day at the Falls as a farewell to Zimbabwe and the majestic Zambezi"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "birdwatching",
+   "sunrise",
+   "cruise",
+   "zambezi",
+   "peaceful"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-sunset-cruise-two-shearwater-activities",
+  "title": "Victoria Falls: Sunset Cruise with 2 Shearwater Activities",
+  "category": "cruise",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 110,
+  "rating": 4.9,
+  "reviewCount": 165,
+  "savedCount": 105,
+  "popularity": "popular",
+  "duration": "On request",
+  "image": "/sun1.jpeg",
+  "description": "Experience the magic of a sunset cruise on the Zambezi River with a drink in hand, plus two Shearwater activities of your choice and return transfers.",
+  "longDescription": "Experience the magic of a sunset cruise on the Zambezi River as you unwind with refreshing drinks and take in the stunning scenery. Then, elevate your adventure with two thrilling Shearwater activities of your choice.\n\nSoar over Victoria Falls on the iconic Helicopter Flight of Angels, explore the Victoria Falls Bridge on a Historical Bridge Tour, or dive into adrenaline with whitewater rafting, a high-speed Jetboat ride, or the heart-pounding Bungee Jump, Bridge Swing or Bridge Slide.\n\nFor wildlife lovers, choose from a Game Drive, Game Walk or Night Game Drive with dinner. This exclusive offer perfectly blends relaxation, wildlife and adventure for the ultimate Victoria Falls experience.\n\nTransfers are included to and from any Victoria Falls (Zimbabwe) accommodation.",
+  "highlightsList": [
+   "Feel the wind in your hair as you speed through the water on a jet boat ride",
+   "Take in the stunning views of the Zambezi River on a relaxing sunset cruise",
+   "Choose from a variety of activities to add to your sunset cruise experience",
+   "Experience the thrill of bungee jumping or a bridge swing at Victoria Falls",
+   "Enjoy a game drive, game walk or night game drive with dinner in the bush"
+  ],
+  "includes": [
+   "Standard Sunset Cruise",
+   "Choice of 2 Shearwater Adventures",
+   "Transfers from any Victoria Falls (Zimbabwe) accommodation"
+  ],
+  "excludes": [
+   "National Park Fees for Sunset Cruise – £12pp for internationals, £5pp for local adults",
+   "Other park fees will vary according to the activity chosen"
+  ],
+  "whatToBring": [
+   "Hat",
+   "Camera",
+   "Sunscreen",
+   "Comfortable clothes"
+  ],
+  "knowBeforeYouGo": [
+   "Wear comfortable clothes and shoes for the activities",
+   "Bring a camera to capture the stunning views",
+   "Sunscreen and a hat are recommended to protect against the sun",
+   "Avoid carrying valuable items during the adventures",
+   "Smoking, alcohol and drugs are not allowed"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "sunset-cruise",
+   "shearwater",
+   "adventure",
+   "victoria-falls",
+   "transfers"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "victoria-falls-boma-dinner-drum-show",
+  "title": "Victoria Falls: Boma Dinner & Drum Show Dining Experience",
+  "category": "event",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 80,
+  "rating": 4.9,
+  "reviewCount": 260,
+  "savedCount": 155,
+  "popularity": "popular",
+  "duration": "3 hours",
+  "image": "/boma1.jpeg",
+  "description": "Experience the best traditional Zimbabwean cuisine and vibrant cultural entertainment. Enjoy a memorable evening of authentic local flavours, drumming and captivating cultural dance performances.",
+  "longDescription": "Experience the best traditional Zimbabwean cuisine and vibrant cultural entertainment. Enjoy a memorable evening of authentic local flavours, drumming and captivating cultural dance performances.\n\nThe Boma offers an immersive African dining experience where food, music, dance and cultural traditions come together to create lasting holiday memories. Join the interactive drumming experience, enjoy captivating performances and discover the warmth and hospitality of Zimbabwean culture. The Boma starts at 19:00 and finishes at 22:00. Our guide will pick you up 15 minutes before the activity starts and transfer you in an air-conditioned minibus, and the guide will assist with check-in so that you can start your activity. Guests have ample time to enjoy their meals as well as participating during the drumming show. Guests can savour a four-course feast on a buffet self-service arrangement featuring a variety of meats, traditional Zimbabwean dishes, local specialities and delicious desserts. Adventurous food lovers can discover distinctive African delicacies, including mopane worms and kapenta, while enjoying Zimbabwe’s rich culinary heritage.\n\nGuests with specific allergies or dietary needs should communicate these in advance to help ensure suitable options are available.",
+  "highlightsList": [
+   "Experience the best Zimbabwean cuisine with a buffet option",
+   "Participate in the drum-beating session",
+   "Enjoy cultural entertainment during dinner"
+  ],
+  "includes": [
+   "Hotel pick-up and drop-off",
+   "Buffet meals (self-service)",
+   "Drum-beating session"
+  ],
+  "excludes": [
+   "Drinks (paid directly)"
+  ],
+  "knowBeforeYouGo": [
+   "Boma Dinner starts at 19:00. Pick-up is 15 minutes before the activity",
+   "Drinks are excluded and you pay directly",
+   "This activity starts from Victoria Falls on the Zimbabwean side. For guests staying in Livingstone, Zambia, we pick you up at the Zimbabwean border or arrange transfers at an extra cost",
+   "Guests with specific allergies or dietary needs should communicate these in advance"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "boma",
+   "dinner",
+   "drum-show",
+   "culture",
+   "zimbabwean-cuisine",
+   "buffet"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "local",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "flight-of-angels",
+  "title": "FLIGHT OF ANGELS",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 173,
+  "rating": 4.95,
+  "reviewCount": 410,
+  "savedCount": 260,
+  "popularity": "premium",
+  "duration": "12–13 minutes",
+  "image": "/flight1.jpeg",
+  "description": "Named after David Livingstone’s famous quote, “Scenes so lovely must have been gazed upon by Angels in their flight.” Figure-eight helicopter flight over the Falls with bubble windows and hotel transfers.",
+  "longDescription": "Named after David Livingstone’s famous quote, “Scenes so lovely must have been gazed upon by Angels in their flight.”. After take-off, we head straight for the Falls. After doing a figure of eight over the Falls, which gives you the best views possible.\n\nFlight of Angels – Quick Facts\nDuration: 12–13 minutes of flight time\nIncludes: Hotel transfers within Victoria Falls town; Bubble windows for panoramic views; Expert guides; No middle seats\nAges: All ages welcome; children under 2 fly free on adult’s lap; ages 2+ pay full price\nWeight limit: ~120 kg per passenger; adjustments possible for overall flight weight balance\nHighlights: Figure-eight flight over Victoria Falls, plus scenic views of Batoka Gorge, Victoria Falls Bridge, Zambezi River, and possibly Zambezi National Park\nHelicopter: Bell 206 Long Ranger/Jet Ranger fleet maintained to high safety standards; $5 m public liability insurance\nBooking perks: Free cancellation up to 24 hours before; price-match guarantee\nWhat to bring: Passport; Camera; Hat/sunglasses; Light jacket in winter; Cash for park fees & photos/videos\nNot suitable for: Those with severe health or mobility issues—consult provider if in doubt\nNot included: US$37 Government Fees and Fuel Surcharge\nAdd-Ons: Premier Lounge Access – available ($58 pp)",
+  "highlightsList": [
+   "Figure-eight flight over Victoria Falls",
+   "Scenic views of Batoka Gorge, Victoria Falls Bridge, Zambezi River, and possibly Zambezi National Park",
+   "Bubble windows for panoramic views and no middle seats",
+   "Hotel transfers within Victoria Falls town and expert guides"
+  ],
+  "includes": [
+   "Hotel transfers within Victoria Falls town",
+   "Bubble windows for panoramic views",
+   "Expert guides",
+   "No middle seats"
+  ],
+  "excludes": [
+   "US$37 Government Fees and Fuel Surcharge",
+   "Premier Lounge Access add-on ($58 pp)"
+  ],
+  "bookingPerks": [
+   "Free cancellation up to 24 hours before",
+   "Price-match guarantee"
+  ],
+  "whatToBring": [
+   "Passport",
+   "Camera",
+   "Hat/sunglasses",
+   "Light jacket in winter",
+   "Cash for park fees & photos/videos"
+  ],
+  "notSuitableFor": [
+   "Those with severe health or mobility issues—consult provider if in doubt"
+  ],
+  "knowBeforeYouGo": [
+   "Duration: 12–13 minutes of flight time",
+   "All ages welcome; children under 2 fly free on adult’s lap; ages 2+ pay full price",
+   "Weight limit: ~120 kg per passenger; adjustments possible for overall flight weight balance",
+   "Bell 206 Long Ranger/Jet Ranger fleet maintained to high safety standards; $5 m public liability insurance",
+   "US$37 Government Fees and Fuel Surcharge not included",
+   "Premier Lounge Access available as an add-on ($58 pp)"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "helicopter",
+   "flight-of-angels",
+   "victoria-falls",
+   "batoka-gorge",
+   "aerial"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora",
+   "wedding",
+   "business"
+  ],
+  "bookable": true
+ },
+ {
+  "id": "zambezi-spectacular",
+  "title": "ZAMBEZI SPECTACULAR",
+  "category": "adventure",
+  "country": "zimbabwe",
+  "countryCode": "ZW",
+  "destination": "victoria-falls",
+  "city": "Victoria Falls",
+  "region": "Northwest",
+  "price": 328,
+  "rating": 4.95,
+  "reviewCount": 175,
+  "savedCount": 110,
+  "popularity": "premium",
+  "duration": "25 minutes",
+  "image": "/flight3.jpeg",
+  "description": "On our 25-minute flight combine the beauty and thrills of the Flight of The Angels with a flight downstream over the Batoka Gorge and additional time over the Zambezi National Park, where you have another opportunity to spot wildlife.",
+  "longDescription": "On our 25-minute flight combine the beauty and thrills of the Flight of The Angels with a flight downstream over the Batoka Gorge and additional time over the Zambezi National Park, where you have another opportunity to spot wildlife.\n\nThis flight allows you to view the magnificent Zambezi in its three states: the meandering peaceful river above the Falls, the Falls themselves and the rapids and white water of the Zambezi below the Falls. This flight should not be missed.\n\nZambezi Spectacular – Quick Facts\nActivity: 25‑minute helicopter flight combining the Flight of Angels, a glide downstream through Batoka Gorge, plus a scenic loop over Zambezi National Park\nIncludes: Hotel transfers; expert pilot commentary; bubble‑window Bell 206 helicopter; no middle seats\nPassengers: Hotel transfers included; expert pilot-guides with live narration\nHighlights: Aerial views of Victoria Falls, Batoka Gorge rapids, Long Island, and wildlife (elephants, hippos, buffalo, giraffes, crocodiles) along the Zambezi\nSafety & Insurance: Fleet maintained to IBAC/HAI standards; US $5 million liability coverage\nCancellation: Free up to 24 hours before flight\nWhat to bring: Passport; Camera/Binoculars; Hat/sunglasses; Light jacket in winter; Cash for levies & media\nNot included: US$50 Government Fees and Fuel Surcharge\nAdd-Ons: Premier Lounge Access – available ($58 pp)",
+  "highlightsList": [
+   "Aerial views of Victoria Falls and the Flight of Angels",
+   "Glide downstream over the Batoka Gorge rapids and Long Island",
+   "Scenic loop over Zambezi National Park spotting elephants, hippos, buffalo, giraffes and crocodiles",
+   "Bubble‑window Bell 206 helicopter with no middle seats and expert pilot commentary"
+  ],
+  "includes": [
+   "Hotel transfers",
+   "Expert pilot commentary",
+   "Bubble‑window Bell 206 helicopter",
+   "No middle seats",
+   "Pickup included"
+  ],
+  "excludes": [
+   "US$50 Government Fees and Fuel Surcharge",
+   "Premier Lounge Access add-on ($58 pp)"
+  ],
+  "bookingPerks": [
+   "Free cancellation up to 24 hours before flight"
+  ],
+  "whatToBring": [
+   "Passport",
+   "Camera/Binoculars",
+   "Hat/sunglasses",
+   "Light jacket in winter",
+   "Cash for levies & media"
+  ],
+  "knowBeforeYouGo": [
+   "25-minute helicopter flight combining the Flight of Angels, Batoka Gorge and Zambezi National Park",
+   "Children under 2 fly for free",
+   "Fleet maintained to IBAC/HAI standards; US $5 million liability coverage",
+   "US$50 Government Fees and Fuel Surcharge not included",
+   "Premier Lounge Access available as an add-on ($58 pp)"
+  ],
+  "bestMonths": [
+   "All year"
+  ],
+  "tags": [
+   "helicopter",
+   "zambezi-spectacular",
+   "flight-of-angels",
+   "batoka-gorge",
+   "victoria-falls",
+   "wildlife"
+  ],
+  "personaAvailability": [
+   "tourist",
+   "diaspora"
+  ],
+  "bookable": true
+ },
+ {
   "id": "pure-africa-lunch-cruise",
   "title": "Pure Africa Lunch Cruise",
   "category": "cruise",
